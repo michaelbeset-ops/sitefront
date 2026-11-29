@@ -56,7 +56,7 @@ export const prijzen: { groep: string; uitleg: string; regels: Regel[] }[] = [
   },
   {
     groep: 'Bij klachten',
-    uitleg: 'Voor hoofdpijn, rugklachten, ischias, RSI en spieren die vastzitten.',
+    uitleg: 'Gerichte behandelingen, van migraine en ischias tot RSI.',
     regels: klachten,
   },
 ];
