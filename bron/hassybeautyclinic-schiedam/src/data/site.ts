@@ -76,7 +76,6 @@ const u = (id: string, w: number) => `https://images.unsplash.com/${id}?auto=for
 export const foto = {
   hero: (w: number) => u('photo-1790244342917-b08f24662dde', w),
   nagels: (w: number) => u('photo-1610992015762-45dca7fa3a85', w),
-  french: (w: number) => u('photo-1772322586754-34c9e6f5be6f', w),
   wimpers: (w: number) => u('photo-1589710751893-f9a6770ad71b', w),
   salon: (w: number) => u('photo-1792792747504-35e67572f529', w),
 };
