@@ -1,0 +1,228 @@
+---
+import Base from '../layouts/Base.astro';
+import Kop from '../components/Kop.astro';
+import Voet from '../components/Voet.astro';
+import { site, tijden, behandelingen, foto, srcset } from '../data/site';
+
+const heroSet = srcset(foto.hero, [640, 960, 1280, 1600]);
+
+// Samengevat uit de reviews op Treatwell (dagbestand). Bewust geen letterlijke citaten met namen,
+// want die mogen pas op de site na akkoord van de schrijver.
+const zeggen = [
+  { kop: 'Gezellige sfeer', tekst: 'Klanten noemen de salon gezellig.' },
+  { kop: 'Vriendelijk en gastvrij', tekst: 'Zo beschrijven klanten het personeel.' },
+  { kop: 'Goede prijzen', tekst: 'Klanten vinden de prijzen goed.' },
+  { kop: 'Op je gemak bij de laser', tekst: 'Professioneel, en met resultaat dat je ziet.' },
+  { kop: 'Al jaren dezelfde nagels', tekst: 'Er zijn klanten die al jaren voor hun nagels bij Larissa komen.' },
+];
+---
+<Base
+  title="HassyBeautyClinic | Schoonheidssalon aan de Broersvest in Schiedam"
+  description="Wenkbrauwen threaden, brow lamination, nagels, laserontharing en permanente make-up aan de Broersvest 54A in Schiedam. Maandag tot en met zaterdag open van 10.00 tot 18.00."
+  heroFoto={foto.hero(1280)}
+  heroSrcset={heroSet}
+>
+  <Kop />
+  <main id="inhoud">
+    <!-- Hero, schermvullend sfeerbeeld met de tekst links onderin. Rechts onder het cijfer als eerste bewijs. -->
+    <section class="op-foto relative isolate flex min-h-[100svh] items-end overflow-hidden bg-nacht text-wit">
+      <img
+        src={foto.hero(1280)}
+        srcset={heroSet}
+        sizes="100vw"
+        alt="Sfeerbeeld van wenkbrauwen die met een draad worden geëpileerd"
+        fetchpriority="high"
+        width="1600" height="1067"
+        class="absolute inset-0 -z-20 h-full w-full object-cover"
+      />
+      <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(27_25_34/0.92)_0%,rgb(27_25_34/0.55)_45%,rgb(27_25_34/0.25)_75%,rgb(27_25_34/0.45)_100%)] lg:bg-[linear-gradient(75deg,rgb(27_25_34/0.9)_0%,rgb(27_25_34/0.6)_42%,rgb(27_25_34/0.1)_75%)]"></div>
+      <div class="wrap grid gap-12 pb-14 pt-32 lg:grid-cols-12 lg:items-end lg:pb-20">
+        <div class="lg:col-span-8">
+          <p class="label text-lila">Schoonheidssalon in Schiedam</p>
+          <h1 class="mt-6 max-w-[15ch] text-4xl">Wenkbrauwen, nagels en huid. Aan de Broersvest.</h1>
+          <p class="mt-6 max-w-[38rem] text-lg text-wit/85">Threaden met draad, brow lamination, builder gel, laserontharing en permanente make-up. Maandag tot en met zaterdag open van 10.00 tot 18.00.</p>
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a href={site.mobielHref} class="knop-vol hover:bg-wit hover:text-grafiet">Bel {site.mobiel}</a>
+            <a href={site.treatwell} class="knop-licht">Online boeken via Treatwell</a>
+          </div>
+        </div>
+        <a href="#reviews" class="group hidden justify-self-end border-l border-wit/30 pl-6 lg:col-span-3 lg:col-start-10 lg:block">
+          <span class="block font-kop text-4xl font-bold leading-none tracking-[-0.05em]">{site.score}</span>
+          <span class="mt-1 block text-sm text-wit/80 group-hover:underline group-hover:underline-offset-4">gemiddeld uit {site.reviews} reviews op Treatwell</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Blikvanger, het cijfer groot. Wat klanten schrijven staat ernaast als rustige lijst, niet als kaartjes. -->
+    <section id="reviews" class="wrap grid gap-14 py-20 lg:grid-cols-12 lg:gap-10 lg:py-32">
+      <div class="rijs lg:col-span-5">
+        <p class="label text-violet">Reviews</p>
+        <p class="mt-6 font-kop text-reus font-extrabold leading-[0.8] tracking-[-0.06em] text-violet" aria-hidden="true">{site.score}</p>
+        <p class="mt-6 max-w-[22rem] text-lg"><strong class="font-semibold">Gemiddeld een {site.score} van 5</strong>, uit {site.reviews} reviews op Treatwell.</p>
+        <p class="mt-4 max-w-[22rem] text-leisteen">Op bottin.nl een {site.bottinScore} uit {site.bottinStemmen} stemmen. Allemaal vijf sterren.</p>
+      </div>
+      <div class="rijs lg:col-span-7 lg:pt-16">
+        <h2 class="text-3xl">{site.reviews} reviews. Dit schrijven klanten.</h2>
+        <ul class="mt-10 border-b border-lijn">
+          {zeggen.map((z) => (
+            <li class="grid gap-1 border-t border-lijn py-5 sm:grid-cols-[13rem_1fr] sm:gap-6">
+              <h3 class="text-lg">{z.kop}</h3>
+              <p class="text-leisteen">{z.tekst}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 text-sm text-leisteen">Samengevat uit de reviews op Treatwell. <a class="link font-semibold text-grafiet" href={site.treatwell}>Lees ze daar zelf</a></p>
+      </div>
+    </section>
+
+    <!-- Behandelingen als genummerde regels op donker, met twee sfeerbeelden die rechts meeschuiven. -->
+    <section id="behandelingen" class="op-donker bg-nacht text-wit">
+      <div class="wrap py-20 lg:py-32">
+        <div class="grid gap-6 lg:grid-cols-12 lg:gap-10">
+          <div class="rijs lg:col-span-7">
+            <p class="label text-lila">Behandelingen</p>
+            <h2 class="mt-6 text-3xl">Van je wenkbrauwen tot je nagels, onder één dak.</h2>
+          </div>
+          <p class="rijs text-lg text-nevel lg:col-span-4 lg:col-start-9 lg:self-end">Een klant schreef dat het fijn is dat alles op één plek kan. Dit zijn de behandelingen die de salon op Treatwell aanbiedt.</p>
+        </div>
+
+        <div class="mt-16 grid gap-14 lg:grid-cols-12 lg:gap-10">
+          <ol class="lg:col-span-7">
+            {behandelingen.map((b) => (
+              <li class="rijs grid grid-cols-[2.75rem_1fr] gap-x-4 border-t border-wit/12 py-8 sm:grid-cols-[4rem_1fr]">
+                <span class="font-kop text-sm font-semibold text-lila" aria-hidden="true">{b.nr}</span>
+                <div>
+                  <h3 class="text-2xl">{b.groep}</h3>
+                  <p class="mt-2 text-sm font-semibold text-lila">{b.items.join(', ')}</p>
+                  <p class="mt-3 max-w-[34rem] text-nevel">{b.tekst}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <div class="grid content-start gap-4 sm:grid-cols-2 lg:sticky lg:top-8 lg:col-span-4 lg:col-start-9 lg:grid-cols-1 lg:self-start">
+            <img
+              src={foto.nagels(900)}
+              srcset={srcset(foto.nagels, [500, 700, 900, 1200])}
+              sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
+              alt="Sfeerbeeld van een hand met lichtroze gelakte nagels op een zachte witte ondergrond"
+              loading="lazy"
+              width="900" height="1125"
+              class="aspect-[4/5] w-full rounded-sm bg-grafiet object-cover"
+            />
+            <img
+              src={foto.wimpers(900)}
+              srcset={srcset(foto.wimpers, [500, 700, 900, 1200])}
+              sizes="(min-width: 1024px) 30vw, (min-width: 640px) 50vw, 100vw"
+              alt="Sfeerbeeld van wimperextensions die met een pincet worden gezet"
+              loading="lazy"
+              width="900" height="675"
+              class="aspect-[4/5] w-full rounded-sm bg-grafiet object-cover sm:mt-16 lg:mt-0 lg:ml-[18%] lg:w-[82%] lg:aspect-[4/3]"
+            />
+          </div>
+        </div>
+
+        <div class="rijs mt-16 flex flex-col gap-6 border-t border-wit/12 pt-10 sm:flex-row sm:items-center sm:justify-between">
+          <p class="max-w-[34rem] text-nevel">Prijzen en vrije tijden zie je per behandeling op Treatwell. Eerst iets vragen? Bel gewoon even.</p>
+          <div class="flex flex-wrap gap-3">
+            <a href={site.treatwell} class="knop-vol hover:bg-wit hover:text-grafiet">Bekijk prijzen en boek</a>
+            <a href={site.mobielHref} class="knop-licht">Bel {site.mobiel}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wie je behandelt. Alleen voornamen en alleen wat de reviews zeggen, niemand wordt eigenaar genoemd. -->
+    <section id="wie" class="wrap py-20 lg:py-32">
+      <div class="grid gap-6 lg:grid-cols-12 lg:gap-10">
+        <div class="rijs lg:col-span-5">
+          <p class="label text-violet">In de stoel</p>
+          <h2 class="mt-6 text-3xl">Twee namen die je in de reviews tegenkomt.</h2>
+        </div>
+      </div>
+      <div class="mt-14 grid gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+        <article class="rijs border-t-2 border-grafiet pt-6 lg:col-span-5">
+          <h3 class="text-4xl">Hassy</h3>
+          <p class="mt-4 text-lg">Wenkbrauwen threaden, wimperextensions en laserontharing.</p>
+          <p class="mt-3 text-leisteen">In de reviews op Treatwell staat de naam Hassy bij threaden, wimpers en laser.</p>
+        </article>
+        <article class="rijs border-t-2 border-grafiet pt-6 md:mt-24 lg:col-span-5 lg:col-start-8">
+          <h3 class="text-4xl">Larissa</h3>
+          <p class="mt-4 text-lg">Nagels. Builder gel, gellak en French.</p>
+          <p class="mt-3 text-leisteen">In de reviews staat de naam Larissa bij de nagels. Er zijn klanten die al jaren voor hun nagels terugkomen.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bezoek. Adres en tijden zoals bottin.nl ze noemt, de dag van vandaag gemarkeerd. -->
+    <section id="bezoek" class="border-t border-lijn bg-wit">
+      <div class="wrap grid gap-12 py-20 lg:grid-cols-12 lg:items-start lg:gap-10 lg:py-32">
+        <div class="rijs lg:col-span-5">
+          <p class="label text-violet">Bezoek</p>
+          <h2 class="mt-6 text-3xl">Broersvest 54A, Schiedam.</h2>
+          <address class="mt-8 not-italic text-lg leading-relaxed">
+            {site.naam}<br />
+            {site.straat}<br />
+            {site.postcode} {site.plaats}
+          </address>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href={site.route} class="knop-vol">Route in Google Maps</a>
+            <a href={site.mobielHref} class="knop-lijn">Bel {site.mobiel}</a>
+          </div>
+
+          <h3 class="mt-14 text-xl">Openingstijden</h3>
+          <table class="mt-4 w-full max-w-[26rem] text-left">
+            <caption class="sr-only">Openingstijden per dag</caption>
+            <tbody>
+              {tijden.map((t) => (
+                <tr data-dag={t.dagNr} class="border-b border-lijn [&.vandaag]:font-semibold [&.vandaag]:text-violet">
+                  <th scope="row" class="py-2.5 pr-4 font-normal [.vandaag_&]:font-semibold">{t.dag} <span class="vandaag-label text-xs uppercase tracking-[0.12em]" hidden>vandaag</span></th>
+                  <td class:list={['py-2.5 text-right', t.tijd === 'gesloten' && 'text-leisteen']}>{t.tijd}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="mt-4 text-sm text-leisteen">Rond feestdagen kunnen de tijden anders zijn. Bel bij twijfel even.</p>
+        </div>
+        <img
+          src={foto.salon(1200)}
+          srcset={srcset(foto.salon, [600, 900, 1200, 1600])}
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          alt="Sfeerbeeld van twee rieten stoelen en een tafeltje met een plant in een lichte salon"
+          loading="lazy"
+          width="1200" height="1400"
+          class="rijs aspect-[4/3] w-full rounded-sm bg-lijn object-cover lg:col-span-6 lg:col-start-7 lg:aspect-[6/7]"
+        />
+      </div>
+    </section>
+
+    <!-- Vraag stellen. In het voorstel verstuurt het formulier niets en staat er geen verzendknop. -->
+    <section id="contact" class="border-t border-lijn pb-20 lg:pb-32">
+      <div class="wrap grid gap-12 pt-20 lg:grid-cols-12 lg:gap-10 lg:pt-28">
+        <div class="lg:col-span-5">
+          <p class="label text-violet">Vraag</p>
+          <h2 class="mt-6 text-3xl">Iets vragen voor je boekt?</h2>
+          <p class="mt-6 text-leisteen">Bijvoorbeeld welke behandeling bij je past, of wat er nodig is voor laser of permanente make-up. Laat je naam en nummer achter, dan bellen we je terug.</p>
+        </div>
+        <form class="grid gap-5 lg:col-span-6 lg:col-start-7" action="#" method="post" onsubmit="return false">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="grid gap-2 text-sm font-semibold">Naam
+              <input name="naam" type="text" autocomplete="name" class="min-h-12 rounded-sm border border-leisteen/60 bg-wit px-4 text-base font-normal" />
+            </label>
+            <label class="grid gap-2 text-sm font-semibold">Telefoonnummer
+              <input name="telefoon" type="tel" autocomplete="tel" class="min-h-12 rounded-sm border border-leisteen/60 bg-wit px-4 text-base font-normal" />
+            </label>
+          </div>
+          <label class="grid gap-2 text-sm font-semibold">Je vraag
+            <textarea name="vraag" rows="4" class="rounded-sm border border-leisteen/60 bg-wit px-4 py-3 text-base font-normal"></textarea>
+          </label>
+          {site.voorstel ? (
+            <p class="border-l-4 border-violet bg-wit px-4 py-3 text-sm text-leisteen">Dit is een ontwerpvoorstel, het formulier verstuurt niets. Bel {site.naam} rechtstreeks op <a href={site.mobielHref} class="link font-semibold text-grafiet">{site.mobiel}</a>.</p>
+          ) : (
+            <button type="submit" class="knop-vol justify-self-start">Versturen</button>
+          )}
+        </form>
+      </div>
+    </section>
+  </main>
+  <Voet />
+</Base>

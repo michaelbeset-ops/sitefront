@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/* Alleen het latin-subset, zelf gehost. Geen verzoek naar Google Fonts. */
+@font-face {
+  font-family: "Sora";
+  src: url("@fontsource-variable/sora/files/sora-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Golos Text";
+  src: url("@fontsource-variable/golos-text/files/golos-text-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 400 900; font-style: normal; font-display: swap;
+}
+
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  /* Koel lila papier met grafiet, en één violet voor knoppen, cijfers en de draad. */
+  --color-melk: #f3f0f6;
+  --color-wit: #fcfbfd;
+  --color-grafiet: #1b1922;
+  --color-nacht: #221d2c;
+  --color-leisteen: #56526a; /* lopende tekst op melk, 6,6:1 */
+  --color-violet: #5b3fa3;   /* op melk 6,9:1, witte tekst erop 7,6:1 */
+  --color-lila: #c7b6f0;     /* violet als tekst op nacht, 8,9:1 */
+  --color-nevel: #a39cb6;    /* lopende tekst op nacht, 6,2:1 */
+  --color-lijn: #ddd6e6;
+
+  --font-kop: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-tekst: "Golos Text", "Segoe UI", system-ui, sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.4rem;
+  --text-2xl: clamp(1.6rem, 1.3rem + 1.1vw, 2.2rem);
+  --text-3xl: clamp(2.1rem, 1.4rem + 2.6vw, 3.6rem);
+  --text-4xl: clamp(2.35rem, 1.2rem + 4.4vw, 5.4rem);
+  --text-reus: clamp(7rem, 4rem + 14vw, 17rem);
+
+  --radius-sm: 3px;
+  --radius-pil: 999px;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-melk text-grafiet font-tekst text-base leading-relaxed antialiased; }
+  /* Sora is breed en geometrisch, zwaar gezet met strakke spatiëring voor een precieze kliniekuitstraling. */
+  h1, h2 { @apply font-kop; font-weight: 750; letter-spacing: -0.035em; line-height: 1.02; text-wrap: balance; }
+  h3 { @apply font-kop; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-violet); outline-offset: 3px; }
+  .op-donker :focus-visible, .op-foto :focus-visible { outline-color: var(--color-lila); }
+  ::selection { background: var(--color-violet); color: var(--color-wit); }
+  [id] { scroll-margin-top: 5rem; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[80rem] px-5 sm:px-8 lg:px-12; }
+  /* Label met een stukje gedraaide draad ervoor, het merkteken van deze site (threading). */
+  .label { @apply flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.16em]; }
+  .label::before {
+    content: ""; width: 2.75rem; height: 12px; flex: none; background: currentColor;
+    -webkit-mask: var(--draad) center / contain no-repeat; mask: var(--draad) center / contain no-repeat;
+  }
+  .link { @apply underline decoration-violet decoration-2 underline-offset-4 hover:decoration-current; }
+}
+
+:root {
+  --draad: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 12'%3E%3Cpath d='M0 6h15c3 0 4-4 7-4s4 8 7 8 4-4 7-4h8' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3Cpath d='M15 6c3 0 4 4 7 4s4-8 7-8 4 4 7 4' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+
+@utility knop { @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-pil px-6 text-sm font-semibold transition-colors duration-200; }
+@utility knop-vol { @apply knop bg-violet text-wit hover:bg-grafiet; }
+@utility knop-licht { @apply knop border border-wit/70 text-wit hover:bg-wit hover:text-grafiet; }
+@utility knop-lijn { @apply knop border border-grafiet text-grafiet hover:bg-grafiet hover:text-wit; }
+
+/* Rustig binnenkomen bij scrollen, alleen als JS draait en beweging gewenst is. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .rijs { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .js .rijs.in { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
