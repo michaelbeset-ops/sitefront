@@ -1,0 +1,210 @@
+---
+import Base from '../layouts/Base.astro';
+import Kop from '../components/Kop.astro';
+import Voet from '../components/Voet.astro';
+import { site, klachten, prijzen, tijden, genoemd, foto, srcset, url } from '../data/site';
+
+const heroSet = srcset(foto.hero, [640, 960, 1280, 1600]);
+const aandeel = Math.round((site.vijfSterren / site.reviews) * 1000) / 10;
+const aandeelNl = String(aandeel).replace('.', ',');
+---
+<Base
+  title="Vital Massagesalon Zwijndrecht | Massage in een eigen, rustige ruimte"
+  description="Massagesalon in Zwijndrecht met privé-ruimtes. Relax, sport, nek-schouder-rug, chronische pijn, voetreflex, zwangerschap en duomassage. Zeven dagen per week open, 4,9 uit 502 reviews."
+  heroFoto={foto.hero(1600)}
+  heroSrcset={heroSet}
+>
+  <!-- Hero, volledig foto. Tekst linksonder, de score als tegenwicht rechtsonder. -->
+  <section class="op-donker relative isolate flex min-h-[92svh] flex-col overflow-hidden bg-den text-wit">
+    <img
+      src={foto.hero(1600)} srcset={heroSet} sizes="100vw" alt="" width="1600" height="1067"
+      fetchpriority="high" decoding="async"
+      class="hero-foto absolute inset-0 -z-10 h-full w-full object-cover object-[60%_center]"
+    />
+    <!-- Donker verloop van linksonder, zodat de tekst op elke foto leesbaar blijft. -->
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(21_48_43/0.92)_0%,rgb(21_48_43/0.55)_45%,rgb(21_48_43/0.25)_100%)] md:bg-[linear-gradient(to_right,rgb(21_48_43/0.88)_0%,rgb(21_48_43/0.5)_50%,rgb(21_48_43/0.1)_100%)]"></div>
+    <Kop licht />
+    <div id="inhoud" class="wrap mt-auto grid gap-10 pb-12 pt-24 md:grid-cols-12 md:items-end md:pb-16">
+      <div class="md:col-span-8">
+        <p class="label text-perzik">Massagesalon in Zwijndrecht</p>
+        <h1 class="mt-4 text-5xl">Een eigen ruimte, en verder alleen rust.</h1>
+        <p class="mt-6 max-w-xl text-lg text-wit/90">Relax, sport, nek en rug, chronische pijn, voetreflex en zwangerschap. Alleen of met z’n tweeën. Zeven dagen per week open.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={site.boeken} class="knop knop-perzik">Afspraak maken</a>
+          <a href={site.mobielHref} class="knop knop-lijn">Bel {site.mobiel}</a>
+        </div>
+      </div>
+      <a href={url('#reviews')} class="group block border-t border-wit/30 pt-5 md:col-span-3 md:col-start-10 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+        <span class="font-kop font-extrabold tracking-[-0.03em] text-5xl leading-none">{site.score}</span>
+        <span class="mt-2 block text-sm text-wit/85">uit {site.reviews} reviews op Salonkee. <span class="underline underline-offset-4 group-hover:text-perzik">Lees wat klanten zeggen</span></span>
+      </a>
+    </div>
+  </section>
+
+  <main>
+    <!-- Ingang via de klacht, niet via de naam van de massage. Zo vindt iemand zonder vakkennis meteen zijn behandeling. -->
+    <section id="massages" class="wrap scroll-mt-6 py-20 md:py-28">
+      <div class="grid gap-12 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <p class="label text-roest">Massages</p>
+          <h2 class="mt-4 text-4xl">Waar heb je last van?</h2>
+          <p class="mt-6 max-w-md text-mos">Kies wat bij je past. Het team werkt met verschillende technieken en past de massage aan jou aan. Twijfel je, bel dan even.</p>
+          <img src={foto.rug(900)} srcset={srcset(foto.rug, [600, 900, 1200])} sizes="(min-width: 768px) 38vw, 100vw" alt="Sfeerbeeld van een rugmassage" width="900" height="1100" loading="lazy" decoding="async" class="mt-10 hidden aspect-[5/4] w-full rounded-sm object-cover md:block" />
+        </div>
+        <ol class="md:col-span-7 md:pt-16">
+          {klachten.map((k, i) => (
+            <li class="grid grid-cols-[2.25rem_1fr] gap-x-4 border-t border-lijn py-6 last:border-b">
+              <span class="font-kop font-extrabold tracking-[-0.03em] text-xl text-roest">{String(i + 1).padStart(2, '0')}</span>
+              <div>
+                <h3 class="text-2xl">{k.waar}</h3>
+                <p class="mt-2 flex flex-wrap items-baseline gap-x-3 text-sm text-mos"><span class="font-bold text-den">{k.massage}</span><span>vanaf € {k.prijs}</span></p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <p class="mt-10 max-w-2xl text-mos md:ml-[41.666%] md:pl-0">Daarnaast doet de salon Hilot massage, lymfedrainage, lymfedrainage bij lipoedeem, post partum massage, kindermassage, gezichtsmassage en de Vital Natural Facelift. <a href={url('#prijzen')} class="font-bold text-roest underline underline-offset-4">Alle prijzen</a></p>
+    </section>
+
+    <!-- De privé-ruimte is wat Vital op Salonkee zelf benadrukt. Foto groot, tekst ernaast verschoven. -->
+    <section class="bg-wit">
+      <div class="wrap grid items-center gap-10 py-20 md:grid-cols-12 md:py-24">
+        <img src={foto.rust(1200)} srcset={srcset(foto.rust, [600, 900, 1200, 1600])} sizes="(min-width: 768px) 55vw, 100vw" alt="Sfeerbeeld met kaarsen, een opgerolde handdoek en een geurstokjes-flesje" width="1200" height="800" loading="lazy" decoding="async" class="aspect-[3/2] w-full rounded-sm object-cover md:col-span-7" />
+        <div class="md:col-span-4 md:col-start-9">
+          <h2 class="text-3xl">Niemand die meekijkt.</h2>
+          <p class="mt-5">Bij Vital word je gemasseerd in een privé-ruimte, zodat je echt tot rust komt. Alleen jij en degene die je masseert.</p>
+          <p class="mt-4 text-mos">Kom je met z’n tweeën, dan kan dat in één ruimte.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blikvanger. De vaste klant die al vier jaar elke maand met zijn vrouw komt, zonder naam en niet als letterlijk citaat. -->
+    <section id="samen" class="op-donker scroll-mt-6 bg-den text-kalk">
+      <div class="wrap grid gap-12 py-20 md:grid-cols-12 md:py-28">
+        <div class="md:col-span-7">
+          <p class="label text-perzik">Duomassage</p>
+          <h2 class="mt-5 text-5xl">Vier jaar lang, elke maand, samen.</h2>
+          <p class="mt-8 max-w-xl text-lg text-kalk/90">Een vaste klant schrijft op Salonkee dat hij al vier jaar elke maand met zijn vrouw een duomassage boekt. Bij Vital kan een duomassage in één ruimte, dus je ligt gewoon naast elkaar.</p>
+          <a href={site.boeken} class="knop knop-perzik mt-10">Duomassage boeken</a>
+        </div>
+        <div class="md:col-span-4 md:col-start-9 md:pt-4">
+          <p class="text-sm font-bold text-kalk/80">Met z’n tweeën, vanaf</p>
+          <ul class="mt-4">
+            {prijzen.flatMap((g) => g.regels).filter((r) => r.duo).slice(0, 6).map((r) => (
+              <li class="flex items-baseline gap-3 border-b border-kalk/15 py-3 text-sm">
+                <span class="min-w-0 flex-1">{r.naam}</span><span class="whitespace-nowrap font-kop font-extrabold tracking-[-0.03em] text-xl text-perzik">€ {r.duo}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-4 text-xs text-kalk/70">Prijs voor twee personen samen.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prijzen als een kaart aan de muur. Solo en duo naast elkaar, zodat je ziet wat samen kost. -->
+    <section id="prijzen" class="wrap scroll-mt-6 py-20 md:py-28">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p class="label text-roest">Prijzen</p>
+          <h2 class="mt-4 text-4xl">Alle behandelingen</h2>
+        </div>
+        <p class="max-w-sm text-sm text-mos">Alle bedragen zijn vanaf-prijzen in euro, zoals op Salonkee. De precieze prijs en duur zie je bij het boeken.</p>
+      </div>
+      <div class="mt-12 grid gap-x-16 gap-y-12 md:grid-cols-2">
+        {prijzen.map((g) => (
+          <div>
+            <div class="flex items-baseline gap-2 border-b-2 border-den pb-2 sm:gap-3">
+              <h3 class="flex-1 text-2xl">{g.groep}</h3>
+              <span class="w-[3.4rem] text-right text-xs font-bold text-mos sm:w-16">Alleen</span>
+              <span class="w-[3.4rem] text-right text-xs font-bold text-mos sm:w-16">Samen</span>
+            </div>
+            <ul>
+              {g.regels.map((r) => (
+                <li class="flex items-baseline gap-2 border-b border-lijn py-3 sm:gap-3">
+                  <span class="min-w-0 flex-1 text-[0.95rem] sm:flex-none sm:text-[0.98rem]">{r.naam}</span>
+                  <span class="stip hidden sm:block" aria-hidden="true"></span>
+                  <span class="w-[3.4rem] shrink-0 whitespace-nowrap text-right font-bold tabular-nums sm:w-16">{r.solo ? `€ ${r.solo}` : <><span class="text-mos" aria-hidden="true">·</span><span class="sr-only">niet los te boeken</span></>}</span>
+                  <span class="w-[3.4rem] shrink-0 whitespace-nowrap text-right font-bold tabular-nums text-roest sm:w-16">{r.duo ? `€ ${r.duo}` : <><span class="text-mos" aria-hidden="true">·</span><span class="sr-only">niet als duo</span></>}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div class="mt-12 flex flex-wrap gap-3">
+        <a href={site.boeken} class="knop knop-roest">Kies je massage op Salonkee</a>
+        <a href={site.mobielHref} class="knop knop-lijn">Bel {site.mobiel}</a>
+      </div>
+    </section>
+
+    <!-- Reviews. Geen losse citaten met naam, wel de cijfers en wat steeds terugkomt. -->
+    <section id="reviews" class="scroll-mt-6 bg-wit">
+      <div class="wrap grid gap-12 py-20 md:grid-cols-12 md:py-28">
+        <div class="md:col-span-6">
+          <p class="label text-roest">Reviews op Salonkee</p>
+          <p class="mt-5 flex items-end gap-4"><span class="font-kop font-extrabold tracking-[-0.03em] text-[clamp(5rem,3rem+9vw,10rem)] leading-[0.8]">{site.score}</span><span class="pb-2 text-mos">uit 5</span></p>
+          <h2 class="mt-8 text-3xl">{site.vijfSterren} van de {site.reviews} klanten geven vijf sterren.</h2>
+          <div class="mt-6 h-3 w-full max-w-md overflow-hidden rounded-full bg-kalk" role="img" aria-label={`${aandeelNl} procent van de reviews is vijf sterren`}>
+            <div class="vol h-full rounded-full bg-roest" style={`width:${aandeel}%`}></div>
+          </div>
+          <p class="mt-3 text-sm text-mos">{aandeelNl}% vijf sterren</p>
+        </div>
+        <div class="md:col-span-5 md:col-start-8">
+          <h3 class="text-2xl">Wat klanten steeds noemen</h3>
+          <ul class="mt-6">
+            {genoemd.map((g) => (
+              <li class="flex items-center gap-4 border-t border-lijn py-4 text-lg last:border-b">
+                <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" class="shrink-0 text-roest"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                {g}
+              </li>
+            ))}
+          </ul>
+          <p class="mt-6 text-mos">En veel vaste klanten die al jaren terugkomen.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Praktisch. Adres, tijden met vandaag gemarkeerd, en het formulier dat in het voorstel niets verstuurt. -->
+    <section id="langskomen" class="wrap scroll-mt-6 py-20 md:py-28">
+      <div class="grid gap-14 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <p class="label text-roest">Langskomen</p>
+          <h2 class="mt-4 text-4xl">Elke dag open, ook in het weekend.</h2>
+          <address class="mt-8 not-italic">
+            <p class="text-lg font-bold">{site.straat}</p>
+            <p class="text-lg">{site.postcode} {site.plaats}</p>
+          </address>
+          <p class="mt-4"><a href={site.route} class="font-bold text-roest underline underline-offset-4">Route plannen</a></p>
+          <p class="mt-6"><a href={site.mobielHref} class="font-kop font-extrabold tracking-[-0.03em] text-3xl underline-offset-4 hover:underline">{site.mobiel}</a></p>
+          <p class="mt-1 text-sm text-mos">Bel de salon, of boek zelf een tijd via Salonkee.</p>
+        </div>
+        <div class="md:col-span-6 md:col-start-7">
+          <h3 class="text-2xl">Openingstijden</h3>
+          <dl class="mt-5">
+            {tijden.map((t) => (
+              <div data-dag={t.kort} class="group flex items-baseline justify-between gap-4 border-b border-lijn py-2.5 data-[vandaag]:font-bold">
+                <dt>{t.dag}<span class="ml-2 hidden text-xs font-bold uppercase tracking-[0.12em] text-roest group-data-[vandaag]:inline">vandaag</span></dt>
+                <dd class="whitespace-nowrap tabular-nums">{t.tijd}</dd>
+              </div>
+            ))}
+          </dl>
+
+          <form class="mt-12 rounded-sm bg-wit p-6 md:p-8" aria-describedby="formulier-uit" onsubmit="return false">
+            <h3 class="text-2xl">Een vraag stellen</h3>
+            <div class="mt-5 grid gap-4">
+              <label class="grid gap-1.5 text-sm font-bold">Je naam
+                <input type="text" name="naam" autocomplete="name" class="rounded-sm border border-lijn bg-kalk px-3 py-2.5 font-normal" />
+              </label>
+              <label class="grid gap-1.5 text-sm font-bold">Je vraag
+                <textarea name="vraag" rows="3" class="rounded-sm border border-lijn bg-kalk px-3 py-2.5 font-normal"></textarea>
+              </label>
+            </div>
+            <p id="formulier-uit" class="mt-5 border-l-2 border-roest pl-4 text-sm text-mos">Dit is een voorstel, het formulier verstuurt nog niets. Bel de salon op <a href={site.mobielHref} class="font-bold text-den underline underline-offset-4">{site.mobiel}</a>, of boek direct via <a href={site.boeken} class="font-bold text-den underline underline-offset-4">Salonkee</a>.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Voet />
+</Base>
