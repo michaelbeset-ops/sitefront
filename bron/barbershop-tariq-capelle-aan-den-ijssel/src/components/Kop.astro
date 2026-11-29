@@ -1,0 +1,38 @@
+---
+import Paal from './Paal.astro';
+import { site, url } from '../data/site';
+interface Props { thuis?: boolean }
+const { thuis = true } = Astro.props;
+// Op de homepage ankers, op andere pagina's terug naar de homepage met anker.
+const a = (id: string) => (thuis ? `#${id}` : `${url()}#${id}`);
+const menu = [
+  ['diensten', 'Diensten'],
+  ['beoordelingen', 'Beoordelingen'],
+  ['tijden', 'Openingstijden'],
+  ['langskomen', 'Langskomen'],
+];
+---
+<header class:list={['z-30 w-full', thuis ? 'absolute text-zeep' : 'relative bg-nacht text-zeep']}>
+  <div class="wrap flex items-center justify-between gap-6 py-4">
+    <a href={url()} class="flex items-center gap-3 leading-none">
+      <Paal class="h-9 w-auto text-zeep" />
+      <span class="flex flex-col">
+        <span class="font-kop text-[2rem] font-[900] uppercase leading-[0.8]">Tariq</span>
+        <span class="mt-1 text-[0.6875rem] font-bold uppercase tracking-[0.22em] opacity-85">Barbershop</span>
+      </span>
+    </a>
+    <nav aria-label="Hoofdmenu" class="hidden items-center gap-7 text-sm font-semibold lg:flex">
+      {menu.map(([id, naam]) => <a href={a(id)} class="opacity-90 hover:opacity-100 hover:underline hover:decoration-rood-licht hover:decoration-2 hover:underline-offset-8">{naam}</a>)}
+      <a href={site.mobielHref} class="knop-vol min-h-11 px-5">Bel {site.mobiel}</a>
+    </nav>
+    <details class="relative lg:hidden">
+      <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-bold [&::-webkit-details-marker]:hidden">
+        <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M1 1h20M1 11h13" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+        Menu
+      </summary>
+      <div class="absolute right-0 top-full mt-2 w-60 border border-lijn bg-wit p-2 text-nacht">
+        {menu.map(([id, naam]) => <a href={a(id)} class="block px-3 py-3 text-base font-semibold hover:bg-zeep">{naam}</a>)}
+      </div>
+    </details>
+  </div>
+</header>
