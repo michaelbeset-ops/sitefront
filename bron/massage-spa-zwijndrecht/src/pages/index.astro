@@ -1,0 +1,242 @@
+---
+import Base from '../layouts/Base.astro';
+import Kop from '../components/Kop.astro';
+import Voet from '../components/Voet.astro';
+import Stenen from '../components/Stenen.astro';
+import { site, menu, tijden, sterren, foto } from '../data/site';
+
+const heroSrcset = [800, 1200, 1600, 2000].map((w) => `${foto.hero(w)} ${w}w`).join(', ');
+const totaal = sterren.reduce((n, s) => n + s.keer, 0);
+
+// De route van het team, zoals de salon die zelf op Salonkee vertelt.
+const route = [
+  { plek: 'Thailand', wat: 'Daar werd het team opgeleid, officieel gediplomeerd in 2015.' },
+  { plek: 'Nederland', wat: 'Daarna volgden verdere cursussen hier.' },
+  { plek: 'Pijnacker', wat: 'Vanaf 2019 een eigen praktijk.' },
+  { plek: 'Zwijndrecht', wat: 'Nu de eigen salon aan de Passage.' },
+];
+
+const genoemd = [
+  'De sfeervolle zaak',
+  'Het vriendelijke personeel',
+  'De rustige ruimte',
+  'Een stevige thaise massage',
+  'Met energie weer naar buiten',
+];
+---
+<Base
+  title="Massage & Spa Zwijndrecht | Thaise massage aan de Passage"
+  description="Traditionele thaise massage, hot oil, hotstone, Bellabaci cupping en bodyscrubs aan de Passage 9 in Zwijndrecht. Altijd één op één. Online boeken via Salonkee."
+  heroFoto={foto.hero(1600)}
+  heroSrcset={heroSrcset}
+>
+  <Kop />
+  <main id="inhoud">
+    <!-- Hero: volledig foto, tekst onderin links, zodat het midden van de foto rust houdt. -->
+    <section class="op-donker relative isolate flex min-h-[100svh] items-end overflow-hidden bg-tamarinde text-room">
+      <img
+        src={foto.hero(1600)}
+        srcset={heroSrcset}
+        sizes="100vw"
+        alt="Sfeerbeeld van een rugmassage"
+        class="absolute inset-0 -z-20 h-full w-full object-cover"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--color-tamarinde)_8%,color-mix(in_srgb,var(--color-tamarinde)_72%,transparent)_45%,color-mix(in_srgb,var(--color-tamarinde)_30%,transparent)_100%)]"></div>
+      <div class="wrap grid gap-10 pb-14 pt-36 lg:grid-cols-12 lg:items-end lg:pb-20">
+        <div class="lg:col-span-8">
+          <p class="label text-saffraan">Passage 9, Zwijndrecht</p>
+          <h1 class="mt-5 text-5xl">Authentieke thaise massage, altijd één op één</h1>
+          <p class="mt-6 max-w-xl text-lg text-room/90">Het team leerde het vak in Thailand. Jij kiest of het stevig mag, en je ligt altijd alleen in een rustige ruimte.</p>
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a href={site.boeken} class="knop knop-saffraan">Online boeken</a>
+            <a href={site.mobielHref} class="knop knop-lijn">Bel {site.mobiel}</a>
+          </div>
+        </div>
+        <a href="#reviews" class="group flex items-end gap-4 border-t border-room/25 pt-6 lg:col-span-4 lg:justify-self-end lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <span class="font-kop text-6xl leading-[0.8] text-saffraan lg:text-[7rem]">4,9</span>
+          <span class="pb-1 text-sm leading-snug text-room/90">uit 412 reviews<br />op Salonkee<br /><span class="underline underline-offset-4 group-hover:text-saffraan">Lees wat klanten zeggen</span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Behandelingen en prijzen. Foto blijft op desktop naast de lijst staan, de lijst is het werk. -->
+    <section id="behandelingen" class="scroll-mt-4 py-20 lg:py-28">
+      <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="lg:col-span-5">
+          <div class="lg:sticky lg:top-10">
+            <p class="label text-kurkuma">Behandelingen</p>
+            <h2 class="mt-4 text-4xl">Thais, met olie of met warme stenen</h2>
+            <p class="mt-6 max-w-md text-bast">Thaise massage is de basis. Daarnaast ontspanningsmassage, gerichte behandeling bij rug-, nek-, schouder- en hoofdpijnklachten, cupping en bodyscrubs. De prijzen zijn vanafprijzen. Op Salonkee zie je alle opties en kies je meteen een tijd.</p>
+            <a href={site.boeken} class="knop knop-donker mt-8">Kies een tijd op Salonkee</a>
+            <img
+              src={foto.stenen(900)}
+              srcset={`${foto.stenen(600)} 600w, ${foto.stenen(900)} 900w, ${foto.stenen(1200)} 1200w`}
+              sizes="(min-width: 1024px) 34vw, 100vw"
+              alt="Sfeerbeeld van gladde zwarte stenen op een rug tijdens een hotstone massage"
+              class="mt-10 aspect-[4/3] w-full bg-klei object-cover"
+              loading="lazy"
+              decoding="async"
+              width="900"
+              height="675"
+            />
+          </div>
+        </div>
+        <div class="grid gap-12 sm:grid-cols-2 sm:gap-x-10 lg:col-span-7 lg:pt-2">
+          {menu.map((g) => (
+            <div>
+              <h3 class="text-2xl">{g.groep}</h3>
+              <p class="mt-2 text-sm text-bast">{g.noot}</p>
+              <ul class="mt-5 grid gap-3 border-t border-lijn pt-5">
+                {g.items.map((i) => (
+                  <li class="flex items-baseline gap-2">
+                    <span>{i.naam}{i.noot && <span class="block text-sm text-bast">{i.noot}</span>}</span>
+                    <span class="stip" aria-hidden="true"></span>
+                    <span class="whitespace-nowrap font-semibold tabular-nums"><span class="text-xs font-medium text-bast">vanaf </span>€&nbsp;{i.prijs}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Blikvanger: 412 reviews en geen enkele onder de vier sterren. -->
+    <section id="reviews" class="op-donker scroll-mt-4 bg-tamarinde py-20 text-room lg:py-28">
+      <div class="wrap">
+        <div class="grid gap-12 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-6">
+            <p class="label text-saffraan">Reviews op Salonkee</p>
+            <p class="mt-4 font-kop text-6xl leading-[0.85] tracking-[-0.03em] text-saffraan">4,9</p>
+            <h2 class="mt-6 max-w-lg text-3xl">412 reviews, en niet één onder de vier sterren</h2>
+          </div>
+          <div class="lg:col-span-5 lg:col-start-8">
+            <ul class="grid gap-3" aria-label="Verdeling van de reviews">
+              {sterren.map((s) => (
+                <li class="grid grid-cols-[5.5rem_1fr_2.5rem] items-center gap-3 text-sm">
+                  <span>{s.s} {s.s === 1 ? 'ster' : 'sterren'}</span>
+                  <span class="balk block h-2.5 bg-room/12"><span class="block h-full bg-saffraan" style={`width:${(s.keer / totaal) * 100}%`}></span></span>
+                  <span class="text-right tabular-nums text-room/85">{s.keer}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-20 grid gap-12 border-t border-room/20 pt-14 lg:grid-cols-12">
+          <figure class="lg:col-span-7">
+            <blockquote class="font-kop text-3xl leading-[1.15] tracking-[-0.015em]">
+              <p>Zelfs een masseuse schreef dat ze tijdens een sessie van twee uur helemaal tot rust kwam.</p>
+            </blockquote>
+            <figcaption class="mt-5 text-sm text-room/80">Samengevat uit een review op Salonkee, mei 2025</figcaption>
+          </figure>
+          <div class="lg:col-span-4 lg:col-start-9">
+            <h3 class="text-xl">Wat klanten vaak noemen</h3>
+            <ul class="mt-5 grid gap-3 text-room/90">
+              {genoemd.map((g) => (
+                <li class="flex gap-3"><span class="mt-[0.7em] h-px w-5 shrink-0 bg-saffraan" aria-hidden="true"></span>{g}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Het verhaal als route: van Thailand naar de Passage. Op mobiel van boven naar beneden. -->
+    <section id="verhaal" class="scroll-mt-4 bg-klei py-20 lg:py-28">
+      <div class="wrap">
+        <div class="max-w-2xl">
+          <p class="label text-kurkuma">Ons verhaal</p>
+          <h2 class="mt-4 text-4xl">Van Thailand, via Pijnacker, naar de Passage</h2>
+          <p class="mt-6 text-bast">De salon is gebouwd op authentieke thaise massage. Daarnaast doen we ontspanningsmassage, hot oil, hotstone, cupping en bodyscrubs.</p>
+        </div>
+        <ol class="mt-16 grid gap-0 md:grid-cols-4 md:gap-8">
+          {route.map((r, i) => (
+            <li class="relative border-l border-inkt/25 pb-10 pl-8 md:border-l-0 last:pb-1 md:border-t md:pb-0 md:pl-0 md:pt-8">
+              <span
+                class:list={[
+                  'absolute -left-[7px] top-1 h-3.5 w-3.5 rounded-full md:-top-[7px] md:left-0',
+                  i === route.length - 1 ? 'bg-kurkuma' : 'border border-inkt/50 bg-klei',
+                ]}
+                aria-hidden="true"
+              ></span>
+              <h3 class:list={['text-3xl', i === route.length - 1 && 'text-kurkuma']}>{r.plek}</h3>
+              <p class="mt-3 max-w-xs text-bast">{r.wat}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Eén op één: een praktisch punt dat klanten vooraf willen weten. -->
+    <section class="py-20 lg:py-28">
+      <div class="wrap grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+        <div class="lg:col-span-5">
+          <Stenen class="w-10 text-kurkuma" />
+          <h2 class="mt-6 text-4xl">Alleen jij en je masseur</h2>
+          <p class="mt-6 text-bast">Alle behandelingen zijn één op één. Een duomassage in dezelfde ruimte doen we niet. Kom je met z'n tweeën, boek dan twee behandelingen direct na elkaar.</p>
+          <a href={site.boeken} class="mt-8 inline-flex min-h-11 items-center font-semibold underline decoration-kurkuma decoration-2 underline-offset-[6px] hover:text-kurkuma">Twee tijden achter elkaar boeken</a>
+        </div>
+        <img
+          src={foto.ruimte(1200)}
+          srcset={`${foto.ruimte(700)} 700w, ${foto.ruimte(1200)} 1200w, ${foto.ruimte(1600)} 1600w`}
+          sizes="(min-width: 1024px) 55vw, 100vw"
+          alt="Sfeerbeeld van een opgemaakte massageruimte"
+          class="aspect-[16/11] w-full bg-klei object-cover lg:col-span-7"
+          loading="lazy"
+          decoding="async"
+          width="1200"
+          height="825"
+        />
+      </div>
+    </section>
+
+    <!-- Langskomen: adres, tijden en een formulier dat in het voorstel uit staat. -->
+    <section id="langskomen" class="scroll-mt-4 border-t border-lijn py-20 lg:py-28">
+      <div class="wrap grid gap-14 lg:grid-cols-12">
+        <div class="lg:col-span-4">
+          <p class="label text-kurkuma">Langskomen</p>
+          <h2 class="mt-4 text-4xl">Passage 9, Zwijndrecht</h2>
+          <p class="mt-6 text-bast">{site.straat}<br />{site.postcode} {site.plaats}</p>
+          <p class="mt-4"><a href={site.route} class="font-semibold underline decoration-kurkuma decoration-2 underline-offset-[6px]">Route in Google Maps</a></p>
+          <p class="mt-8"><a href={site.mobielHref} class="font-kop text-3xl tracking-[-0.01em] hover:text-kurkuma">{site.mobiel}</a></p>
+          <a href={site.boeken} class="knop knop-donker mt-6">Online boeken</a>
+        </div>
+        <div class="lg:col-span-4">
+          <h3 class="text-2xl">Openingstijden</h3>
+          <dl class="mt-5 grid border-t border-lijn">
+            {tijden.map((t) => (
+              <div class="flex justify-between gap-4 border-b border-lijn py-2.5">
+                <dt>{t.dag}</dt>
+                <dd class:list={['tabular-nums', t.tijd === 'Gesloten' && 'text-bast']}>{t.tijd}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="mt-4 text-sm text-bast">Buiten deze tijden kan het soms ook. Bel of vraag het even.</p>
+        </div>
+        <div class="lg:col-span-4">
+          <h3 class="text-2xl">Een vraag stellen</h3>
+          <form class="mt-5 grid gap-4" onsubmit="return false" aria-describedby="formulier-uit">
+            <label class="grid gap-1.5 text-sm font-medium">Naam
+              <input type="text" name="naam" autocomplete="name" class="min-h-12 border border-inkt/30 bg-room px-3 text-base" />
+            </label>
+            <label class="grid gap-1.5 text-sm font-medium">Telefoon
+              <input type="tel" name="telefoon" autocomplete="tel" class="min-h-12 border border-inkt/30 bg-room px-3 text-base" />
+            </label>
+            <label class="grid gap-1.5 text-sm font-medium">Je vraag
+              <textarea name="vraag" rows="4" class="border border-inkt/30 bg-room px-3 py-2 text-base"></textarea>
+            </label>
+            <p id="formulier-uit" class="border-l-2 border-kurkuma pl-4 text-sm text-bast">
+              {site.voorstel
+                ? <>In dit ontwerpvoorstel verstuurt het formulier niets. Bel <a href={site.mobielHref} class="underline">{site.mobiel}</a> of boek online via Salonkee.</>
+                : <>Bel <a href={site.mobielHref} class="underline">{site.mobiel}</a> of boek online via Salonkee.</>}
+            </p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Voet />
+</Base>
