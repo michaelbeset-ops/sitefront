@@ -1,0 +1,38 @@
+---
+import Bordje from './Bordje.astro';
+import { site, url } from '../data/site';
+interface Props { thuis?: boolean }
+const { thuis = true } = Astro.props;
+// Op de homepage ankers, op andere pagina's terug naar de homepage met anker.
+const a = (id: string) => (thuis ? `#${id}` : `${url()}#${id}`);
+const menu = [
+  ['prijzen', 'Prijzen'],
+  ['klanten', 'Klanten'],
+  ['leerbedrijf', 'Leerbedrijf'],
+  ['tijden', 'Tijden en adres'],
+];
+---
+<header class:list={['z-30 w-full', thuis ? 'absolute text-wit' : 'relative bg-nacht text-wit']}>
+  <div class="wrap flex items-center justify-between gap-6 py-4">
+    <a href={url()} class="flex items-center gap-3 leading-none">
+      <Bordje class="h-10 w-auto" />
+      <span class="flex flex-col">
+        <span class="text-[0.6875rem] font-semibold uppercase tracking-[0.24em] opacity-90">Barbershop</span>
+        <span class="mt-1 font-kop text-[1.55rem] leading-[0.9]">Miran</span>
+      </span>
+    </a>
+    <nav aria-label="Hoofdmenu" class="hidden items-center gap-7 text-sm font-medium lg:flex">
+      {menu.map(([id, naam]) => <a href={a(id)} class="opacity-90 hover:opacity-100 hover:underline hover:decoration-messing hover:decoration-2 hover:underline-offset-8">{naam}</a>)}
+      <a href={site.boeken} class="knop-wit min-h-11 px-5">Online boeken</a>
+    </nav>
+    <details class="relative lg:hidden">
+      <summary class="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-semibold [&::-webkit-details-marker]:hidden">
+        <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true"><path d="M1 1h20M8 11h13" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>
+        Menu
+      </summary>
+      <div class="absolute right-0 top-full mt-2 w-60 border border-lijn bg-wit p-2 text-inkt">
+        {menu.map(([id, naam]) => <a href={a(id)} class="block px-3 py-3 text-base font-medium hover:bg-been">{naam}</a>)}
+      </div>
+    </details>
+  </div>
+</header>
