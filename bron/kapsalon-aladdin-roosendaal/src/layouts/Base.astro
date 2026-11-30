@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+import kopFont from '@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2?url';
+import tekstFont from '@fontsource-variable/reddit-sans/files/reddit-sans-latin-wght-normal.woff2?url';
+import { site, url, tijden } from '../data/site';
+
+interface Props { title: string; description: string; heroFoto?: string; heroSrcset?: string }
+const { title, description, heroFoto, heroSrcset } = Astro.props;
+const tijdenJson = JSON.stringify(tijden.map(({ dagNr, open, dicht }) => ({ dagNr, open, dicht })));
+---
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {site.voorstel && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#12352a" />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+    {heroFoto && <link rel="preload" as="image" href={heroFoto} imagesrcset={heroSrcset} imagesizes="100vw" fetchpriority="high" />}
+    <link rel="preload" as="font" type="font/woff2" href={kopFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={tekstFont} crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(url('og.jpg'), Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />
+    <meta property="og:site_name" content={site.naam} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body class="min-h-dvh pb-[4.5rem] md:pb-0">
+    {site.voorstel && (
+      <div class="bg-limoen text-fles">
+        <p class="wrap py-2 text-xs leading-snug">Ontwerpvoorstel van Sitefront voor {site.naam}. Dit is niet de officiële website. <a href="https://www.sitefront.nl" class="font-bold underline underline-offset-2">sitefront.nl</a></p>
+      </div>
+    )}
+    <a href="#inhoud" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-wit focus:px-4 focus:py-2">Naar de inhoud</a>
+    <slot />
+    <!-- Op mobiel blijven bellen en de route altijd onder de duim, dat zijn de twee dingen waarvoor mensen een kapper opzoeken. -->
+    <nav aria-label="Snel" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-[1.6fr_1fr] gap-2 border-t border-krijt/15 bg-diep p-2.5 md:hidden">
+      <a href={site.mobielHref} class="knop-vol whitespace-nowrap px-3">Bel {site.mobiel}</a>
+      <a href={site.route} class="knop-licht whitespace-nowrap px-3">Route</a>
+    </nav>
+    <script is:inline define:vars={{ tijdenJson }}>
+      (function () {
+        var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { rootMargin: '0px 0px -6% 0px' }) : null;
+        document.querySelectorAll('.rijs').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); });
+
+        // Tijd in Roosendaal, ook als iemand vanuit een andere tijdzone kijkt.
+        var nu = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Amsterdam' }));
+        var dag = nu.getDay(), min = nu.getHours() * 60 + nu.getMinutes();
+        document.querySelectorAll('[data-dag]').forEach(function (r) {
+          if (r.dataset.dag === String(dag)) { r.classList.add('vandaag'); var l = r.querySelector('.vandaag-label'); if (l) l.removeAttribute('hidden'); }
+        });
+        var t = JSON.parse(tijdenJson);
+        var v = t.find(function (x) { return x.dagNr === dag; });
+        var hhmm = function (m) { return Math.floor(m / 60) + '.' + String(m % 60).padStart(2, '0'); };
+        var tekst;
+        if (v && v.open != null && min >= v.open && min < v.dicht) tekst = 'Nu open, tot ' + hhmm(v.dicht);
+        else if (v && v.open != null && min < v.open) tekst = 'Vandaag open vanaf ' + hhmm(v.open);
+        else {
+          for (var i = 1; i <= 7; i++) {
+            var d = (dag + i) % 7, x = t.find(function (y) { return y.dagNr === d; });
+            if (x && x.open != null) {
+              var namen = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+              tekst = 'Nu dicht, ' + (i === 1 ? 'morgen' : namen[d]) + ' weer open vanaf ' + hhmm(x.open);
+              break;
+            }
+          }
+        }
+        var s = document.getElementById('nu-open');
+        if (s && tekst) { s.querySelector('span').textContent = tekst; s.removeAttribute('hidden'); }
+      })();
+    </script>
+  </body>
+</html>

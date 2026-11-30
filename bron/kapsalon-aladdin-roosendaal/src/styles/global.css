@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* Alleen het latin-subset, zelf gehost. Geen verzoek naar Google Fonts. */
+@font-face {
+  font-family: "Funnel Display";
+  src: url("@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 300 800; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Reddit Sans";
+  src: url("@fontsource-variable/reddit-sans/files/reddit-sans-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 200 900; font-style: normal; font-display: swap;
+}
+
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  /* Flessengroen en krijtwit, met limoen als enige accent. Limoen alleen voor knoppen, de plek in de ranglijst en vandaag. */
+  --color-fles: #12352a;    /* krijt erop 11,5:1 */
+  --color-diep: #0b231b;
+  --color-krijt: #f1ede3;
+  --color-wit: #fbf9f4;
+  --color-limoen: #cfe46a;  /* op fles 9,5:1, fles erop ook */
+  --color-inkt: #14201b;    /* op krijt 14,3:1 */
+  --color-mos: #4d5a51;     /* lopende tekst op krijt 6,2:1 */
+  --color-salie: #a9bfb3;   /* lopende tekst op fles 6,9:1 */
+  --color-lijn: #d8d2c4;
+
+  --font-kop: "Funnel Display", "Segoe UI", system-ui, sans-serif;
+  --font-tekst: "Reddit Sans", "Segoe UI", system-ui, sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.6rem, 1.3rem + 1.1vw, 2.2rem);
+  --text-3xl: clamp(2.2rem, 1.5rem + 2.8vw, 3.9rem);
+  --text-4xl: clamp(3.1rem, 1.6rem + 6vw, 7.4rem);
+  --text-reus: clamp(5.6rem, 3rem + 14vw, 17rem);
+
+  --radius-sm: 3px;
+  --radius-bord: 14px;
+  --radius-pil: 999px;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-krijt text-inkt font-tekst text-base leading-relaxed antialiased; }
+  h1, h2 { @apply font-kop; font-weight: 800; letter-spacing: -0.03em; line-height: 0.95; text-wrap: balance; }
+  h3 { @apply font-kop; font-weight: 700; letter-spacing: -0.015em; line-height: 1.1; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-limoen); outline-offset: 3px; box-shadow: 0 0 0 6px var(--color-fles); }
+  ::selection { background: var(--color-limoen); color: var(--color-fles); }
+  [id] { scroll-margin-top: 4.5rem; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[82rem] px-5 sm:px-8 lg:px-12; }
+  /* Het merkteken van deze site is een huisnummerbordje, omdat de zaak er staat op Markt 66. */
+  .bordje { @apply inline-flex items-center gap-2 rounded-bord border-2 border-current px-3 py-1 font-kop text-sm font-bold tracking-[0.01em]; }
+  .label { @apply text-xs font-bold uppercase tracking-[0.16em]; }
+  .link { @apply underline decoration-limoen decoration-[3px] underline-offset-4 hover:decoration-current; }
+}
+
+@utility knop { @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-pil px-6 text-sm font-bold transition-colors duration-200; }
+@utility knop-vol { @apply knop bg-limoen text-fles hover:bg-wit; }
+@utility knop-licht { @apply knop border-2 border-krijt/70 text-krijt hover:bg-krijt hover:text-fles; }
+@utility knop-donker { @apply knop bg-fles text-krijt hover:bg-inkt; }
+
+/* De rij van vandaag in de openingstijden. Een limoen streep, zoals een markeerstift. */
+.vandaag { background: linear-gradient(to right, var(--color-limoen) 0 6px, transparent 6px); }
+
+/* Rustig binnenkomen bij scrollen, alleen als JS draait en beweging gewenst is. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .rijs { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .js .rijs.in { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
