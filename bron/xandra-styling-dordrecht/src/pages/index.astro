@@ -1,0 +1,241 @@
+---
+import Base from '../layouts/Base.astro';
+import Kop from '../components/Kop.astro';
+import Voet from '../components/Voet.astro';
+import { site, tijden, behandelingen, quotes, foto, srcset } from '../data/site';
+
+const heroSet = srcset(foto.hero, [640, 960, 1280, 1600]);
+// Drie rubrieken krijgen een sfeerbeeld, de andere twee niet. Zo heeft de lijst geen vast ritme.
+const fotoBij: Record<string, { f: (w: number) => string; alt: string }> = {
+  kleur: { f: foto.kleur, alt: 'Sfeerbeeld, opgestoken knot in koperrood haar, van achteren gezien' },
+  extensions: { f: foto.extensions, alt: 'Sfeerbeeld, handen die extensions plaatsen in blond haar' },
+  nagels: { f: foto.nagels, alt: 'Sfeerbeeld, hand met zwarte en schildpadkleurige nagels en een gouden ring' },
+};
+const procentVijf = Math.round((site.vijf / site.reviews) * 100);
+---
+<Base
+  title="Xandra Styling | Salon voor haar en nagels in Dordrecht"
+  description="Xandra Styling aan de Rechte Zandweg 26a in Dordrecht. Kleuren, knippen, extensions, BIAB en gellak. 4,9 uit 131 reviews. Boek online of bel 06 52 66 53 01."
+  heroFoto={foto.hero(1600)}
+  heroSrcset={heroSet}
+>
+  <div class="relative">
+    <Kop />
+    <!-- De hero is een tijdschriftcover. De naam staat als titel van het blad bovenaan,
+         de tagline als hoofdregel onderaan, de feiten als coverregels ernaast. -->
+    <section class="relative isolate flex min-h-[max(40rem,100svh)] flex-col overflow-hidden bg-inkt text-wit" aria-labelledby="titel">
+      <img
+        src={foto.hero(1600)}
+        srcset={heroSet}
+        sizes="100vw"
+        alt="Sfeerbeeld, een vrouw bij de kapper"
+        fetchpriority="high"
+        class="absolute inset-0 -z-20 h-full w-full object-cover object-[55%_center]"
+      />
+      <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(22_18_15/0.82)_0%,rgb(22_18_15/0.35)_32%,rgb(22_18_15/0.3)_52%,rgb(22_18_15/0.94)_100%)]"></div>
+
+      <div class="wrap pt-20 sm:pt-24">
+        <h1 id="titel" class="uppercase">
+          <span class="-ml-[0.05em] block text-kop leading-[0.8] tracking-[-0.045em]">Xandra</span>
+          <span class="mt-3 flex items-center gap-4 font-tekst text-sm font-bold tracking-[0.6em] sm:text-base">Styling <span class="h-[3px] w-12 bg-koraal" aria-hidden="true"></span></span>
+        </h1>
+      </div>
+
+      <div id="inhoud" class="wrap mt-auto grid gap-10 pb-24 pt-16 md:pb-14 lg:grid-cols-[1fr_19rem] lg:items-end lg:gap-16">
+        <div>
+          <p class="font-kop text-4xl font-extrabold uppercase leading-[0.86] tracking-[-0.04em]">Your<br />best <span class="text-koraal">you</span></p>
+          <p class="mt-6 max-w-md text-lg text-wit/90">Salon voor haar en nagels aan de Rechte Zandweg in Dordrecht. Van uitgroei kleuren tot BIAB.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href={site.boeken} class="knop-vol">Boek online</a>
+            <a href={site.telefoonHref} class="knop-licht">Bel {site.telefoon}</a>
+          </div>
+        </div>
+
+        <ul class="grid grid-cols-2 gap-x-6 text-sm lg:grid-cols-1" aria-label="In het kort">
+          <li class="border-t border-wit/30 py-3">
+            <span class="font-kop block text-2xl font-extrabold leading-none text-koraal">{site.score}</span>
+            <span class="mt-1 block leading-snug">uit {site.reviews} reviews op Salonkee</span>
+          </li>
+          <li class="border-t border-wit/30 py-3">
+            <span class="font-kop block text-2xl font-extrabold leading-none text-koraal">21.00</span>
+            <span class="mt-1 block leading-snug">op donderdag open tot</span>
+          </li>
+          <li class="col-span-2 hidden border-t border-wit/30 py-3 lg:col-span-1 lg:block">
+            <span class="font-kop block text-2xl font-extrabold leading-none">Haar + nagels</span>
+            <span class="mt-1 block leading-snug">onder één dak</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <!-- Op Salonkee staat alleen een lange lijst. Hier staat hij geordend, als de inhoudsopgave van een blad. -->
+    <section id="behandelingen" class="py-20 lg:py-28" aria-labelledby="behandelingen-kop">
+      <div class="wrap">
+        <div class="grid gap-8 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-end lg:gap-20">
+          <div class="rijs">
+            <p class="rubriek text-koraal-donker">Behandelingen</p>
+            <h2 id="behandelingen-kop" class="mt-6 text-3xl">Van uitgroei tot extensions, van BIAB tot gellak.</h2>
+          </div>
+          <p class="rijs max-w-md text-lg text-grijs">Haar en nagels doe je hier in één salon. Alles boek je online via Salonkee, daar kies je zelf je behandeling.</p>
+        </div>
+
+        <div class="mt-16 border-b border-inkt">
+          {behandelingen.map((b) => {
+            const f = fotoBij[b.id];
+            return (
+              <article class="rijs grid gap-6 border-t border-inkt py-8 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)_14rem] lg:gap-12 lg:py-10" aria-labelledby={`b-${b.id}`}>
+                <h3 id={`b-${b.id}`} class="text-2xl">{b.titel}</h3>
+                <div>
+                  <ul class="grid gap-x-10 gap-y-2 sm:grid-cols-2">
+                    {b.items.map((i) => <li class="border-b border-lijn pb-2">{i}</li>)}
+                  </ul>
+                  {b.noot && <p class="mt-4 text-sm text-grijs">{b.noot}</p>}
+                </div>
+                {f ? (
+                  <img
+                    src={f.f(600)}
+                    srcset={srcset(f.f, [400, 600, 900])}
+                    sizes="(min-width: 1024px) 15rem, (min-width: 768px) 40vw, 100vw"
+                    alt={f.alt}
+                    loading="lazy"
+                    decoding="async"
+                    width="600" height="450"
+                    class="hidden aspect-[4/3] w-full bg-roet object-cover md:col-start-2 md:block lg:col-start-3"
+                  />
+                ) : <span class="hidden lg:block" aria-hidden="true"></span>}
+              </article>
+            );
+          })}
+        </div>
+        <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href={site.boeken} class="knop-donker">Kies je behandeling op Salonkee</a>
+          <p class="text-sm text-grijs">Verzetten of annuleren kan tot 24 uur van tevoren.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- De reviews zijn het sterkste wat de zaak heeft, daarom groot en donker, als een interview in het blad. -->
+    <section id="reviews" class="bg-inkt py-20 text-wit lg:py-28" aria-labelledby="reviews-kop">
+      <div class="wrap grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div class="rijs">
+          <p class="rubriek text-wit">Reviews op Salonkee</p>
+          <h2 id="reviews-kop" class="mt-6">
+            <span class="block font-kop text-[clamp(7rem,3rem+14vw,14rem)] leading-[0.8] tracking-[-0.06em] text-koraal">{site.score}</span>
+            <span class="mt-10 block font-tekst text-xl font-semibold tracking-normal">uit {site.reviews} geverifieerde reviews</span>
+          </h2>
+          <div class="mt-8 max-w-sm text-sm text-zand">
+            <div class="flex h-3 w-full bg-roet" role="img" aria-label={`${site.vijf} keer vijf sterren en ${site.vier} keer vier sterren`}>
+              <span class="h-full bg-koraal" style={`width:${procentVijf}%`}></span>
+            </div>
+            <p class="mt-3">{site.vijf} keer vijf sterren, {site.vier} keer vier sterren.</p>
+          </div>
+        </div>
+
+        <figure class="rijs lg:pt-10">
+          <blockquote>
+            <p class="font-kop text-3xl font-extrabold leading-[1.02]"><span class="text-koraal" aria-hidden="true">“</span>Fijne salon zowel voor haar als nagels<span class="text-koraal" aria-hidden="true">”</span></p>
+          </blockquote>
+          <figcaption class="mt-6 text-sm text-zand">Klant op Salonkee, 4 november 2026</figcaption>
+        </figure>
+      </div>
+
+      <div class="wrap mt-16 grid gap-x-10 gap-y-8 md:grid-cols-3 lg:mt-20">
+        {quotes.map((q) => (
+          <figure class="rijs border-t border-wit/25 pt-5">
+            <blockquote><p class="text-lg leading-snug">“{q.tekst}”</p></blockquote>
+            <figcaption class="mt-3 text-xs text-zand">Klant op Salonkee, {q.datum}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section id="team" class="py-20 lg:py-28" aria-labelledby="team-kop">
+      <div class="wrap">
+        <p class="rubriek rijs text-koraal-donker">Het team</p>
+        <h2 id="team-kop" class="rijs mt-6 text-4xl uppercase leading-[0.9] tracking-[-0.045em]">
+          {site.team.map((n, i) => (
+            <span class="block whitespace-nowrap md:inline-block">{n}{i < site.team.length - 1 && <span class="mx-[0.12em] hidden text-koraal md:inline" aria-hidden="true">/</span>}{i < site.team.length - 1 && <span class="sr-only">, </span>}</span>
+          ))}
+        </h2>
+        <div class="rijs mt-10 grid gap-6 text-lg text-grijs md:grid-cols-[1fr_1fr] lg:ml-[33%] lg:gap-12">
+          <p>Dit is het team zoals het op Salonkee staat. Klanten noemen ze in hun reviews bij naam.</p>
+          <p>Xandra Styling is ook een erkend leerbedrijf, volgens stagemarkt.nl.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="openingstijden" class="bg-wit py-20 lg:py-28" aria-labelledby="tijden-kop">
+      <div class="wrap grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20">
+        <div class="rijs">
+          <p class="rubriek text-koraal-donker">Openingstijden</p>
+          <h2 id="tijden-kop" class="mt-6 text-3xl">Op donderdag tot 21.00.</h2>
+          <p class="mt-6 max-w-md text-lg text-grijs">Van maandag tot en met vrijdag ben je welkom vanaf 9.00. Op donderdag is het koopavond en is de salon open tot 21.00. In het weekend is hij dicht.</p>
+        </div>
+        <table class="rijs w-full border-collapse text-base">
+          <caption class="sr-only">Openingstijden van Xandra Styling</caption>
+          <tbody>
+            {tijden.map((t) => (
+              <tr data-dag={t.dagNr} class="border-b border-lijn">
+                <th scope="row" class="py-3.5 pl-3 text-left font-semibold">
+                  {t.dag}
+                  <span class="vandaag-label ml-2 text-xs font-bold uppercase tracking-[0.15em]" hidden>vandaag</span>
+                  {t.noot && <span class="tijd-noot block text-xs font-normal text-grijs">{t.noot}</span>}
+                </th>
+                <td class="py-3.5 pr-3 text-right tabular-nums">
+                  <span class="whitespace-nowrap">{t.tijd}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="wrap mt-20 lg:mt-28">
+      <div id="adres" class="grid gap-10 border-t border-inkt pt-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-20">
+        <div class="rijs">
+          <p class="rubriek text-koraal-donker">Adres</p>
+          <p class="mt-6 font-kop text-3xl font-extrabold leading-[0.95] tracking-[-0.03em]">{site.straat}</p>
+          <p class="mt-2 text-xl">{site.postcode} {site.plaats}</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href={site.route} class="knop-donker">Route plannen</a>
+            <a href={site.telefoonHref} class="knop border border-inkt hover:bg-inkt hover:text-wit">Bel {site.telefoon}</a>
+          </div>
+        </div>
+        <div class="rijs text-grijs lg:pt-12">
+          <p class="text-lg">Sommige gidsen noemen nog het oude adres aan de Bankastraat. De salon zit aan de Rechte Zandweg 26a.</p>
+          <p class="mt-4">Meer van de salon zie je op Instagram, <a href={site.instagram} class="link text-inkt">{site.instagramNaam}</a>.</p>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- In het voorstel verstuurt dit formulier niets. Er staat geen verzendknop. -->
+    <section id="contact" class="py-20 lg:py-28" aria-labelledby="contact-kop">
+      <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-20">
+        <div class="rijs">
+          <p class="rubriek text-koraal-donker">Contact</p>
+          <h2 id="contact-kop" class="mt-6 text-3xl">Een vraag voor de salon?</h2>
+          <p class="mt-6 max-w-md text-lg text-grijs">Voor een afspraak boek je het snelst online. Heb je een vraag, bel dan de salon op <a href={site.telefoonHref} class="link whitespace-nowrap text-inkt">{site.telefoon}</a>.</p>
+        </div>
+        <form class="rijs grid gap-5" aria-describedby="formulier-uit" onsubmit="return false">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="grid gap-2 text-sm font-semibold">Naam
+              <input type="text" name="naam" autocomplete="name" disabled class="min-h-12 border border-lijn bg-wit px-4 font-normal" />
+            </label>
+            <label class="grid gap-2 text-sm font-semibold">Telefoon
+              <input type="tel" name="telefoon" autocomplete="tel" disabled class="min-h-12 border border-lijn bg-wit px-4 font-normal" />
+            </label>
+          </div>
+          <label class="grid gap-2 text-sm font-semibold">Je vraag
+            <textarea name="vraag" rows="4" disabled class="border border-lijn bg-wit px-4 py-3 font-normal"></textarea>
+          </label>
+          <p id="formulier-uit" class="border-l-[3px] border-koraal bg-wit px-4 py-3 text-sm text-grijs">Dit is een ontwerpvoorstel, het formulier verstuurt niets. Bel de salon of boek online via Salonkee.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <Voet />
+</Base>
