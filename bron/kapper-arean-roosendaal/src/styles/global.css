@@ -1,0 +1,108 @@
+@import "tailwindcss";
+/* Alleen de 'standard'-variant van Mona Sans heeft de breedte-as, die de koppen hun brede, rustige vorm geeft. */
+@import "@fontsource-variable/mona-sans/standard.css";
+@import "@fontsource-variable/host-grotesk";
+
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  /* Diep blauw met marktkraam-geel als enige accent. Geel alleen als vlak of op blauw, nooit als tekst op licht. */
+  --color-straat: #1b2d5e;   /* wit erop 12,4:1, als tekst op steen 10,8:1 */
+  --color-diep: #111d40;
+  --color-steen: #ebe8e1;
+  --color-wit: #f8f7f3;
+  --color-inkt: #161a26;
+  --color-grijs: #4c5263;    /* lopende tekst op steen 6,4:1, op wit 7,3:1 */
+  --color-nevel: #b9c2db;    /* lopende tekst op straat 7,5:1 */
+  --color-geel: #f3c238;     /* straat erop 7,9:1 */
+  --color-lijn: #1b2d5e29;
+  --color-lijn-licht: #f8f7f326;
+
+  --font-kop: "Mona Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-tekst: "Host Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.6rem, 1.2rem + 1.6vw, 2.1rem);
+  --text-3xl: clamp(2rem, 1.3rem + 3vw, 3.4rem);
+  --text-4xl: clamp(2.6rem, 1.4rem + 5.4vw, 5.6rem);
+  --text-reus: clamp(6rem, 3rem + 14vw, 15rem);
+
+  --radius-sm: 3px;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--color-steen);
+    color: var(--color-inkt);
+    font-family: var(--font-tekst);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-kop);
+    font-weight: 820;
+    font-stretch: 112%;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  :focus-visible { outline: 3px solid var(--color-geel); outline-offset: 3px; }
+  .op-licht :focus-visible { outline-color: var(--color-straat); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 768px) { .wrap { padding-inline: 2.5rem; } }
+
+  /* Kleine labels in de brede snit van de koppen, zodat ze bij de koppen horen zonder een derde lettertype. */
+  .label {
+    font-family: var(--font-kop);
+    font-stretch: 125%;
+    font-weight: 700;
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .knop {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    min-height: 3.25rem; padding: 0 1.4rem;
+    font-family: var(--font-kop); font-stretch: 110%; font-weight: 700; font-size: var(--text-sm);
+    border-radius: var(--radius-sm);
+    transition: background-color .2s, color .2s, transform .2s;
+  }
+  .knop-geel { background: var(--color-geel); color: var(--color-straat); }
+  .knop-geel:hover { background: #ffd457; }
+  .knop-rand { border: 2px solid currentColor; }
+  .knop-rand:hover { background: var(--color-wit); color: var(--color-straat); border-color: var(--color-wit); }
+  .knop-blauw { background: var(--color-straat); color: var(--color-wit); }
+  .knop-blauw:hover { background: var(--color-diep); }
+
+  .link { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .link:hover { text-decoration-thickness: 2px; }
+
+  /* De spiegel is het beeldmerk. Foto's krijgen de vorm van een kappersspiegel met een ronde bovenkant. */
+  .spiegel { border-radius: 999px 999px var(--radius-sm) var(--radius-sm); }
+  .spiegel-rand { padding: 10px; border: 2px solid currentColor; border-radius: 999px 999px 8px 8px; }
+
+  /* Vandaag in de openingstijden. */
+  .vandaag { background: var(--color-geel); color: var(--color-straat); }
+  .vandaag .dag-tijd, .vandaag .dag-naam { color: var(--color-straat); }
+
+  /* Eén rustige beweging: secties schuiven zacht omhoog. Zonder JavaScript staat alles gewoon in beeld. */
+  .js .rijs { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+  .js .rijs.in { opacity: 1; transform: none; }
+}
