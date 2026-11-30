@@ -39,7 +39,7 @@ const u = (id: string, w: number) => `https://images.unsplash.com/${id}?auto=for
 export const foto = {
   hero: (w: number) => u('photo-1761064039763-0d9aa5124510', w),
   stoelen: (w: number) => u('photo-1600948836101-f9ffda59d250', w),
-  schaar: (w: number) => u('photo-1621607512022-6aecc4fed814', w),
+  interieur: (w: number) => u('photo-1781455793310-8427c96454c7', w),
 };
 export const srcset = (f: (w: number) => string, ws: number[]) => ws.map((w) => `${f(w)} ${w}w`).join(', ');
 
