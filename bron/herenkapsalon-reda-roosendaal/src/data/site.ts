@@ -34,7 +34,7 @@ export const tijden = [
 const u = (id: string, w: number) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`;
 export const foto = {
   hero: (w: number) => u('photo-1576168056582-0a851a87ab8e', w),
-  gereedschap: (w: number) => u('photo-1621605815971-fbc98d665033', w),
+  gereedschap: (w: number) => u('photo-1621607505833-616916c46a25', w),
   schaar: (w: number) => u('photo-1621607512022-6aecc4fed814', w),
 };
 export const srcset = (f: (w: number) => string, ws: number[]) => ws.map((w) => `${f(w)} ${w}w`).join(', ');
