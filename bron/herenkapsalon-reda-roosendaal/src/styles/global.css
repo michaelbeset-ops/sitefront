@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* Alleen het latin-subset, zelf gehost. Geen verzoek naar Google Fonts. */
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("@fontsource/dm-serif-display/files/dm-serif-display-latin-400-italic.woff2") format("woff2");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Spline Sans";
+  src: url("@fontsource-variable/spline-sans/files/spline-sans-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 300 700; font-style: normal; font-display: swap;
+}
+
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  /* Flessengroen en crème met messing, als een ouderwets geschilderd winkelbord.
+     Messing is het enige accent en komt alleen terug in knoppen, lijnen en cijfers. */
+  --color-fles: #17291f;
+  --color-mos: #213a2c;
+  --color-room: #f2ebdd;
+  --color-wit: #fbf8f1;
+  --color-messing: #c9a24a;        /* op fles 6,3:1, fles-tekst erop ook */
+  --color-messing-donker: #7a5a14; /* messing als tekst op room, 5,5:1 */
+  --color-inkt: #1b1a16;
+  --color-grijs: #57524a;          /* lopende tekst op room, 6,5:1 */
+  --color-salie: #b9c4b5;          /* lopende tekst op fles, 8:1 */
+  --color-lijn: #d8cdb8;
+
+  --font-kop: "DM Serif Display", Georgia, "Times New Roman", serif;
+  --font-tekst: "Spline Sans", "Segoe UI", system-ui, sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.9rem, 1.5rem + 1.4vw, 2.75rem);
+  --text-3xl: clamp(2.6rem, 1.7rem + 3.4vw, 4.75rem);
+  --text-4xl: clamp(4.2rem, 1.8rem + 10vw, 11rem);
+  --text-reus: clamp(7rem, 3rem + 16vw, 17rem);
+
+  --radius-sm: 2px;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-room text-inkt font-tekst text-base leading-relaxed antialiased; }
+  /* DM Serif Display heeft maar één gewicht, maar de dikke halen maken hem al zwaar.
+     Daarom geen 800 zoals de standaardregel, wel strak op elkaar. */
+  h1, h2, h3 { @apply font-kop; font-weight: 400; letter-spacing: -0.02em; line-height: 0.95; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-messing); outline-offset: 3px; }
+  ::selection { background: var(--color-messing); color: var(--color-fles); }
+  [id] { scroll-margin-top: 5rem; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[80rem] px-5 sm:px-8 lg:px-12; }
+  /* Klein label met een dubbele messinglijn ervoor, zoals de bies op een emaille bord. */
+  .label { @apply flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em]; }
+  .label::before { content: ""; width: 2rem; height: 5px; flex: none; border-block: 1.5px solid currentColor; }
+  .link { @apply underline decoration-messing decoration-2 underline-offset-4 hover:decoration-current; }
+  .bord { border: 1.5px solid var(--color-messing); outline: 1.5px solid var(--color-messing); outline-offset: 5px; }
+}
+
+@utility knop { @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-sm px-6 text-sm font-semibold tracking-[0.02em] transition-colors duration-200; }
+@utility knop-vol { @apply knop bg-messing text-fles hover:bg-wit; }
+@utility knop-licht { @apply knop border border-room/60 text-room hover:bg-room hover:text-fles; }
+@utility knop-lijn { @apply knop border border-fles text-fles hover:bg-fles hover:text-room; }
+
+/* Rustig binnenkomen bij scrollen, alleen als JS draait en beweging gewenst is. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .rijs { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .js .rijs.in { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* De rij van vandaag op het tijdenbord. */
+.vandaag { background: var(--color-messing); color: var(--color-fles); }
+.vandaag .tijd-dag, .vandaag .tijd-uur { color: var(--color-fles); }
