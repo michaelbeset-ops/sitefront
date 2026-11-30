@@ -1,7 +1,8 @@
 // Alle feiten komen uit het dagbestand van 30-11-2026 (lead herenkapsalon-reda-roosendaal),
 // met als bronnen kapper.vindlokaal.eu (adres met 58a, 06, richt zich op mannen, 4,7 op Google,
 // "gezellig adres waar klanten graag terugkomen") en barberhead.com (openingstijden, 4,7 uit 31 reviews).
-// Diensten, prijzen, eigenaar en logo zijn nergens gevonden. Daarom staat er geen dienstenlijst,
+// Diensten, prijzen, eigenaar en logo zijn nergens gevonden. WhatsApp op het 06 is niet bevestigd, daarom geen app-knop.
+// Daarom staat er geen dienstenlijst,
 // geen prijs en geen naam van een kapper op deze site.
 export const site = {
   naam: 'Herenkapsalon Reda',
@@ -10,7 +11,6 @@ export const site = {
   plaats: 'Roosendaal',
   mobiel: '06 13 09 67 26',
   mobielHref: 'tel:+31613096726',
-  whatsapp: 'https://wa.me/31613096726',
   score: '4,7',
   reviews: 31,
   barberhead: 'https://barberhead.com/roosendaal/herenkapsalon-reda',
