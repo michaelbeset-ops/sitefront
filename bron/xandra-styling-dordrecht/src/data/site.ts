@@ -1,6 +1,6 @@
 // Alle feiten komen uit het dagbestand van 30-11-2026 (lead xandra-styling-dordrecht).
 // Bron is vooral Salonkee (adres, salonnummer, openingstijden, team, behandelingen, reviews),
-// aangevuld met dordrechtkrant.nl (adres), kappersalons.nl (oud adres Bankastraat 9) en stagemarkt.nl (leerbedrijf).
+// aangevuld met dordrechtkrant.nl (adres). Oud adres en leerbedrijf bewust weggelaten door de controle (Kim, 30-11).
 // Op Salonkee staan geen prijzen en geen duur, daarom noemt deze site die ook niet.
 // Xandra staat in het team, maar nergens staat dat zij de eigenaar is. Daarom wordt ze niet zo genoemd.
 // WhatsApp op het salonnummer is niet bevestigd, daarom geen app-knop.
@@ -41,7 +41,7 @@ export const behandelingen = [
     id: 'kleur',
     titel: 'Kleur',
     items: ['Uitgroei kleuren', 'Enkele kleur', 'Toner', 'Scalp foliën', 'Helemaal folies'],
-    noot: 'Ook te boeken samen met knippen en drogen.',
+    noot: 'Uitgroei kleuren, scalp foliën en enkele kleur zijn ook te boeken samen met knippen en drogen.',
   },
   {
     id: 'knippen',
