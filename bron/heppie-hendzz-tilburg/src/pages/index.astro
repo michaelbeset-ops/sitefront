@@ -1,0 +1,190 @@
+---
+import Base from '../layouts/Base.astro';
+import Kop from '../components/Kop.astro';
+import Voet from '../components/Voet.astro';
+import { site, behandelingen, tijden, reviews, genoemd, foto, srcset, url } from '../data/site';
+
+const heroSet = srcset(foto.hero, [640, 960, 1280, 1600]);
+---
+<Base
+  title="Heppie Hendzz Tilburg | Nagelstudio voor gezonde natuurlijke nagels"
+  description="Nagelstudio van Sjadira in Tilburg, sinds 2011 in het vak. Manicure, gellak, BIAB, gel en polygel, met aandacht voor gezonde natuurlijke nagels. 5,0 uit 168 reviews op Salonkee."
+  heroFoto={foto.hero(1600)}
+  heroSrcset={heroSet}
+>
+  <!-- Hero, volledig foto. De slogan van Sjadira staat bovenaan, de score als rustig tegenwicht rechtsonder. -->
+  <section class="op-donker relative isolate flex min-h-[92svh] flex-col overflow-hidden bg-olijf text-wit">
+    <img
+      src={foto.hero(1600)} srcset={heroSet} sizes="100vw" alt="" width="1600" height="1067"
+      fetchpriority="high" decoding="async"
+      class="hero-foto absolute inset-0 -z-10 h-full w-full object-cover object-center"
+    />
+    <!-- Olijfkleurig verloop, zodat de tekst op elke uitsnede leesbaar blijft. -->
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(43_51_36/0.94)_0%,rgb(43_51_36/0.6)_50%,rgb(43_51_36/0.35)_100%)] md:bg-[linear-gradient(to_right,rgb(43_51_36/0.9)_0%,rgb(43_51_36/0.55)_55%,rgb(43_51_36/0.15)_100%)]"></div>
+    <Kop licht />
+    <div id="inhoud" class="wrap mt-auto grid gap-10 pb-12 pt-20 md:grid-cols-12 md:items-end md:pb-16">
+      <div class="md:col-span-8">
+        <p class="font-kop text-xl italic text-salie md:text-2xl">“{site.slogan}”</p>
+        <h1 class="mt-5 text-5xl">Verzorgde handen en gezonde nagels, in Tilburg.</h1>
+        <p class="mt-6 max-w-xl text-lg text-wit/90">De nagelstudio van Sjadira. Al sinds {site.sinds} in het vak, en altijd met oog voor je eigen, natuurlijke nagel.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={site.boeken} class="knop knop-licht">Boek via Salonkee</a>
+          <a href={site.mobielHref} class="knop knop-lijn">Bel {site.mobiel}</a>
+        </div>
+      </div>
+      <a href={url('#reviews')} class="group block border-t border-wit/30 pt-5 md:col-span-3 md:col-start-10 md:border-l md:border-t-0 md:pl-6 md:pt-0">
+        <span class="font-kop text-5xl font-medium leading-none tracking-[-0.02em]">{site.score}</span>
+        <span class="mt-2 block text-sm text-wit/85">uit {site.reviews} reviews op Salonkee, allemaal vijf sterren. <span class="underline underline-offset-4 group-hover:text-salie">Lees wat klanten zeggen</span></span>
+      </a>
+    </div>
+  </section>
+
+  <main>
+    <!-- Wie en waarom. De slogan krijgt hier ruimte, en een vlak blijft bewust leeg naast de foto. -->
+    <section id="aanpak" class="wrap scroll-mt-6 py-20 md:py-28">
+      <div class="grid gap-12 md:grid-cols-12 md:gap-8">
+        <div class="md:col-span-6 md:pr-6">
+          <p class="label text-accent">De aanpak van Sjadira</p>
+          <h2 class="mt-4 text-4xl">Eerst je eigen nagel, dan de rest.</h2>
+          <div class="mt-8 grid max-w-xl gap-5 text-mos">
+            <p>Sjadira werkt sinds {site.sinds} met nagels. Bij alles wat ze doet staat het gezond houden van je natuurlijke nagel voorop.</p>
+            <p>Bij Heppie Hendzz word je geholpen door Sjadira zelf. Je krijgt advies over het verzorgen van je nagels, en oude lak gaat er zorgvuldig af voordat er iets nieuws op komt.</p>
+          </div>
+          <h3 class="mt-12 font-tekst text-sm font-semibold uppercase tracking-[0.14em] text-olijf">Wat klanten steeds noemen</h3>
+          <ul class="mt-4 max-w-xl">
+            {genoemd.map((g) => (
+              <li class="flex gap-3 border-t border-lijn py-3 last:border-b">
+                <svg class="mt-1.5 h-3.5 w-3.5 shrink-0 text-accent" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1c3 2.3 4.3 4.9 4.3 7.3C11.3 11 9.4 13 7 13s-4.3-2-4.3-4.7C2.7 5.9 4 3.3 7 1Z" fill="currentColor"/></svg>
+                <span>{g}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <figure class="md:col-span-5 md:col-start-8 md:pt-24">
+          <img src={foto.plant(900)} srcset={srcset(foto.plant, [600, 900, 1200])} sizes="(min-width: 768px) 38vw, 100vw" alt="Sfeerbeeld van een hand die een groen blad aanraakt" width="900" height="1125" loading="lazy" decoding="async" class="aspect-[4/5] w-full rounded-lg object-cover" />
+        </figure>
+      </div>
+    </section>
+
+    <!-- Behandelingen zonder prijzen. Prijzen en vrije tijden staan op Salonkee, dus daar sturen we heen. -->
+    <section id="behandelingen" class="op-donker scroll-mt-6 bg-olijf text-linnen">
+      <div class="wrap grid gap-12 py-20 md:grid-cols-12 md:py-28">
+        <div class="md:col-span-4">
+          <div class="md:sticky md:top-10">
+            <p class="label text-salie">Behandelingen</p>
+            <h2 class="mt-4 text-4xl">Wat Sjadira voor je kan doen.</h2>
+            <p class="mt-6 max-w-sm text-linnen/80">Kijk voor de actuele prijzen en vrije tijden op Salonkee. Daar boek je ook meteen. Twijfel je wat bij je nagels past, bel dan even.</p>
+            <div class="mt-8 flex flex-wrap gap-3">
+              <a href={site.boeken} class="knop knop-licht">Prijzen en boeken</a>
+              <a href={site.mobielHref} class="knop knop-lijn">Bel {site.mobiel}</a>
+            </div>
+            <img src={foto.hand(800)} srcset={srcset(foto.hand, [500, 800, 1100])} sizes="(min-width: 768px) 28vw, 100vw" alt="Sfeerbeeld van een hand met lichtroze nagels op een zachte witte ondergrond" width="800" height="600" loading="lazy" decoding="async" class="mt-12 hidden aspect-[4/3] w-full rounded-lg object-cover md:block" />
+          </div>
+        </div>
+        <div class="grid gap-x-10 gap-y-14 sm:grid-cols-2 md:col-span-7 md:col-start-6">
+          {behandelingen.map((b, i) => (
+            <div>
+              <p class="font-kop text-lg italic text-salie">{String(i + 1).padStart(2, '0')}</p>
+              <h3 class="mt-1 text-3xl">{b.groep}</h3>
+              <p class="mt-3 text-sm text-linnen/75">{b.uitleg}</p>
+              <ul class="mt-5">
+                {b.items.map((it) => <li class="border-t border-linnen/15 py-2.5 last:border-b">{it}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Blikvanger. 168 reviews en geen enkele onder de vijf sterren, met korte stukjes zonder naam. -->
+    <section id="reviews" class="wrap scroll-mt-6 py-20 md:py-28">
+      <div class="grid gap-12 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <p class="label text-accent">Reviews op Salonkee</p>
+          <p class="mt-6 font-kop text-[clamp(5rem,3rem+9vw,9.5rem)] font-normal leading-[0.85] tracking-[-0.04em]">{site.score}</p>
+          <div class="vol mt-6 h-[3px] w-full max-w-xs bg-accent"></div>
+          <h2 class="mt-6 max-w-sm text-3xl">{site.reviews} reviews, allemaal vijf sterren.</h2>
+          <p class="mt-4 max-w-sm text-mos">Klanten noemen Sjadira professioneel en kundig, en een afspraak bij haar een heerlijke tijd voor jezelf.</p>
+          <a href={site.boeken} class="mt-6 inline-block font-semibold text-accent underline underline-offset-4">Alle reviews op Salonkee</a>
+        </div>
+        <ul class="grid gap-10 md:col-span-6 md:col-start-7 md:pt-6">
+          {reviews.map((r, i) => (
+            <li class:list={['border-l-2 border-salie pl-6', i === 1 && 'md:ml-12', i === 2 && 'md:ml-6']}>
+              <blockquote class="font-kop text-2xl italic leading-snug md:text-3xl">“{r.tekst}”</blockquote>
+              <p class="mt-3 text-sm text-mos">Klant op Salonkee, {r.wanneer}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Huisregels van Sjadira, kort en duidelijk, zodat niemand voor een dichte deur of een afgewezen behandeling staat. -->
+    <section class="bg-zand">
+      <div class="wrap grid gap-12 py-20 md:grid-cols-12 md:items-center md:py-24">
+        <img src={foto.tools(900)} srcset={srcset(foto.tools, [600, 900, 1200])} sizes="(min-width: 768px) 40vw, 100vw" alt="Sfeerbeeld van manicurespullen op een witte handdoek" width="900" height="700" loading="lazy" decoding="async" class="order-2 aspect-[9/7] w-full rounded-lg object-cover md:order-1 md:col-span-5" />
+        <div class="order-1 md:order-2 md:col-span-6 md:col-start-7">
+          <p class="label text-accent">Goed om te weten</p>
+          <h2 class="mt-4 text-4xl">Een paar afspraken in de studio.</h2>
+          <dl class="mt-8 grid gap-6">
+            <div class="grid gap-1 border-t border-lijn pt-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+              <dt class="font-kop text-xl">Kom alleen</dt>
+              <dd class="text-mos">Neem geen kinderen of extra gasten mee naar je afspraak.</dd>
+            </div>
+            <div class="grid gap-1 border-t border-lijn pt-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+              <dt class="font-kop text-xl">Kalk of schimmel</dt>
+              <dd class="text-mos">Op nagels met kalk of schimmel zet Sjadira geen gellak.</dd>
+            </div>
+            <div class="grid gap-1 border-y border-lijn py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+              <dt class="font-kop text-xl">Laatste zaterdag</dt>
+              <dd class="text-mos">De laatste zaterdag van de maand is de studio gesloten.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Praktisch. Adres, tijden met vandaag gemarkeerd, en het formulier dat in het voorstel niets verstuurt. -->
+    <section id="langskomen" class="wrap scroll-mt-6 py-20 md:py-28">
+      <div class="grid grid-cols-[minmax(0,1fr)] gap-14 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <p class="label text-accent">Langskomen</p>
+          <h2 class="mt-4 text-4xl">Je vindt de studio aan De Nobelstraat.</h2>
+          <address class="mt-8 not-italic">
+            <p class="text-lg font-semibold">{site.straat}</p>
+            <p class="text-lg">{site.postcode} {site.plaats}</p>
+          </address>
+          <p class="mt-4"><a href={site.route} class="font-semibold text-accent underline underline-offset-4">Route plannen</a></p>
+          <p class="mt-8"><a href={site.mobielHref} class="font-kop text-3xl font-medium tracking-[-0.02em] underline-offset-4 hover:underline">{site.mobiel}</a></p>
+          <p class="mt-1 text-sm text-mos">Bel Sjadira, of boek zelf een tijd via <a href={site.boeken} class="underline underline-offset-4">Salonkee</a>.</p>
+        </div>
+        <div class="md:col-span-6 md:col-start-7">
+          <h3 class="text-2xl">Openingstijden</h3>
+          <dl class="mt-5">
+            {tijden.map((t) => (
+              <div data-dag={t.kort} class="group flex items-baseline justify-between gap-4 border-b border-lijn py-2.5 data-[vandaag]:font-semibold">
+                <dt class="min-w-0">{t.dag}<span class="hidden text-xs font-semibold uppercase tracking-[0.12em] text-accent group-data-[vandaag]:block sm:ml-2 sm:group-data-[vandaag]:inline">vandaag</span></dt>
+                <dd class:list={['whitespace-nowrap tabular-nums', t.tijd === 'Gesloten' && 'text-mos']}>{t.tijd}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="mt-3 text-sm text-mos">De laatste zaterdag van de maand gesloten.</p>
+
+          <form class="mt-12 rounded-lg bg-wit p-6 md:p-8" aria-describedby="formulier-uit" onsubmit="return false">
+            <h3 class="text-2xl">Een vraag stellen</h3>
+            <div class="mt-5 grid gap-4">
+              <label class="grid gap-1.5 text-sm font-semibold">Je naam
+                <input type="text" name="naam" autocomplete="name" class="w-full min-w-0 rounded-sm border border-lijn bg-linnen px-3 py-2.5 font-normal" />
+              </label>
+              <label class="grid gap-1.5 text-sm font-semibold">Je vraag
+                <textarea name="vraag" rows="3" class="w-full min-w-0 rounded-sm border border-lijn bg-linnen px-3 py-2.5 font-normal"></textarea>
+              </label>
+            </div>
+            <p id="formulier-uit" class="mt-5 border-l-2 border-accent pl-4 text-sm text-mos">Dit is een voorstel, het formulier verstuurt nog niets. Bel Sjadira op <a href={site.mobielHref} class="font-semibold text-olijf underline underline-offset-4">{site.mobiel}</a>, of boek direct via <a href={site.boeken} class="font-semibold text-olijf underline underline-offset-4">Salonkee</a>.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Voet />
+</Base>
