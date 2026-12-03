@@ -1,0 +1,252 @@
+---
+import Base from '../layouts/Base.astro';
+import Kop from '../components/Kop.astro';
+import Voet from '../components/Voet.astro';
+import { site, reviews, tijden, boekLabel, prijzen, foto, srcset } from '../data/site';
+
+const heroSet = srcset(foto.hero, [640, 960, 1280, 1600]);
+const ster = 'M12 2.8l2.7 5.9 6.4.7-4.8 4.4 1.3 6.3L12 16.9l-5.6 3.2 1.3-6.3-4.8-4.4 6.4-.7z';
+const [eerste, ...overige] = reviews;
+
+// Bij knippen een sfeerbeeld, de hero toont al extensions. Bij kleuren een getekende kleurstaal, geen foto.
+const fotoBij: Record<string, { f: (w: number) => string; alt: string }> = {
+  knippen: { f: foto.knippen, alt: 'Sfeerbeeld, een vrouw bij de kapper' },
+};
+// Getekende kleurstaal bij Kleuren, zoals de strengen in een kleurenboek bij de kapper. Tinten van zwart naar platina.
+const strengen = ['#1c1512', '#3b2619', '#5e3a22', '#87542f', '#a8703f', '#c99a62', '#dcb985', '#ecd6ae', '#f3e8d2'];
+---
+<Base
+  title="JND Hair&Beauty | Kapper in Tilburg, knippen, kleuren en extensions"
+  description="JND Hair&Beauty in Tilburg. Knippen, kleuren, balayage, extensions en bruidskapsels. 5,0 uit 65 beoordelingen op Salonkee. Alle afspraken op locatie Hamiltonlab. App of bel 06 49 17 95 72."
+  heroFoto={foto.hero(1280)}
+  heroSrcset={heroSet}
+>
+  <Kop />
+  <main id="inhoud">
+    <!-- Hero. Volledig foto, de naam groot linksonder, het motto van JND eronder. Rechts het sterkste bewijs, 65 beoordelingen met 5,0. -->
+    <section class="op-donker relative isolate flex min-h-[90svh] items-end overflow-hidden bg-diep text-wit md:min-h-[100svh]">
+      <img
+        src={foto.hero(1280)} srcset={heroSet} sizes="100vw"
+        alt="Sfeerbeeld, handen die extensions plaatsen in blond haar"
+        width="1600" height="1067" fetchpriority="high" decoding="async"
+        class="absolute inset-0 -z-20 h-full w-full object-cover"
+      />
+      <!-- Blauwe waas over de hele foto en een donkere band bovenin, zodat tekst en menu op elke foto leesbaar blijven. -->
+      <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_top,#161f5cf5_0%,#161f5cd9_42%,#161f5c99_100%)] md:bg-[linear-gradient(to_top,#161f5cf2_0%,#161f5cc7_38%,#161f5c8c_75%,#161f5c73_100%)]"></div>
+      <div class="absolute inset-x-0 top-0 -z-10 h-40 bg-[linear-gradient(to_bottom,#161f5ccc,#161f5c00)]"></div>
+      <div class="wrap relative grid gap-10 pb-28 pt-32 [text-shadow:0_1px_14px_rgb(22_31_92/0.55)] md:grid-cols-12 md:items-end md:pb-16 md:pt-40">
+        <div class="md:col-span-8">
+          <p class="label text-blush">Kapper in Tilburg</p>
+          <h1 class="mt-4">
+            <span class="block text-reus leading-[0.84] tracking-[-0.03em]">JND</span>
+            <span class="mt-1 block text-4xl leading-none">Hair&amp;Beauty</span>
+          </h1>
+          <p class="mt-5 font-kop text-2xl text-blush" lang="en">{site.motto}</p>
+          <p class="mt-5 max-w-[34rem] text-lg leading-relaxed text-wit/90">Knippen, kleuren, balayage, extensions en bruidskapsels. Alle afspraken zijn nu op locatie Hamiltonlab.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#afspraak" class="knop knop-blush">Zo maak je een afspraak</a>
+            <a href={site.whatsapp} class="knop knop-rand">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20l1.3-3.8A8 8 0 1 1 8 19z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              App {site.mobiel}
+            </a>
+          </div>
+          <p data-status hidden class="mt-6 flex items-center gap-2 text-sm text-wit/90 before:block before:h-2 before:w-2 before:rounded-[var(--radius-rond)] before:bg-blush"></p>
+        </div>
+        <a href="#reviews" class="group border-t-2 border-blush pt-4 md:col-span-4 md:justify-self-end md:pl-8">
+          <span class="flex items-end gap-4">
+            <span class="font-kop text-4xl leading-none">{site.score}</span>
+            <span class="pb-1">
+              <span class="flex gap-0.5 text-blush" aria-hidden="true">
+                {[0, 1, 2, 3, 4].map(() => <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d={ster} /></svg>)}
+              </span>
+              <span class="mt-1 block text-sm text-wit/90 group-hover:underline">uit {site.reviews} beoordelingen op Salonkee</span>
+            </span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Het belangrijkste nieuws staat direct onder de hero, want daar haken nieuwe klanten nu op af. -->
+    <section aria-labelledby="melding" class="bg-blush text-diep">
+      <div class="wrap flex flex-col gap-2 py-6 md:flex-row md:items-baseline md:gap-8 md:py-7">
+        <p class="label shrink-0">Let op</p>
+        <h2 id="melding" class="font-kop text-xl leading-snug md:text-2xl">Locatie Reeshof is gesloten. Alle afspraken zijn nu op locatie Hamiltonlab.</h2>
+      </div>
+    </section>
+
+    <!-- Afspraak. Op Salonkee staat het verspreid over drie plekken, hier in één week. -->
+    <section id="afspraak" aria-labelledby="afspraak-kop" class="scroll-mt-4 py-20 lg:py-28">
+      <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="rijs lg:col-span-5">
+          <p class="label text-ultra">Afspraak maken</p>
+          <h2 id="afspraak-kop" class="mt-5 text-3xl text-ultra">Welke dag, welke weg</h2>
+          <p class="mt-6 max-w-md text-grijs">Op maandag en donderdag boek je via Salonkee. Op dinsdag en vrijdag via de site van Hamiltonlab. Zaterdag kan op aanvraag, stuur dan een appje.</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href={site.salonkee} class="knop knop-ultra">Boek op Salonkee</a>
+            <a href={site.whatsapp} class="knop knop-lijn">Zaterdag aanvragen</a>
+          </div>
+          <div class="mt-10 border-l-2 border-ultra pl-5 text-sm text-grijs">
+            <p><strong class="text-inkt">Kaartgegevens.</strong> Bij behandelingen boven de 100 euro en als je nieuw bent, kan bij het boeken om je kaartgegevens worden gevraagd. Dat is om no-shows te voorkomen.</p>
+            <p class="mt-3">Plan je afspraak op tijd.</p>
+          </div>
+        </div>
+        <div class="rijs lg:col-span-7">
+          <h3 class="sr-only">Openingstijden en boeken per dag</h3>
+          <ul class="border-t border-lijn">
+            {tijden.map((t) => (
+              <li data-dag={t.dagNr} class:list={['grid grid-cols-[6.5rem_1fr] gap-x-4 gap-y-1 border-b border-lijn px-3 py-4 sm:grid-cols-[8rem_1fr_auto] sm:items-baseline', t.boeken === 'dicht' && 'text-grijs']}>
+                <span class="dag-naam row-span-2 font-kop text-lg text-ultra sm:row-span-1">{t.dag}</span>
+                <span>
+                  <span class:list={['font-semibold', t.boeken !== 'dicht' && 'text-inkt']}>{t.tijd}</span>
+                  {t.extra && <span class="block text-sm text-grijs">{t.extra}</span>}
+                </span>
+                {t.boeken !== 'dicht' && (
+                  <span class="col-start-2 text-sm text-grijs sm:col-start-auto sm:text-right">{boekLabel[t.boeken]}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews. Het compliment uit de leadfiche als blikvanger, 5,0 en 63 keer vijf sterren. -->
+    <section id="reviews" aria-labelledby="reviews-kop" class="op-donker scroll-mt-4 bg-ultra py-20 text-wit lg:py-28">
+      <div class="wrap grid gap-14 lg:grid-cols-12 lg:gap-16">
+        <div class="rijs lg:col-span-4">
+          <p class="label text-blush">Beoordelingen op Salonkee</p>
+          <h2 id="reviews-kop" class="mt-5">
+            <span class="block font-kop text-reus leading-[0.85] text-blush">{site.score}</span>
+            <span class="mt-4 block text-2xl">uit {site.reviews} beoordelingen</span>
+          </h2>
+          <p class="mt-6 max-w-sm text-mist">{site.vijfSterren} keer vijf sterren, alle beoordelingen geverifieerd door Salonkee. Op reviews reageert JND zelf, persoonlijk.</p>
+          <a href={site.salonkee} class="link mt-6 inline-block text-sm text-wit">Lees ze op Salonkee</a>
+        </div>
+        <div class="rijs lg:col-span-8">
+          <figure>
+            <blockquote class="font-kop text-3xl leading-[1.15]">
+              <p>“{eerste.tekst}”</p>
+            </blockquote>
+            <figcaption class="mt-6 text-sm text-mist"><span class="font-semibold text-wit">{eerste.naam}</span>, {eerste.datum}</figcaption>
+          </figure>
+          <div class="mt-14 grid gap-10 border-t border-lijn-licht pt-10 sm:grid-cols-2">
+            {overige.map((r) => (
+              <figure>
+                <blockquote class="text-lg leading-relaxed"><p>“{r.tekst}”</p></blockquote>
+                <figcaption class="mt-3 text-sm text-mist"><span class="font-semibold text-wit">{r.naam}</span>, {r.datum}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prijzen. De volledige lijst van Salonkee, per groep, met de titel links zodat je snel scant. -->
+    <section id="prijzen" aria-labelledby="prijzen-kop" class="scroll-mt-4 py-20 lg:py-28">
+      <div class="wrap">
+        <div class="rijs grid gap-6 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <p class="label text-ultra">Prijzen</p>
+            <h2 id="prijzen-kop" class="mt-5 text-3xl text-ultra">Van pony tot bruidskapsel</h2>
+          </div>
+          <p class="max-w-md text-grijs lg:col-span-5 lg:self-end">Alle prijzen in euro. Staat er vanaf voor, dan is dat het bedrag waarmee het begint.</p>
+        </div>
+        <nav aria-label="Prijsgroepen" class="mt-10 flex flex-wrap gap-2">
+          {prijzen.map((g) => <a href={`#${g.id}`} class="rounded-[var(--radius-rond)] border border-lijn px-4 py-2 text-sm font-medium text-ultra hover:border-ultra">{g.titel}</a>)}
+        </nav>
+
+        <div class="mt-14">
+          {prijzen.map((g) => {
+            const beeld = fotoBij[g.id];
+            const metLengtes = g.regels.some((r) => r.lengtes);
+            return (
+              <section id={g.id} aria-labelledby={`${g.id}-kop`} class="grid scroll-mt-6 gap-6 border-t border-lijn py-10 lg:grid-cols-12 lg:gap-16 lg:py-14">
+                <div class="lg:col-span-4">
+                  <h3 id={`${g.id}-kop`} class="text-2xl text-ultra">{g.titel}</h3>
+                  {g.intro && <p class="mt-2 text-sm text-grijs">{g.intro}</p>}
+                  {beeld && (
+                    <img
+                      src={beeld.f(800)} srcset={srcset(beeld.f, [480, 800, 1100])} sizes="(min-width: 1024px) 26vw, 92vw"
+                      alt={beeld.alt} width="800" height="1000" loading="lazy" decoding="async"
+                      class="mt-6 aspect-[4/3] w-full rounded-t-[12rem] bg-roze object-cover lg:aspect-[4/5]"
+                    />
+                  )}
+                  {g.id === 'kleuren' && (
+                    <div class="mt-6 flex h-40 items-start gap-1.5 lg:h-56" aria-hidden="true">
+                      {strengen.map((c, i) => (
+                        <span class="block flex-1 rounded-b-[var(--radius-rond)]" style={`background:linear-gradient(to bottom, ${c}, ${c} 70%, ${c}cc);height:${100 - (i % 3) * 7}%`}></span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <div class="lg:col-span-8">
+                  {metLengtes && (
+                    <p class="hidden grid-cols-[1fr_repeat(3,5.5rem)] gap-3 pb-2 text-right text-xs font-semibold uppercase tracking-[0.1em] text-grijs sm:grid" aria-hidden="true">
+                      <span></span><span>Kort</span><span>Medium</span><span>Lang</span>
+                    </p>
+                  )}
+                  <ul>
+                    {g.regels.map((r) => (
+                      <li class="border-b border-lijn py-3.5 last:border-b-0">
+                        {r.lengtes ? (
+                          <div class="grid gap-2 sm:grid-cols-[1fr_repeat(3,5.5rem)] sm:items-baseline sm:gap-3">
+                            <span class="font-medium">{r.naam}</span>
+                            {r.lengtes.map((l, i) => (
+                              <span class:list={['items-baseline justify-between gap-3 text-sm sm:block sm:text-right sm:text-base', l ? 'flex' : 'hidden']}>
+                                <span class="text-grijs sm:hidden">{['Kort', 'Medium', 'Lang'][i]}</span>
+                                {l ? <span class="whitespace-nowrap font-semibold tabular-nums">{l.v && <span class="vanaf">vanaf</span>}{l.p}</span> : <span class="text-grijs"><span aria-hidden="true">-</span><span class="sr-only">niet los te boeken</span></span>}
+                              </span>
+                            ))}
+                          </div>
+                        ) : (
+                          <div class="flex items-baseline justify-between gap-4">
+                            <span>
+                              <span class="font-medium">{r.naam}</span>
+                              {r.noot && <span class="block text-sm text-grijs">{r.noot}</span>}
+                            </span>
+                            {r.prijs && <span class="whitespace-nowrap font-semibold tabular-nums">{r.prijs.v && <span class="vanaf">vanaf</span>}{r.prijs.p}</span>}
+                          </div>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact. Bellen en appen op hetzelfde 06-nummer, met het adres en de verwijzing naar Facebook. -->
+    <section id="contact" aria-labelledby="contact-kop" class="op-donker scroll-mt-4 bg-diep py-20 text-wit lg:py-28">
+      <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div class="rijs lg:col-span-7">
+          <p class="label text-blush">Contact</p>
+          <h2 id="contact-kop" class="mt-5 text-3xl">Bellen of appen, het is hetzelfde nummer</h2>
+          <a href={site.mobielHref} class="mt-8 block font-kop text-4xl leading-none text-blush hover:text-wit">{site.mobiel}</a>
+          <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href={site.whatsapp} class="knop knop-blush">Stuur een appje</a>
+            <a href={site.mobielHref} class="knop knop-rand">Bel JND</a>
+          </div>
+        </div>
+        <div class="rijs grid content-start gap-8 text-mist lg:col-span-5 lg:border-l lg:border-lijn-licht lg:pl-12">
+          <div>
+            <p class="label text-blush">Adres</p>
+            <p class="mt-3 text-lg text-wit">{site.straat} {site.huisnr}<br />{site.postcode} {site.plaats}</p>
+            <p class="mt-2 text-sm">Alle afspraken op locatie Hamiltonlab. Locatie Reeshof is gesloten.</p>
+            <a href={site.route} class="link mt-3 inline-block text-sm text-wit">Route in Google Maps</a>
+          </div>
+          <div>
+            <p class="label text-blush">Online</p>
+            <ul class="mt-3 grid gap-2 text-sm">
+              <li><a href={site.salonkee} class="link text-wit">JND op Salonkee</a></li>
+              <li><a href={site.facebook} class="link text-wit">JND op Facebook</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Voet />
+</Base>
