@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* Alleen het latin-subset, zelf gehost. Geen verzoek naar Google Fonts. */
+@font-face {
+  font-family: "Yeseva One";
+  src: url("@fontsource/yeseva-one/files/yeseva-one-latin-400-normal.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Wix Madefor Text";
+  src: url("@fontsource-variable/wix-madefor-text/files/wix-madefor-text-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 400 800; font-style: normal; font-display: swap;
+}
+
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  /* Delfts blauw op porselein. De salon zit in Delft, en blauw op wit is de stad.
+     Kobalt is het enige accent. Hemelblauw is alleen tekst of lijn op het donkere vlak. */
+  --color-porselein: #f3f5fa;
+  --color-wit: #ffffff;
+  --color-inkt: #0e1631;         /* op porselein 16,4:1 */
+  --color-nacht: #16214a;        /* tweede donker vlak */
+  --color-kobalt: #2343a6;       /* op porselein 7,9:1, wit erop 8,7:1 */
+  --color-hemel: #afc0ee;        /* op inkt 9,9:1, op nacht 8,6:1 */
+  --color-grijs: #4a5371;        /* lopende tekst op porselein 7,0:1 */
+  --color-lijn: #d3daeb;
+
+  --font-kop: "Yeseva One", "Georgia", serif;
+  --font-tekst: "Wix Madefor Text", "Segoe UI", system-ui, sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.5rem;
+  --text-2xl: clamp(1.6rem, 1.3rem + 1.2vw, 2.3rem);
+  --text-3xl: clamp(2rem, 1.3rem + 3vw, 4rem);
+  --text-4xl: clamp(2.6rem, 1rem + 7vw, 7.5rem);
+  /* Bedragen in de prijslijst en de specialiteit, groot als op een tegel. */
+  --text-getal: clamp(3.2rem, 2rem + 5vw, 6.5rem);
+
+  --radius-sm: 2px;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-porselein text-inkt font-tekst text-base leading-relaxed antialiased; }
+  /* Yeseva One heeft maar een gewicht en is van zichzelf al zwaar en contrastrijk.
+     Daarom geen 800, wel strak en iets ingeknepen. */
+  h1, h2, h3 { @apply font-kop; font-weight: 400; letter-spacing: -0.02em; line-height: 1; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-kobalt); outline-offset: 3px; }
+  .donker :focus-visible, header :focus-visible { outline-color: var(--color-hemel); }
+  ::selection { background: var(--color-kobalt); color: var(--color-wit); }
+  [id] { scroll-margin-top: 5rem; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[82rem] px-5 sm:px-8 lg:px-12; }
+  /* Label boven een sectie, met een klein tegelmotief ervoor (zie Tegel.astro). */
+  .label { @apply flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em]; }
+  .link { @apply underline decoration-kobalt decoration-2 underline-offset-4 hover:decoration-current; }
+  .donker .link { @apply decoration-hemel; }
+}
+
+@utility knop { @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-sm px-6 text-sm font-bold tracking-[0.02em] transition-colors duration-200; }
+@utility knop-kobalt { @apply knop bg-kobalt text-wit hover:bg-inkt; }
+@utility knop-wit { @apply knop bg-wit text-inkt hover:bg-hemel; }
+@utility knop-rand { @apply knop border border-wit/70 text-wit hover:bg-wit hover:text-inkt; }
+@utility knop-inkt { @apply knop border border-inkt text-inkt hover:bg-inkt hover:text-wit; }
+
+/* Rustig binnenkomen bij scrollen, alleen als JS draait en beweging gewenst is. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .rijs { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .js .rijs.in { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* De rij van vandaag in de openingstijden. */
+.vandaag { background: var(--color-kobalt); color: var(--color-wit); }
+.vandaag .gesloten { color: var(--color-wit); }
