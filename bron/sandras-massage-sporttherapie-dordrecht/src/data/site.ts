@@ -57,9 +57,12 @@ export const verhaal = [
 // Sfeerbeelden van Unsplash. Nooit als eigen werk of eigen ruimte van Sandra presenteren.
 // WebSearch zat bijna aan de daglimiet van de ploeg. De hero en de foto van de massageruimte komen daarom van adressen die
 // eerdere demo's al via Unsplash vonden, het bospad is vandaag nieuw gevonden.
+// Hero door Kim (controle 04-12) vervangen. De eerste keus (photo-1650044252595, man krijgt rugmassage van een vrouw)
+// kon niemand bekijken en toont mogelijk het gezicht van de masseuse, wat als Sandra gelezen kan worden. Nu de foto
+// van een vrouw op haar buik op de massagetafel, gezicht niet te zien (ook de hero van vital-massagesalon-zwijndrecht).
 const u = (id: string, w: number) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`;
 export const foto = {
-  hero: (w: number) => u('photo-1650044252595-cacd425982ff', w),
+  hero: (w: number) => u('photo-1544161515-4ab6ce6db874', w),
   bos: (w: number) => u('photo-1785230465338-6fe3c8245c7e', w),
   ruimte: (w: number) => u('photo-1745327883290-1e9c6447b938', w),
 };
