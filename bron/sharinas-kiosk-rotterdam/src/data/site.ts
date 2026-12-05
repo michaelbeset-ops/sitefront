@@ -9,7 +9,6 @@ export const site = {
   mobiel: '06 46 71 25 77',
   mobielHref: 'tel:+31646712577',
   whatsapp: 'https://wa.me/31646712577',
-  kvk: '87427230',
   // De huidige site is de bestelsite. Daar blijft het online bestellen lopen.
   bestellen: 'https://www.sharinas-kiosk-rotterdam.nl/',
   route: 'https://www.google.com/maps/search/?api=1&query=Kralingseweg+451+3065+RG+Rotterdam',
