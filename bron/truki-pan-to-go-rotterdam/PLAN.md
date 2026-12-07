@@ -8,6 +8,6 @@
 - Opbouw: hero (volledig foto, kop "Truk'i Pan, gewoon binnen", tijden rechts op desktop), de truck (verhaal), stel jouw Truk'i Pan samen (donker, prijzen 11,00 en 6,50), menukaart met alle prijzen (van de grill, Johnny Cake, erbij, Too Good To Go), langskomen (adres, route, tijden met vandaag gemarkeerd en lampje als de truck nu open is), footer met socials, privacy.
 - Geen formulier. Bij een afhaaltruck bestel je online of bel je. Online bestellen linkt naar de huidige bestelsite.
 - Geen e-mailadres gevonden, dus niet op de site.
-- Zelf toegevoegd als algemene, ware zinnen: Truk'i Pan betekent letterlijk broodtruck (Papiaments), Johnny Cake is een gebakken broodje uit de Caribische keuken.
+- Twee zelf toegevoegde zinnen (betekenis van Truk'i Pan, uitleg Johnny Cake) zijn bij de controle weggehaald omdat ze niet in de bronnen staan.
 - Contrast gemeten: zee op zand 13,5:1, koraaldonker op zand 5,6:1, koraaldonker op lagune 5,0:1, zee op lagune 12,1:1, steen op zand 6,6:1, steen op lagune 6,0:1, koraal op zee 5,2:1, nacht op koraal 6,1:1.
 - Foto's zijn sfeerbeelden van Unsplash, nooit als eigen gerechten of eigen truck gepresenteerd.

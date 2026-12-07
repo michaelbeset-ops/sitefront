@@ -49,7 +49,6 @@ export const menu: Groep[] = [
   },
   {
     titel: 'Johnny Cake',
-    noot: 'Burgers op een Johnny Cake, het gebakken broodje uit de Caribische keuken.',
     regels: [
       { naam: 'Sensation Johnny Burger', prijs: '5,50' },
       { naam: 'Crispy Chicken Johnny Cake Burger', prijs: '8,50' },
