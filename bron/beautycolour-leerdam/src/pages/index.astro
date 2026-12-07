@@ -1,0 +1,219 @@
+---
+import Base from '../layouts/Base.astro';
+import Kop from '../components/Kop.astro';
+import Voet from '../components/Voet.astro';
+import { site, seizoenen, aanbod, recensies, foto, srcset } from '../data/site';
+
+const heroSet = srcset(foto.hero, [640, 960, 1280, 1600]);
+// Twee van de drie groepen krijgen een sfeerbeeld. Zo heeft de lijst geen vast ritme.
+const fotoBij: Record<string, { f: (w: number) => string; alt: string }> = {
+  'kleur-en-stijl': { f: foto.kleding, alt: 'Sfeerbeeld, kleding in veel kleuren aan een rek' },
+  salon: { f: foto.salon, alt: 'Sfeerbeeld, gezichtsbehandeling waarbij met een kwastje crème wordt aangebracht' },
+};
+---
+<Base
+  title="Beauty Colour Leerdam | Kleuranalyse, stijladvies en schoonheidssalon"
+  description="Beauty Colour aan de Boeylaan 1 in Leerdam. Kleurenanalyse, kledingadvies, karakteranalyse, make-up cursussen en schoonheidssalon bij Marjolein van der Velden-Develing. Bel 06 27 24 51 60."
+  heroFoto={foto.hero(1600)}
+  heroSrcset={heroSet}
+>
+  <Kop />
+
+  <main id="inhoud">
+    <!-- Hero, schermvullend sfeerbeeld met de tekst linksonder. -->
+    <section class="op-donker relative isolate flex min-h-[88svh] items-end overflow-hidden bg-mos text-wit">
+      <img
+        src={foto.hero(1600)}
+        srcset={heroSet}
+        sizes="100vw"
+        alt="Sfeerbeeld, handen die stofstalen in veel kleuren naast elkaar leggen"
+        class="absolute inset-0 -z-10 h-full w-full object-cover text-transparent"
+        fetchpriority="high"
+        decoding="async"
+        width="1600"
+        height="1067"
+      />
+      <!-- Donker verloop van linksonder, zodat de tekst op elke foto leesbaar blijft. -->
+      <div class="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgb(42_44_32/0.94)_8%,rgb(42_44_32/0.55)_48%,rgb(42_44_32/0.25)_100%)] md:bg-[linear-gradient(to_right,rgb(42_44_32/0.92)_0%,rgb(42_44_32/0.6)_45%,rgb(42_44_32/0.08)_80%)]"></div>
+      <div class="wrap pb-14 pt-36 sm:pb-20">
+        <p class="label text-perzik">Kleur, stijl en karakter in Leerdam</p>
+        <h1 class="mt-6 max-w-[13ch] text-4xl">Draag de kleuren die bij je passen</h1>
+        <p class="mt-6 max-w-[36rem] text-lg text-wit/90">
+          {site.eigenaar} is schoonheidsspecialist, visagist en kleur-, stijl- en modelanalist. Ze heeft meer dan 25 jaar ervaring.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href={site.telefoonHref} class="knop-vol">Bel {site.telefoon}</a>
+          <a href="#aanbod" class="knop-licht">Bekijk het aanbod</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- De methode, met de vier kleurdoeken als blikvanger. -->
+    <section id="kleuranalyse" class="py-20 lg:py-28">
+      <div class="wrap grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+        <div class="rijs lg:pt-6">
+          <p class="label text-perzik-donker">De methode</p>
+          <h2 class="mt-6 text-3xl">Vier kleurtypes, genoemd naar de seizoenen</h2>
+          <p class="mt-6 max-w-[34rem] text-grijs">
+            {site.voornaam} werkt met vier kleurtypes. Lente en herfst zijn warm, zomer en winter zijn koel.
+            Ze koppelt je kleurtype ook aan je karakter. Zo weet je welke kleuren en welke kleding bij je passen.
+          </p>
+          <p class="mt-5 max-w-[34rem] text-grijs">
+            Volgens Het Kontakt analyseerde ze al duizenden mensen op kleur, model en karakter.
+          </p>
+          <a href="#contact" class="knop-donker mt-9">Maak een afspraak</a>
+        </div>
+        <!-- Vier doeken zoals ze bij een kleuranalyse onder het gezicht worden gelegd. Op mobiel twee bij twee. -->
+        <ul class="rijs grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="De vier kleurtypes">
+          {seizoenen.map((s, i) => (
+            <li class:list={[s.vlak, s.tekst, 'flex min-h-48 flex-col justify-between p-4 sm:min-h-[26rem]', i % 2 === 1 && 'sm:mt-10']}>
+              <span class="text-xs font-semibold uppercase tracking-[0.2em]">{s.soort}</span>
+              <span class="font-kop text-2xl font-bold tracking-[-0.02em]">{s.naam}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Het aanbod als een lijst per groep, met af en toe een sfeerbeeld ernaast. -->
+    <section id="aanbod" class="border-t border-lijn bg-wit py-20 lg:py-28">
+      <div class="wrap">
+        <div class="max-w-3xl">
+          <p class="label text-perzik-donker">Aanbod</p>
+          <h2 class="mt-6 text-3xl">Van kleurenanalyse tot gezichts&shy;behandeling</h2>
+          <p class="mt-5 text-grijs">Voor prijzen en een afspraak bel of mail je {site.voornaam}.</p>
+        </div>
+
+        <div class="mt-14 grid gap-16 lg:mt-20 lg:gap-24">
+          {aanbod.map((groep, gi) => {
+            const f = fotoBij[groep.id];
+            return (
+              <div class:list={['rijs grid gap-8 border-t border-mos pt-8 lg:grid-cols-12 lg:gap-12', !f && 'lg:pl-[16.6%]']} id={groep.id}>
+                <h3 class:list={['text-2xl', f ? 'lg:col-span-4' : 'lg:col-span-3']}>
+                  <span class="mb-2 block font-tekst text-sm font-semibold tracking-normal text-perzik-donker">0{gi + 1}</span>
+                  {groep.titel}
+                </h3>
+                <ul class:list={['divide-y divide-lijn', f ? 'lg:col-span-4' : 'lg:col-span-7']}>
+                  {groep.items.map((it) => (
+                    <li class="py-4 first:pt-0">
+                      <p class="text-lg font-semibold">{it.naam}</p>
+                      {'uitleg' in it && it.uitleg && <p class="mt-1 text-grijs">{it.uitleg}</p>}
+                    </li>
+                  ))}
+                </ul>
+                {f && (
+                  <figure class:list={['lg:col-span-4', gi === 1 && 'lg:order-first']}>
+                    <img
+                      src={f.f(900)}
+                      srcset={srcset(f.f, [480, 720, 900])}
+                      sizes="(min-width: 1024px) 30vw, 100vw"
+                      alt={f.alt}
+                      loading="lazy"
+                      decoding="async"
+                      width="900"
+                      height="1100"
+                      class="aspect-[4/5] w-full bg-papier object-cover text-transparent max-lg:aspect-[4/3]"
+                    />
+                  </figure>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- Het boek is het verhaal waarmee Marjolein in de krant kwam, daarom een eigen donkere sectie. -->
+    <section id="boek" class="op-donker bg-mos py-20 text-wit lg:py-28">
+      <div class="wrap grid items-center gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+        <!-- Geen echte omslag beschikbaar, daarom een typografisch blok met de vier seizoenskleuren. -->
+        <div class="rijs mx-auto w-full max-w-[15rem] sm:max-w-sm" aria-hidden="true">
+          <div class="relative aspect-[3/4] bg-papier p-7 text-mos">
+            <div class="absolute inset-y-0 left-0 grid w-4 grid-rows-4">
+              {seizoenen.map((s) => <span class={s.vlak}></span>)}
+            </div>
+            <div class="flex h-full flex-col justify-between pl-4">
+              <p class="font-kop text-[clamp(1.7rem,7vw,2.4rem)] font-bold leading-[1.05] tracking-[-0.02em]">Welk kleur/ karakter&shy;type ben jij?</p>
+              <p class="text-sm font-semibold">{site.eigenaar}</p>
+            </div>
+          </div>
+        </div>
+        <div class="rijs">
+          <p class="label text-perzik">Het boek</p>
+          <h2 class="mt-6 text-3xl">Welk kleur/karaktertype ben jij?</h2>
+          <blockquote class="mt-10 border-l-[3px] border-perzik pl-6">
+            <p class="font-kop text-2xl font-medium italic leading-snug tracking-[-0.01em]">“Met het boek wil ik mensen een spiegel voorhouden.”</p>
+            <p class="mt-4 font-kop text-2xl font-medium italic leading-snug tracking-[-0.01em]">“Ik wil er juist mee aangeven dat je goed bent zoals je bent.”</p>
+            <footer class="mt-4 text-sm text-zand">{site.voornaam} in Het Kontakt</footer>
+          </blockquote>
+          <dl class="mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-wit/15 pt-6">
+            <div><dt class="text-sm text-zand">Prijs</dt><dd class="mt-1 font-kop text-2xl font-bold">19,95 euro</dd></div>
+            <div><dt class="text-sm text-zand">Met verzending</dt><dd class="mt-1 font-kop text-2xl font-bold">22,90 euro</dd></div>
+          </dl>
+          <p class="mt-6 max-w-md text-zand">Ook te koop bij Boek &amp; Co in Leerdam.</p>
+          <a href={`${site.mailHref}?subject=Bestelling%20boek`} class="knop-vol mt-8">Bestel het boek</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recensies van de huidige site, groot en rustig. -->
+    <section id="ervaringen" class="py-20 lg:py-28">
+      <div class="wrap">
+        <p class="label text-perzik-donker">Ervaringen</p>
+        <h2 class="mt-6 max-w-2xl text-3xl">Wat klanten erover schrijven</h2>
+        <ul class="mt-14 grid gap-12 md:grid-cols-12">
+          {recensies.map((r, i) => (
+            <li class:list={['rijs', i === 0 && 'md:col-span-5', i === 1 && 'md:col-span-6 md:col-start-7 md:mt-24', i === 2 && 'md:col-span-7 md:col-start-2']}>
+              <p class="font-kop text-2xl font-medium leading-snug tracking-[-0.01em]">“{r.tekst}”</p>
+              <p class="mt-4 text-sm font-semibold text-grijs">{r.over}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-14 text-sm text-grijs">Wat vaak terugkomt in de recensies is een warme, geduldige en professionele aanpak, makkelijker winkelen en meer zelfvertrouwen.</p>
+      </div>
+    </section>
+
+    <!-- Contact. Geen openingstijden en geen online boeken bekend, dus bellen of mailen. -->
+    <section id="contact" class="border-t border-lijn bg-wit py-20 lg:py-28">
+      <div class="wrap grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-24">
+        <div class="rijs">
+          <p class="label text-perzik-donker">Contact</p>
+          <h2 class="mt-6 text-3xl">Een afspraak maak je met {site.voornaam} zelf</h2>
+          <p class="mt-6 max-w-md text-grijs">Bel of mail, dan spreek je samen een moment af.</p>
+          <dl class="mt-10 grid gap-6">
+            <div>
+              <dt class="text-sm text-grijs">Telefoon</dt>
+              <dd class="mt-1 font-kop text-2xl font-bold"><a href={site.telefoonHref} class="link">{site.telefoon}</a></dd>
+            </div>
+            <div>
+              <dt class="text-sm text-grijs">Mail</dt>
+              <dd class="mt-1 break-all text-lg font-semibold"><a href={site.mailHref} class="link">{site.mail}</a></dd>
+              <dd class="mt-1 break-all text-grijs"><a href={`mailto:${site.mailMarjolein}`} class="link">{site.mailMarjolein}</a></dd>
+            </div>
+            <div>
+              <dt class="text-sm text-grijs">Adres</dt>
+              <dd class="mt-1 text-lg font-semibold">{site.straat}, {site.postcode} {site.plaats}</dd>
+              <dd class="mt-1"><a href={site.route} class="link">Route plannen</a></dd>
+            </div>
+          </dl>
+        </div>
+        <form class="rijs grid content-start gap-5" aria-describedby="formulier-uit" onsubmit="return false">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="grid gap-2 text-sm font-semibold">Naam
+              <input type="text" name="naam" autocomplete="name" disabled class="min-h-12 border border-lijn bg-papier px-4 font-normal" />
+            </label>
+            <label class="grid gap-2 text-sm font-semibold">Telefoon
+              <input type="tel" name="telefoon" autocomplete="tel" disabled class="min-h-12 border border-lijn bg-papier px-4 font-normal" />
+            </label>
+          </div>
+          <label class="grid gap-2 text-sm font-semibold">Waar wil je meer over weten?
+            <textarea name="vraag" rows="5" disabled class="border border-lijn bg-papier px-4 py-3 font-normal"></textarea>
+          </label>
+          <p id="formulier-uit" class="border-l-[3px] border-perzik bg-papier px-4 py-3 text-sm text-grijs">Dit is een ontwerpvoorstel, het formulier verstuurt niets. Bel {site.voornaam} op {site.telefoon} of mail naar {site.mail}.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <Voet />
+</Base>
