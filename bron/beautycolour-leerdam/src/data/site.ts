@@ -37,7 +37,7 @@ export const aanbod = [
       { naam: 'Kleurenanalyse', uitleg: 'Welk van de vier kleurtypes ben jij, en welke kleuren horen daarbij.' },
       { naam: 'Kledingadvies', uitleg: 'Advies over stijl en model, zodat je kleding beter bij je past.' },
       { naam: 'Karakteranalyse', uitleg: 'Je kleurtype gekoppeld aan je karakter.' },
-      { naam: 'Make-up cursussen', uitleg: 'Zelf leren opmaken, in een cursus van een visagist.' },
+      { naam: 'Make-upcursussen', uitleg: 'Zelf leren opmaken, in een cursus van een visagist.' },
     ],
   },
   {
