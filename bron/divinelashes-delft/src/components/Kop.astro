@@ -1,0 +1,24 @@
+---
+import Logo from './Logo.astro';
+import Wimper from './Wimper.astro';
+import { site, url } from '../data/site';
+interface Props { thuis?: boolean }
+const { thuis = true } = Astro.props;
+// Op de homepage ligt de kop over de foto; op andere pagina's staat hij op zijde.
+const h = (anker: string) => (thuis ? `#${anker}` : url(`#${anker}`));
+---
+<header class:list={[thuis ? 'op-donker absolute inset-x-0 z-30 text-zijde' : 'border-b border-lijn text-inkt']}>
+  <div class="wrap flex items-center justify-between gap-6 py-5">
+    <a href={url()} class="flex items-center gap-2.5" aria-label="DivineLashes, naar de homepage">
+      <Wimper class:list={['w-9', thuis ? 'text-goud' : 'text-brons']} />
+      <Logo class="text-[1.6rem]" />
+    </a>
+    <nav aria-label="Hoofdmenu" class="hidden items-center gap-7 text-sm font-medium lg:flex">
+      <a href={h('prijzen')} class="underline-offset-[6px] hover:underline">Behandelingen en prijzen</a>
+      <a href={h('jeannette')} class="underline-offset-[6px] hover:underline">Over Jeannette</a>
+      <a href={h('langskomen')} class="underline-offset-[6px] hover:underline">Langskomen</a>
+      <a href={site.boeken} class:list={['knop min-h-11 px-5', thuis ? 'knop-goud' : 'knop-inkt']}>Afspraak maken</a>
+    </nav>
+    <a href={h('prijzen')} class="text-sm font-medium underline underline-offset-4 lg:hidden">Prijzen</a>
+  </div>
+</header>
