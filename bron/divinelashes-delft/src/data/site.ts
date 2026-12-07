@@ -18,7 +18,7 @@ export const site = {
 
 // Het verhaal van Jeannette, zoals op divinelashes.nl/info.
 export const verhaal = [
-  { wanneer: '2010', tekst: 'Jeannette begint met wimpers, gewoon thuis aan huis.' },
+  { wanneer: '2010', tekst: 'Jeannette begint met wimpers, gewoon aan huis.' },
   { wanneer: 'Een jaar later', tekst: 'Samen met twee partners opent ze een echte salon.' },
   { wanneer: 'Daarna', tekst: 'De salon groeit uit tot een opleidingscentrum en een groothandel voor andere lashstylisten.' },
   { wanneer: 'Nu', tekst: 'Jeannette behandelt zelf klanten in Delft en geeft als officieel trainer cursussen.' },
