@@ -1,0 +1,35 @@
+---
+import Merk from './Merk.astro';
+import Icoon from './Icoon.astro';
+import { site, url, producten } from '../data/site';
+interface Props { actief?: string }
+const { actief = '' } = Astro.props;
+---
+<header class="sticky top-0 z-40 bg-ink text-wit">
+  <div class="wrap flex h-[4.5rem] items-center justify-between gap-6">
+    <a href={url('')} class="no-underline"><Merk /></a>
+    <nav aria-label="Hoofdmenu" class="hidden items-center gap-1 lg:flex">
+      {producten.map((p) => (
+        <a href={url(p.slug + '/')} aria-current={actief === p.slug ? 'page' : undefined} class="rounded px-3 py-2 text-[.95rem] font-semibold text-grijs-licht no-underline transition hover:text-wit aria-[current=page]:text-wit aria-[current=page]:shadow-[inset_0_-2px_0_var(--color-oranje)]">{p.menu}</a>
+      ))}
+      <a href={url('#contact')} class="rounded px-3 py-2 text-[.95rem] font-semibold text-grijs-licht no-underline transition hover:text-wit">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a href={site.telHref} class="hidden items-center gap-2 font-semibold text-wit no-underline md:flex num"><Icoon naam="tel" class="h-4 w-4 text-oranje" /> {site.tel}</a>
+      <a href={url('#offerte')} class="knop knop-oranje knop-klein hidden sm:inline-flex">Offerte aanvragen</a>
+      <details class="group relative lg:hidden">
+        <summary class="flex h-11 cursor-pointer list-none items-center gap-2 rounded border border-lijn-licht px-3 font-semibold [&::-webkit-details-marker]:hidden">
+          <span class="flex w-5 flex-col gap-[5px]" aria-hidden="true"><i class="block h-[2px] bg-wit"></i><i class="block h-[2px] bg-wit"></i><i class="block h-[2px] w-3 bg-oranje"></i></span>
+          Menu
+        </summary>
+        <nav aria-label="Menu" class="absolute right-0 top-[3.4rem] w-[min(20rem,calc(100vw-2.5rem))] rounded bg-ink-2 p-3 shadow-[0_24px_50px_-20px_#000]">
+          {producten.map((p) => (
+            <a href={url(p.slug + '/')} class="block rounded px-3 py-3 font-semibold text-wit no-underline hover:bg-ink-3">{p.menu}</a>
+          ))}
+          <a href={url('#contact')} class="block rounded px-3 py-3 font-semibold text-wit no-underline hover:bg-ink-3">Contact</a>
+          <a href={url('#offerte')} class="knop knop-oranje mt-2 w-full">Offerte aanvragen</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

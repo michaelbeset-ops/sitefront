@@ -1,0 +1,197 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Kop from '../components/Kop.astro';
+import Voet from '../components/Voet.astro';
+import Icoon from '../components/Icoon.astro';
+import Offerte from '../components/Offerte.astro';
+import { site, url, producten, reviews, dagen, waStandaard, waStoring } from '../data/site';
+import { foto, alt } from '../data/fotos';
+const p = Object.fromEntries(producten.map((x) => [x.slug, x]));
+const week = [1, 2, 3, 4, 5, 6, 0];
+const stappen = [
+  ['Afspraak', 'We maken een afspraak om te zien wat uw wensen zijn.'],
+  ['Advies', 'We helpen u de juiste keuze te maken. Kwaliteit voor een betaalbare prijs.'],
+  ['Op maat', 'Uw garagedeur of zonwering wordt op maat gemaakt, naar uw keuze.'],
+  ['Montage en service', 'Wij monteren netjes, en ook daarna kunt u bij ons terecht voor onderhoud.'],
+];
+---
+<Base title="vandenBerg Garagedeuren en Zonwering | Zoetermeer" description="Garagedeuren op maat met tien jaar garantie, rolluiken, screens, zonneschermen en markiezen. Montage, onderhoud en service vanuit Zoetermeer.">
+  <Kop />
+  <main id="inhoud">
+    <!-- Hero: hun eigen foto van rolluiken en dakkapel, kop met hun eigen zin. -->
+    <section class="relative isolate overflow-hidden bg-ink text-wit">
+      <Image src={foto('hero')} alt={alt.hero} widths={[800, 1280, 1920, 2400]} sizes="100vw" loading="eager" fetchpriority="high" class="absolute inset-0 -z-10 h-full w-full object-cover object-[60%_62%]" />
+      <div class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#15171ae6_0%,#15171ab3_38%,#15171a26_75%),linear-gradient(0deg,#15171acc_0%,#15171a00_45%)]"></div>
+      <div class="wrap flex min-h-[min(86svh,52rem)] flex-col justify-end pb-14 pt-24 md:pb-20">
+        <span class="label w-fit"><span class="hidden sm:inline">Garagedeuren &amp; zonwering · </span>{site.plaats}</span>
+        <h1 class="mt-6 max-w-[12ch] text-[clamp(3rem,6.2vw+.8rem,6.6rem)]">Op maat is onze standaard.</h1>
+        <p class="mt-6 max-w-[34rem] text-lg text-[#e4e6e8] md:text-xl">Garagedeuren, rolluiken, screens, zonneschermen en markiezen. Betaalbaar, snel en persoonlijk geregeld door {site.eigenaar}.</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="#offerte" class="knop knop-oranje">Offerte aanvragen <Icoon naam="pijl" /></a>
+          <a href={waStandaard} data-demo target="_blank" rel="noopener" class="knop knop-glas"><Icoon naam="wa" /> App Michael</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bewijs direct onder de hero: alleen feiten uit hun bronnen. -->
+    <div class="border-b border-lijn bg-wit">
+      <ul class="wrap grid gap-x-8 gap-y-3 py-5 text-[.95rem] sm:grid-cols-3">
+        <li class="flex items-center gap-3"><Icoon naam="ster" class="h-5 w-5 shrink-0 text-oranje" /><span><strong class="num">{site.google.score}</strong> op Google <span class="text-grijs">· {site.google.aantal} reviews</span></span></li>
+        <li class="flex items-center gap-3"><Icoon naam="vink" class="h-5 w-5 shrink-0 text-oranje-tekst" /><span><strong>10 jaar garantie</strong> <span class="text-grijs">op de vandenBerg garagedeur</span></span></li>
+        <li class="flex items-center gap-3"><Icoon naam="klok" class="h-5 w-5 shrink-0 text-oranje-tekst" /><span><strong data-nu>Ma t/m vr 9:00 tot 17:00</strong> <span class="text-grijs">· {site.plaats}</span></span></li>
+      </ul>
+    </div>
+
+    <!-- Assortiment: vijf productpagina's, garagedeuren het grootst. -->
+    <section class="py-20 md:py-28" aria-labelledby="t-producten">
+      <div class="wrap">
+        <div class="grid gap-6 md:grid-cols-12 md:items-end">
+          <h2 id="t-producten" class="text-[clamp(2.3rem,3vw+1.2rem,4.2rem)] md:col-span-7">Van garagedeur tot markies.</h2>
+          <p class="max-w-md text-lg text-grijs md:col-span-5">Voor uw woning en voor bedrijfspanden. Kies een product voor de mogelijkheden, maten en foto's van ons werk.</p>
+        </div>
+        <div class="mt-12 grid gap-4 md:grid-cols-12 md:grid-rows-[17rem_17rem]">
+          <a href={url('garagedeuren/')} class="kaart rijs aspect-[4/5] md:col-span-5 md:row-span-2 md:aspect-auto">
+            <Image src={foto('deur-mvdb')} alt={alt['deur-mvdb']} widths={[480, 800, 1100]} sizes="(min-width: 768px) 40vw, 100vw" class="absolute inset-0" />
+            <div class="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-4 p-6 md:p-8">
+              <div><span class="label mb-4">10 jaar garantie</span><h3 class="text-[2rem] md:text-[2.5rem]">Garagedeuren</h3><p class="mt-2 text-[#d9dcdf]">Op maat, aan de buitenkant helemaal naar uw wens.</p></div>
+              <span class="pijl grid h-12 w-12 shrink-0 place-items-center rounded-full bg-wit text-ink"><Icoon naam="pijl" /></span>
+            </div>
+          </a>
+          {[['rolluiken', 'rolluik-dakkapel', 'md:col-span-4'], ['zonwering', 'zonnescherm', 'md:col-span-3'], ['markiezen', 'markies', 'md:col-span-3'], ['bedrijfsdeuren', 'overhead-blauw', 'md:col-span-4']].map(([slug, f, span], i) => (
+            <a href={url(slug + '/')} class={`kaart rijs aspect-[16/11] md:aspect-auto ${span}`} style={`--d:${(i + 1) * 0.06}s`}>
+              <Image src={foto(f)} alt={alt[f]} widths={[480, 800]} sizes="(min-width: 768px) 33vw, 100vw" class="absolute inset-0" />
+              <div class="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-4 p-5 md:p-6">
+                <div><h3 class="text-[1.45rem]">{p[slug].naam}</h3><p class="mt-1 text-sm text-[#d9dcdf]">{p[slug].kort}</p></div>
+                <span class="pijl grid h-10 w-10 shrink-0 place-items-center rounded-full bg-wit text-ink"><Icoon naam="pijl" class="h-4 w-4" /></span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Garantie: het verhaal van de vandenBerg garagedeur, op een donker vlak met paneelnaden. -->
+    <section class="panelen relative overflow-hidden py-20 text-wit md:py-28" aria-labelledby="t-garantie">
+      <div class="wrap grid items-center gap-12 md:grid-cols-12">
+        <div class="md:col-span-6">
+          <p class="kicker !text-oranje">De vandenBerg garagedeur</p>
+          <h2 id="t-garantie" class="mt-5 text-[clamp(2.3rem,3vw+1.2rem,4.2rem)]">Tien jaar garantie. Op maat gemaakt.</h2>
+          <p class="mt-6 max-w-lg text-lg text-[#cfd3d7]">Aan de buitenkant past u de deur helemaal aan uw woning aan. Aan de binnenkant zorgt betrouwbare techniek voor een eenvoudige en veilige werking. Op al dat moois krijgt u tien jaar garantie.</p>
+          <ul class="mt-9 grid max-w-lg gap-px overflow-hidden rounded bg-lijn-licht sm:grid-cols-2">
+            {['Kleur en uitvoering naar keuze', 'Betrouwbare techniek binnenin', 'Montage door ons zelf', 'Ook onderhoud en service'].map((t) => (
+              <li class="flex items-center gap-3 bg-ink-2 px-4 py-3.5 text-[.95rem]"><i class="h-2.5 w-2.5 shrink-0 rounded-[2px] bg-oranje"></i>{t}</li>
+            ))}
+          </ul>
+          <a href={url('garagedeuren/')} class="knop knop-oranje mt-9">Bekijk garagedeuren <Icoon naam="pijl" /></a>
+        </div>
+        <div class="relative md:col-span-6">
+          <Image src={foto('deur-mvdb-detail')} alt={alt['deur-mvdb-detail']} widths={[600, 900, 1350]} sizes="(min-width: 768px) 45vw, 100vw" class="rijs aspect-[5/4] w-full rounded object-cover" />
+          <Image src={foto('deur-blauw')} alt={alt['deur-blauw']} widths={[300, 500]} sizes="220px" class="rijs absolute -bottom-8 -left-4 hidden aspect-[3/4] w-[34%] rounded object-cover ring-[6px] ring-ink md:block" style="--d:.15s" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Werkwijze: vier stappen, alleen wat ze zelf over hun aanpak zeggen. -->
+    <section class="py-20 md:py-28" aria-labelledby="t-werk">
+      <div class="wrap">
+        <div class="grid gap-6 md:grid-cols-12 md:items-end">
+          <h2 id="t-werk" class="text-[clamp(2.3rem,3vw+1.2rem,4.2rem)] md:col-span-7">Eerst kijken, dan pas maken.</h2>
+          <p class="max-w-md text-lg text-grijs md:col-span-5">Natuurlijk wilt u uw garagedeur of zonwering goed geregeld hebben. Zo pakken we het aan.</p>
+        </div>
+        <ol class="mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
+          {stappen.map(([kop, tekst], i) => (
+            <li class="rijs border-t-2 border-ink pt-6" style={`--d:${i * 0.07}s`}>
+              <span class="font-kop text-[3.2rem] font-[200] leading-none text-oranje-tekst num" style="font-stretch:112%">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="mt-5 text-[1.4rem]">{kop}</h3>
+              <p class="mt-2 text-grijs">{tekst}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Wie: Michael, met zijn eigen woorden (Werkspot). -->
+    <section class="bg-wit py-20 md:py-28" aria-labelledby="t-wie">
+      <div class="wrap grid items-center gap-12 md:grid-cols-12">
+        <div class="grid grid-cols-2 gap-4 md:col-span-6">
+          <Image src={foto('deur-antraciet')} alt={alt['deur-antraciet']} widths={[400, 700]} sizes="(min-width: 768px) 24vw, 50vw" class="rijs aspect-[3/4] w-full rounded object-cover" />
+          <Image src={foto('rolluik-geel')} alt={alt['rolluik-geel']} widths={[400, 700]} sizes="(min-width: 768px) 24vw, 50vw" class="rijs mt-12 aspect-[3/4] w-full rounded object-cover" style="--d:.1s" />
+        </div>
+        <div class="md:col-span-5 md:col-start-8">
+          <p class="kicker">Wie u aan de lijn krijgt</p>
+          <h2 id="t-wie" class="mt-5 text-[clamp(2.1rem,2.6vw+1.1rem,3.6rem)]">Mijn naam is Michael van den Berg.</h2>
+          <p class="mt-6 text-lg text-grijs">Ik ben eigenaar van vandenBerg Garagedeuren en Zonwering. We monteren nieuwe garagedeuren, industriële overheaddeuren, laad- en lossystemen, rolluiken, zonwering en snelroldeuren. En we doen onderhoud, service en demontage.</p>
+          <p class="mt-5 border-l-4 border-oranje pl-5 font-kop text-xl font-[700] leading-snug" style="font-stretch:106%">Een bedrijf waar u achteraf niet voor verrassingen staat.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href={site.telHref} class="knop knop-ink num"><Icoon naam="tel" /> {site.tel}</a>
+            <a href={waStandaard} data-demo target="_blank" rel="noopener" class="knop knop-rand"><Icoon naam="wa" /> WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Service: storing of onderhoud, met de review van Cornelis als bewijs. -->
+    <section class="bg-oranje py-14 text-ink md:py-16" aria-labelledby="t-service">
+      <div class="wrap grid gap-8 md:grid-cols-12 md:items-center">
+        <div class="md:col-span-6">
+          <h2 id="t-service" class="text-[clamp(2rem,2.4vw+1rem,3.2rem)]">Deur hapert? Afstandsbediening kwijt?</h2>
+          <p class="mt-4 max-w-lg text-lg">Ook voor onderhoud en reparatie van garagedeuren, overheaddeuren en rolluiken. Stuur gerust een foto mee via WhatsApp.</p>
+          <a href={waStoring} data-demo target="_blank" rel="noopener" class="knop knop-ink mt-7"><Icoon naam="wa" /> Foto sturen via WhatsApp</a>
+        </div>
+        <figure class="md:col-span-5 md:col-start-8">
+          <blockquote class="font-kop text-[1.35rem] font-[650] leading-snug md:text-[1.55rem]" style="font-stretch:104%">"{reviews.cornelis.tekst}"</blockquote>
+          <figcaption class="mt-4 text-[.95rem]">{reviews.cornelis.naam} · {reviews.cornelis.over} · Google review</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Reviews: scores en drie letterlijke Google-reviews. -->
+    <section class="py-20 md:py-28" aria-labelledby="t-reviews">
+      <div class="wrap">
+        <div class="grid gap-8 md:grid-cols-12 md:items-end">
+          <div class="md:col-span-7">
+            <p class="kicker">Reviews</p>
+            <h2 id="t-reviews" class="mt-5 text-[clamp(2.3rem,3vw+1.2rem,4.2rem)]">Netjes op tijd, netjes gemonteerd.</h2>
+          </div>
+          <div class="flex gap-10 md:col-span-5 md:justify-end">
+            <a href={site.google.url} target="_blank" rel="noopener" class="no-underline"><span class="block font-kop text-[3rem] font-[820] leading-none num" style="font-stretch:112%">{site.google.score}</span><span class="mt-2 flex items-center gap-1 text-oranje">{[1,2,3,4,5].map(() => <Icoon naam="ster" class="h-4 w-4" />)}</span><span class="mt-1 block text-sm text-grijs">Google · {site.google.aantal} reviews</span></a>
+            <a href={site.werkspot.url} target="_blank" rel="noopener" class="no-underline"><span class="block font-kop text-[3rem] font-[820] leading-none num" style="font-stretch:112%">{site.werkspot.score}</span><span class="mt-2 block h-4 text-sm font-semibold">van de 5</span><span class="mt-1 block text-sm text-grijs">Werkspot · {site.werkspot.aantal} reviews</span></a>
+          </div>
+        </div>
+        <div class="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+          {(['anna', 'esther', 'arnold'] as const).map((k, i) => (
+            <figure class="rijs border-t border-lijn pt-6" style={`--d:${i * 0.07}s`}>
+              <blockquote class="text-[1.05rem] leading-relaxed">"{reviews[k].tekst}"</blockquote>
+              <figcaption class="mt-5 text-sm"><strong>{reviews[k].naam}</strong> <span class="text-grijs">· {reviews[k].over} · Google review</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact en offerte. -->
+    <section id="contact" class="border-t border-lijn bg-steen py-20 md:py-28" aria-labelledby="t-contact">
+      <div class="wrap grid gap-12 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <p class="kicker">Contact</p>
+          <h2 id="t-contact" class="mt-5 text-[clamp(2.3rem,3vw+1.2rem,4.2rem)]">Zullen we een afspraak maken?</h2>
+          <ul class="mt-9 space-y-4 text-lg">
+            <li class="flex gap-3"><Icoon naam="tel" class="mt-1 h-5 w-5 shrink-0 text-oranje-tekst" /><a href={site.telHref} class="link num">{site.tel}</a></li>
+            <li class="flex gap-3"><Icoon naam="mail" class="mt-1 h-5 w-5 shrink-0 text-oranje-tekst" /><a href={`mailto:${site.mail}`} class="link">{site.mail}</a></li>
+            <li class="flex gap-3"><Icoon naam="pin" class="mt-1 h-5 w-5 shrink-0 text-oranje-tekst" /><span>{site.straat}<br />{site.postcode} {site.plaats}<br /><a href={site.route} target="_blank" rel="noopener" class="link text-base">Route plannen</a></span></li>
+          </ul>
+          <h3 class="mt-12 text-xl">Openingstijden</h3>
+          <dl class="mt-4 max-w-sm">
+            {week.map((i) => (
+              <div data-dag={i} class="flex justify-between border-b border-lijn py-2 [&.vandaag]:font-bold"><dt>{dagen[i][0]}</dt><dd class="num">{dagen[i][1]}</dd></div>
+            ))}
+          </dl>
+          <p class="mt-4 text-sm text-grijs">Voor montage en service maken we een afspraak met u.</p>
+        </div>
+        <div class="md:col-span-7"><Offerte /></div>
+      </div>
+    </section>
+  </main>
+  <Voet />
+</Base>

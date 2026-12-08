@@ -1,0 +1,38 @@
+---
+import Icoon from './Icoon.astro';
+import { site, producten, waStandaard } from '../data/site';
+interface Props { product?: string }
+const { product = '' } = Astro.props;
+---
+<form id="offerte" class="rounded bg-wit p-6 shadow-[0_30px_60px_-40px_#15171a66] ring-1 ring-lijn md:p-9" action="#" method="post" onsubmit="return false">
+  <h2 class="text-[clamp(1.7rem,1.4vw+1.1rem,2.3rem)]">Offerte aanvragen</h2>
+  <p class="mt-3 text-grijs">Vertel kort wat u zoekt. We nemen contact op om een afspraak te maken en uw wensen te bekijken.</p>
+  <div class="mt-7 grid gap-5 sm:grid-cols-2">
+    <div class="sm:col-span-2">
+      <label for="f-product" class="veld-label">Waar gaat het om?</label>
+      <select id="f-product" name="product" class="veld">
+        {producten.map((p) => <option selected={p.slug === product}>{p.naam}</option>)}
+        <option>Onderhoud of reparatie</option>
+        <option>Iets anders</option>
+      </select>
+    </div>
+    <div><label for="f-naam" class="veld-label">Naam</label><input id="f-naam" name="naam" autocomplete="name" class="veld" /></div>
+    <div><label for="f-tel" class="veld-label">Telefoon</label><input id="f-tel" name="telefoon" type="tel" autocomplete="tel" class="veld" /></div>
+    <div><label for="f-mail" class="veld-label">E-mail</label><input id="f-mail" name="email" type="email" autocomplete="email" class="veld" /></div>
+    <div><label for="f-pc" class="veld-label">Postcode</label><input id="f-pc" name="postcode" autocomplete="postal-code" class="veld" /></div>
+    <div class="sm:col-span-2">
+      <label for="f-bericht" class="veld-label">Uw vraag <span class="font-normal text-grijs">(maten weet u misschien al)</span></label>
+      <textarea id="f-bericht" name="bericht" rows="4" class="veld"></textarea>
+    </div>
+  </div>
+  {site.voorstel ? (
+    <p class="mt-6 rounded bg-papier p-4 text-sm text-grijs">Dit formulier verstuurt in het voorstel nog niets. Bel of app {site.kort} gerust op <a href={site.telHref} class="link num text-ink">{site.tel}</a>.</p>
+  ) : (
+    <button type="submit" class="knop knop-oranje mt-6 w-full sm:w-auto">Verstuur aanvraag <Icoon naam="pijl" /></button>
+  )}
+  <p class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-grijs">
+    Liever direct?
+    <a href={site.telHref} class="link num font-semibold text-ink">Bel {site.tel}</a>
+    <a href={waStandaard} data-demo target="_blank" rel="noopener" class="link font-semibold text-ink">App via WhatsApp</a>
+  </p>
+</form>
