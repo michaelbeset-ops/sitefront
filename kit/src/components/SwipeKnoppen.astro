@@ -1,0 +1,38 @@
+---
+// Pijltjes en teller bij een swipe-rij. Werkt voor elke [data-swipe] in dezelfde sectie.
+import Icoon from './Icoon.astro';
+interface Props { class?: string; licht?: boolean }
+const { class: cls = '', licht = false } = Astro.props;
+const rand = licht ? 'ring-wit/40 text-wit hover:bg-wit/10' : 'ring-donker/20 hover:bg-licht';
+---
+<div class={`flex items-center gap-3 ${cls}`} data-swipe-knoppen>
+  <span class="mr-1 text-sm tabular-nums opacity-70" data-swipe-teller aria-hidden="true"></span>
+  <button type="button" data-swipe-vorige class={`rondje ring-1 ${rand} disabled:opacity-30`} aria-label="Vorige"><Icoon naam="pijl-l" class="size-4" /></button>
+  <button type="button" data-swipe-volgende class={`rondje ring-1 ${rand} disabled:opacity-30`} aria-label="Volgende"><Icoon naam="pijl" class="size-4" /></button>
+</div>
+<script>
+  // Eén keer per pagina: koppel elke knoppengroep aan de swipe-rij in dezelfde sectie.
+  for (const groep of document.querySelectorAll<HTMLElement>('[data-swipe-knoppen]')) {
+    const rij = groep.closest('section')?.querySelector<HTMLElement>('[data-swipe]');
+    if (!rij || groep.dataset.klaar) continue;
+    groep.dataset.klaar = '1';
+    const items = [...rij.children] as HTMLElement[];
+    const vorige = groep.querySelector<HTMLButtonElement>('[data-swipe-vorige]')!;
+    const volgende = groep.querySelector<HTMLButtonElement>('[data-swipe-volgende]')!;
+    const teller = groep.querySelector<HTMLElement>('[data-swipe-teller]')!;
+    const stap = () => (items[1] ? items[1].offsetLeft - items[0].offsetLeft : rij.clientWidth);
+    const update = () => {
+      const i = Math.round(rij.scrollLeft / stap());
+      const zichtbaar = Math.max(1, Math.round(rij.clientWidth / stap()));
+      teller.textContent = `${Math.min(i + 1, items.length)} / ${items.length}`;
+      vorige.disabled = rij.scrollLeft < 4;
+      volgende.disabled = rij.scrollLeft + rij.clientWidth >= rij.scrollWidth - 4;
+      groep.style.visibility = items.length > zichtbaar ? 'visible' : 'hidden';
+    };
+    vorige.addEventListener('click', () => rij.scrollBy({ left: -stap(), behavior: 'smooth' }));
+    volgende.addEventListener('click', () => rij.scrollBy({ left: stap(), behavior: 'smooth' }));
+    rij.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+</script>

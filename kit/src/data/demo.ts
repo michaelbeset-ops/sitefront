@@ -3,18 +3,21 @@ import ruw from '../gen/demo.json';
 import type { ImageMetadata } from 'astro';
 
 export interface Dienst { titel: string; tekst: string; foto: string; alt: string }
-export interface Review { tekst: string; naam: string; wanneer?: string }
+export interface Review { tekst: string; naam: string; wanneer?: string; sterren?: number } // sterren alleen invullen als je ze op Google zag
 export interface Tijd { dag: number; open: string } // dag = getDay(): 0 zondag t/m 6 zaterdag; open '' = gesloten
 export interface Demo {
   slug: string; naam: string; branche: string; plaats: string; straat: string; postcode?: string;
   tel: string; whatsapp?: string; mail?: string; kvk?: string; logo?: string;
-  stijl: string; kleuren: { accent: string; donker: string; licht?: string };
+  stijl: string; vorm?: 'rond' | 'strak'; werkgebied?: string; kleuren: { accent: string; donker: string; licht?: string };
   google?: { score: string; aantal: number; url?: string };
   hero: { foto: string; alt: string; kicker?: string; titel: string; intro: string; focus?: string };
   punten?: string[];
   cta?: { tekst?: string; whatsappBericht?: string };
-  diensten: { kicker?: string; titel?: string; intro?: string; items: Dienst[] };
-  over: { kicker?: string; titel?: string; tekst: string[]; foto: string; alt: string; stappen?: { titel: string; tekst: string }[] };
+  diensten: { titel: string; intro?: string; items: Dienst[]; alles?: string[] };
+  over: { titel: string; tekst: string[]; foto: string; alt: string; stappen?: { titel: string; tekst: string }[]; stappenTitel?: string };
+  uitgelicht?: { foto: string; alt: string; review?: number };
+  bezoek?: { titel?: string; tekst?: string; foto?: string; alt?: string; label?: string };
+  afsluiter?: { titel: string; tekst?: string };
   reviews?: Review[];
   reviewsTitel?: string;
   tijden: Tijd[]; tijdenNotitie?: string;
@@ -36,9 +39,12 @@ export const telHref = 'tel:' + internationaal(d.tel);
 export const wa = d.whatsapp
   ? `https://wa.me/${internationaal(d.whatsapp).replace('+', '')}?text=${encodeURIComponent(d.cta?.whatsappBericht || `Goedendag, ik heb een vraag voor ${d.naam}.`)}`
   : null;
+// Straatnaam zonder huisnummer, voor koppen als "Kom langs aan de Noordenweg."
+export const straatnaam = d.straat.replace(/\s+\d.*$/, '');
 export const adres = [d.straat, [d.postcode, d.plaats].filter(Boolean).join(' ')].join(', ');
 export const route = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${d.naam} ${adres}`)}`;
 
+export const KORT = ['Zo', 'Ma', 'Di', 'Wo', 'Do', 'Vr', 'Za'];
 const DAGEN = ['Zondag', 'Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag'];
 // Maandag bovenaan, zoals mensen een week lezen.
 export const tijden = [1, 2, 3, 4, 5, 6, 0].map((n) => {

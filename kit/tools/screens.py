@@ -19,6 +19,7 @@ try:
             pg.wait_for_timeout(300)
             breed = pg.evaluate('document.documentElement.scrollWidth')
             pg.screenshot(path=f'{uit}/{slug}-{w}.png', full_page=True)
+            pg.screenshot(path=f'{uit}/{slug}-{w}-boven.png')
             print(f'{w}px: scrollWidth {breed}' + ('  <-- HORIZONTAAL SCROLLEN' if breed > w else ''))
         b.close()
 finally:

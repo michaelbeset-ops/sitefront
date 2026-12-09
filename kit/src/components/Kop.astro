@@ -1,22 +1,55 @@
 ---
-import { d, url, telHref } from '../data/demo';
-import Icoon from './Icoon.astro';
+// Voorstelbalk plus een zwevende navigatiebalk die over de hero-foto ligt en bij scrollen blijft staan.
+// Op de telefoon: logo, ronde belknop en een menuknop die een paneel opent.
 import { Image } from 'astro:assets';
-import { foto } from '../data/demo';
+import Icoon from './Icoon.astro';
+import { d, url, telHref, wa, foto } from '../data/demo';
 const logo = d.logo ? foto(d.logo) : null;
-const links = [['#aanbod', 'Aanbod'], ['#over', 'Over ons'], ...(d.reviews?.length ? [['#reviews', 'Reviews']] : []), ['#contact', 'Contact']];
+const links: [string, string][] = [['#aanbod', 'Aanbod'], ['#over', 'Over ons'], ...(d.reviews?.length ? [['#reviews', 'Reviews'] as [string, string]] : []), ['#bezoek', 'Contact']];
+const woordmerk = 'font-family:var(--font-display);font-weight:var(--kop-gewicht);letter-spacing:var(--kop-spatie);text-transform:var(--kop-hoofdletters);font-variation-settings:var(--kop-variatie)';
 ---
-<header class="sticky top-0 z-30 border-b border-donker/10 bg-wit/95 backdrop-blur supports-[backdrop-filter]:bg-wit/85">
-  <div class="wrap flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
-    <a href={url()} class="flex min-w-0 items-center gap-3 no-underline">
-      {logo ? <Image src={logo} alt={d.naam} height={44} class="h-9 w-auto lg:h-11" loading="eager" />
-            : <span class="truncate font-display text-xl" style="font-weight:var(--kop-gewicht);letter-spacing:var(--kop-spatie);text-transform:var(--kop-hoofdletters)">{d.naam}</span>}
-    </a>
-    <nav aria-label="Hoofdmenu" class="hidden md:block">
-      <ul class="flex items-center gap-7 text-sm font-medium">
-        {links.map(([h, t]) => <li><a href={url(h)} class="no-underline hover:underline">{t}</a></li>)}
-      </ul>
-    </nav>
-    <a href={telHref} class="btn btn-accent shrink-0 px-4 py-2.5 text-sm"><Icoon naam="tel" class="size-4" /><span class="hidden sm:inline tabular-nums">{d.tel}</span><span class="sm:hidden">Bellen</span></a>
+<div class="relative z-50 bg-zwart text-wit">
+  <p class="wrap py-2 text-xs leading-snug">Ontwerpvoorstel van Sitefront voor {d.naam}. Dit is niet de officiële website. <a href="https://www.sitefront.nl" class="font-semibold underline">sitefront.nl</a></p>
+</div>
+<header class="sticky top-0 z-40 -mb-[5.25rem] h-[5.25rem] pt-3 lg:-mb-24 lg:h-24 lg:pt-4">
+  <div class="wrap">
+    <div class="kaart flex h-[3.75rem] items-center gap-3 bg-wit pl-4 pr-2 shadow-zacht lg:h-16 lg:pl-6">
+      <a href={url()} class="mr-auto flex min-w-0 items-center no-underline">
+        {logo ? <Image src={logo} alt={d.naam} height={88} class="h-9 w-auto lg:h-11" loading="eager" />
+              : <span class="line-clamp-2 text-base leading-[1.05] sm:text-lg lg:text-xl" style={woordmerk}>{d.naam}</span>}
+      </a>
+      <nav aria-label="Hoofdmenu" class="hidden lg:block">
+        <ul class="flex items-center gap-7 text-sm font-medium">
+          {links.map(([h, t]) => <li><a href={url(h)} class="no-underline hover:underline">{t}</a></li>)}
+        </ul>
+      </nav>
+      <a href={telHref} class="btn hidden px-4 py-2.5 text-sm ring-1 ring-donker/15 hover:bg-licht md:inline-flex lg:ml-4"><Icoon naam="tel" class="size-4" /><span class="tabular-nums">{d.tel}</span></a>
+      <a href={wa || telHref} class="btn btn-accent hidden px-4 py-2.5 text-sm lg:inline-flex">{wa ? 'WhatsApp ons' : 'Bel direct'}</a>
+      <a href={telHref} class="rondje ring-1 ring-donker/15 md:hidden" aria-label={`Bel ${d.tel}`}><Icoon naam="tel" class="size-[1.15rem]" /></a>
+      <button type="button" data-menu-open class="btn btn-donker gap-2 px-4 py-2.5 text-sm lg:hidden" aria-expanded="false" aria-controls="menu"><Icoon naam="menu" class="size-4" />Menu</button>
+    </div>
   </div>
 </header>
+<div id="menu" hidden class="fixed inset-0 z-50 bg-donker/40 lg:hidden" data-menu>
+  <div class="kaart absolute inset-x-3 top-3 bg-wit p-5 shadow-zacht">
+    <div class="flex items-center justify-between">
+      <span class="text-lg" style={woordmerk}>{d.naam}</span>
+      <button type="button" data-menu-dicht class="rondje ring-1 ring-donker/15" aria-label="Menu sluiten"><Icoon naam="x" /></button>
+    </div>
+    <ul class="mt-4">
+      {links.map(([h, t]) => <li class="border-t border-donker/10"><a href={url(h)} data-menu-link class="flex items-center justify-between py-3.5 text-xl no-underline" style={woordmerk}>{t}<Icoon naam="pijl" class="size-5 opacity-50" /></a></li>)}
+    </ul>
+    <div class="mt-4 grid gap-2">
+      <a href={telHref} class="btn btn-accent"><Icoon naam="tel" />Bel {d.tel}</a>
+      {wa && <a href={wa} class="btn ring-1 ring-donker/15"><Icoon naam="wa" />WhatsApp</a>}
+    </div>
+  </div>
+</div>
+<script>
+  const menu = document.querySelector<HTMLElement>('[data-menu]')!;
+  const knop = document.querySelector<HTMLButtonElement>('[data-menu-open]')!;
+  const zet = (open: boolean) => { menu.hidden = !open; knop.setAttribute('aria-expanded', String(open)); document.body.style.overflow = open ? 'hidden' : ''; };
+  knop.addEventListener('click', () => zet(true));
+  menu.addEventListener('click', (e) => { const t = e.target as HTMLElement; if (t === menu || t.closest('[data-menu-dicht]') || t.closest('[data-menu-link]')) zet(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) zet(false); });
+</script>

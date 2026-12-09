@@ -1,32 +1,39 @@
 ---
-// Over het bedrijf: eigen foto links, verhaal rechts, eventueel stappen met grote cijfers in de accentkleur.
+// Over de zaak: een korte, eigen uitspraak als kop, eigen foto ernaast. Daaronder de werkwijze:
+// op de telefoon een verticale tijdlijn, op desktop vier stappen naast elkaar op één lijn.
 import Foto from './Foto.astro';
-import { d } from '../data/demo';
+import Icoon from './Icoon.astro';
+import { d, wa, telHref } from '../data/demo';
 const o = d.over;
+const st = o.stappen || [];
+const kolommen = st.length === 3 ? 'lg:grid-cols-3' : st.length >= 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-2';
 ---
-<section id="over" class="bg-licht py-20 lg:py-28">
-  <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
-    <div class="lg:col-span-5">
-      <div class="aspect-[4/5] overflow-hidden rounded-md bg-donker/10 lg:sticky lg:top-28">
-        <Foto src={o.foto} alt={o.alt} sizes="(min-width:1024px) 40vw, 100vw" />
-      </div>
+<section id="over" class="bg-licht py-16 lg:py-28">
+  <div class="wrap grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+    <div class="kaart overflow-hidden bg-donker/10 lg:order-2 lg:col-span-6">
+      <div class="aspect-[4/3] lg:aspect-[5/4]"><Foto src={o.foto} alt={o.alt} sizes="(min-width:1024px) 45vw, 100vw" /></div>
     </div>
-    <div class="lg:col-span-7 lg:pt-6">
-      <p class="kicker text-accent-op-wit">{o.kicker || 'Over ons'}</p>
-      <h2 class="mt-3 max-w-[16ch] text-3xl">{o.titel || d.naam}</h2>
-      <div class="mt-6 max-w-2xl space-y-4 text-lg text-donker-zacht">
-        {o.tekst.map((p) => <p>{p}</p>)}
+    <div class="lg:col-span-6">
+      <h2 class="max-w-[15ch] text-3xl">{o.titel}</h2>
+      <div class="mt-6 max-w-xl space-y-4 text-lg text-donker-zacht">{o.tekst.map((p) => <p>{p}</p>)}</div>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        {wa ? <a href={wa} class="btn btn-donker"><Icoon naam="wa" />WhatsApp ons</a> : null}
+        <a href={telHref} class={`btn ${wa ? 'btn-wit' : 'btn-donker'}`}><Icoon naam="tel" />Bel <span class="tabular-nums">{d.tel}</span></a>
       </div>
-      {o.stappen?.length ? (
-        <ol class="mt-12 max-w-2xl">
-          {o.stappen.map((st, i) => (
-            <li class="lijn-t grid grid-cols-[3.5rem_1fr] gap-4 py-6 sm:grid-cols-[5rem_1fr]">
-              <span class="font-display text-3xl leading-none text-accent-op-wit tabular-nums" style="font-weight:var(--kop-gewicht)" aria-hidden="true">{i + 1}</span>
-              <div><h3 class="text-xl">{st.titel}</h3><p class="mt-1.5 text-donker-zacht">{st.tekst}</p></div>
-            </li>
-          ))}
-        </ol>
-      ) : null}
     </div>
   </div>
+  {st.length ? (
+    <div class="wrap mt-16 lg:mt-24">
+      <h3 class="text-2xl">{o.stappenTitel || 'Zo gaat het'}</h3>
+      <ol class={`relative mt-8 grid gap-0 lg:gap-8 ${kolommen}`}>
+        <span aria-hidden="true" class="absolute bottom-6 left-[1.375rem] top-6 w-px bg-donker/15 lg:inset-x-6 lg:bottom-auto lg:left-0 lg:top-[1.375rem] lg:h-px lg:w-auto"></span>
+        {st.map((x, i) => (
+          <li class="relative grid grid-cols-[2.75rem_1fr] gap-5 pb-8 last:pb-0 lg:grid-cols-1 lg:gap-5 lg:pb-0">
+            <span class="rondje relative bg-accent text-lg text-accent-tekst" style="font-family:var(--font-display);font-weight:var(--kop-gewicht)">{i + 1}</span>
+            <div><p class="text-lg font-bold">{x.titel}</p><p class="mt-1.5 text-donker-zacht">{x.tekst}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ) : null}
 </section>

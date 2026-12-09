@@ -55,22 +55,27 @@ moet('hero.titel', 'de h1');
 moet('hero.intro', 'een of twee zinnen');
 moet('diensten.items', 'minstens 3 diensten');
 moet('over.tekst', 'alinea\'s over het bedrijf');
+moet('over.titel', 'een korte, eigen uitspraak over de zaak, bv. "Geen webshop, maar een vakbedrijf."');
+moet('diensten.titel', 'kop boven de diensten, specifiek voor deze zaak');
 moet('over.foto', 'eigen foto van de zaak of het werk');
 moet('tijden', 'openingstijden, 7 dagen');
+if (d.vorm && !['rond', 'strak'].includes(d.vorm)) fouten.push('vorm: kies "rond" of "strak"');
 if (d.stijl && !STIJLEN()[d.stijl]) fouten.push(`stijl "${d.stijl}" bestaat niet. Kies uit: ${Object.keys(STIJLEN()).join(', ')}`);
 if (d.diensten?.items && d.diensten.items.length < 3) fouten.push('diensten.items: minstens 3 diensten');
 if (d.tijden && d.tijden.length !== 7) fouten.push('tijden: precies 7 regels (dag 0 = zondag t/m 6 = zaterdag)');
 if (!d.whatsapp && !d.mail) waarschuwingen.push('geen whatsapp en geen mail: alleen bellen als contact');
 if (!d.reviews?.length) waarschuwingen.push('geen reviews: reviewsectie valt weg');
+if (d.uitgelicht && !d.reviews?.length) fouten.push('uitgelicht heeft een review nodig (reviews is leeg)');
+if (!d.afsluiter) waarschuwingen.push('geen afsluiter: de slotvraag onderaan valt weg');
 if (d.google && !d.google.url) waarschuwingen.push('google.url ontbreekt: score is dan niet klikbaar');
 
 // Foto's: elke genoemde foto moet bestaan, en geen enkele dienst zonder foto (vaste regel: geen lege fotovlakken).
 const fotoMap = path.join(map, 'fotos');
 const fotoBestaat = (f) => f && fs.existsSync(path.join(fotoMap, f));
-const genoemd = [d.hero?.foto, d.over?.foto, d.logo, ...(d.diensten?.items || []).map((i) => i.foto)].filter(Boolean);
+const genoemd = [d.hero?.foto, d.over?.foto, d.logo, d.uitgelicht?.foto, d.bezoek?.foto, ...(d.diensten?.items || []).map((i) => i.foto)].filter(Boolean);
 for (const f of genoemd) if (!fotoBestaat(f)) fouten.push(`foto niet gevonden: demos/${slug}/fotos/${f}`);
 (d.diensten?.items || []).forEach((i, n) => { if (!i.foto) fouten.push(`diensten.items[${n}] "${i.titel}" heeft geen foto`); });
-for (const [k, v] of [['hero', d.hero], ['over', d.over], ...(d.diensten?.items || []).map((i) => ['dienst ' + i.titel, i])]) {
+for (const [k, v] of [['hero', d.hero], ['over', d.over], ['uitgelicht', d.uitgelicht], ['bezoek', d.bezoek], ...(d.diensten?.items || []).map((i) => ['dienst ' + i.titel, i])]) {
   if (v?.foto && !v.alt) fouten.push(`${k}: alt-tekst ontbreekt bij de foto`);
 }
 
@@ -137,6 +142,9 @@ fs.writeFileSync(path.join(gen, 'thema.css'), `/* Gemaakt door bouw.mjs voor ${s
   --kop-hoofdletters: ${s.hoofdletters ? 'uppercase' : 'none'};
   --kop-variatie: ${s.variatie || 'normal'};
   --kop-regel: ${s.regel || 0.98};
+  /* vorm: 'rond' (zachte hoeken, pil-knoppen) of 'strak' (rechte hoeken). Hoort bij de sfeer van de zaak. */
+  --r-kaart: ${d.vorm === 'strak' ? '2px' : '16px'};
+  --r-knop: ${d.vorm === 'strak' ? '2px' : '999px'};
 }
 `);
 

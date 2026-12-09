@@ -1,42 +1,51 @@
 ---
-// Hero is altijd een foto over de volle breedte (vaste Sitefront-regel). Kop linksonder, feiten rechtsonder.
+// Hero vult het hele scherm (vaste Sitefront-regel: altijd een foto). De zwevende navigatie ligt eroverheen.
+// Linksonder de belofte, rechtsonder een witte kaart met wat iemand meteen wil weten: open, reviews, nummer.
 import Foto from './Foto.astro';
 import Sterren from './Sterren.astro';
 import Icoon from './Icoon.astro';
-import { d, url, wa, telHref } from '../data/demo';
+import { d, url, wa, telHref, straatnaam } from '../data/demo';
 const h = d.hero;
+const regel = h.kicker || `${d.branche} aan de ${straatnaam}, ${d.plaats}`;
 ---
-<section class="relative isolate flex min-h-[min(40rem,82svh)] flex-col justify-end text-wit lg:min-h-[min(50rem,88svh)]">
+<section class="relative isolate flex min-h-[calc(100svh-3.25rem)] flex-col justify-end overflow-hidden text-wit md:min-h-[calc(100svh-2.25rem)]">
   <div class="absolute inset-0 -z-10 bg-donker">
     <Foto src={h.foto} alt={h.alt} hero sizes="100vw" style={`object-position:${h.focus || '50% 50%'}`} />
   </div>
-  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-t from-donker/90 via-donker/45 to-donker/5"></div>
-  <div class="wrap grid gap-8 pb-10 pt-28 lg:grid-cols-12 lg:items-end lg:gap-10 lg:pb-16">
+  <!-- Twee lagen: bovenin licht donker zodat de navigatie loskomt, onderin stevig voor de tekst. -->
+  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(to_top,color-mix(in_srgb,var(--color-donker)_88%,transparent)_0%,color-mix(in_srgb,var(--color-donker)_55%,transparent)_38%,transparent_70%),linear-gradient(to_bottom,color-mix(in_srgb,var(--color-donker)_35%,transparent),transparent_22%)]"></div>
+  <div class="wrap grid gap-8 pb-28 pt-32 md:pb-14 lg:grid-cols-12 lg:items-end lg:gap-12 lg:pb-16">
     <div class="lg:col-span-8">
-      <p class="kicker text-wit/85">{h.kicker || `${d.branche}, ${d.plaats}`}</p>
-      <h1 class="mt-4 max-w-[14ch] text-4xl">{h.titel}</h1>
+      <p class="flex items-center gap-3 text-sm font-medium text-wit/90 sm:text-base"><span aria-hidden="true" class="h-px w-8 bg-accent"></span>{regel}</p>
+      <h1 class="mt-5 max-w-[13ch] text-4xl">{h.titel}</h1>
       <p class="mt-5 max-w-xl text-lg text-wit/90 lg:text-xl">{h.intro}</p>
-      <div class="mt-8 flex flex-wrap gap-3">
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
         {wa ? <a href={wa} class="btn btn-accent"><Icoon naam="wa" />{d.cta?.tekst || 'Stuur een WhatsApp'}</a>
-            : <a href={telHref} class="btn btn-accent"><Icoon naam="tel" />{d.cta?.tekst || 'Bel ons'}</a>}
-        <a href={url('#aanbod')} class="btn btn-rand text-wit">Bekijk het aanbod</a>
+            : <a href={telHref} class="btn btn-accent"><Icoon naam="tel" />{d.cta?.tekst || `Bel ${d.tel}`}</a>}
+        <a href={url('#aanbod')} class="pijl-link text-wit">Bekijk wat we doen <Icoon naam="pijl" class="size-4" /></a>
       </div>
+      <!-- Telefoon: de feiten als twee regels onder de knoppen (de kaart past daar niet mooi). -->
+      <ul class="mt-8 space-y-2 text-sm text-wit/90 lg:hidden">
+        <li class="flex items-center gap-2"><Icoon naam="klok" class="size-4 opacity-80" /><span data-vandaag>Bekijk de openingstijden</span></li>
+        {d.google && <li class="flex items-center gap-2"><Sterren score={d.google.score} /> <strong class="tabular-nums">{d.google.score}</strong> uit {d.google.aantal} reviews op Google</li>}
+      </ul>
     </div>
-    <ul class="flex flex-wrap gap-x-8 gap-y-3 text-sm text-wit/90 lg:col-span-4 lg:flex-col lg:items-end lg:gap-y-2.5 lg:text-right">
-      <li class="flex items-center gap-2 lg:justify-end"><Icoon naam="klok" class="size-4 opacity-80" /><span data-vandaag>Openingstijden onderaan</span></li>
-      {d.google && <li>
-        {d.google.url
-          ? <a href={d.google.url} target="_blank" rel="noopener" class="inline-flex items-center gap-2 no-underline hover:underline"><Sterren score={d.google.score} /> <strong class="tabular-nums">{d.google.score}</strong> uit {d.google.aantal} reviews<span class="sr-only"> op Google (opent in een nieuw tabblad)</span></a>
-          : <span class="inline-flex items-center gap-2"><Sterren score={d.google.score} /> <strong class="tabular-nums">{d.google.score}</strong> uit {d.google.aantal} reviews</span>}
-      </li>}
-      <li class="hidden md:block"><a href={telHref} class="font-display text-2xl tabular-nums no-underline hover:underline" style="font-weight:var(--kop-gewicht)">{d.tel}</a></li>
-    </ul>
+    <div class="kaart hidden bg-wit p-6 text-donker shadow-zacht lg:col-span-4 lg:block lg:max-w-sm lg:justify-self-end">
+      <p class="flex items-center gap-2 text-sm"><Icoon naam="klok" class="size-4 text-accent-op-wit" /><span data-vandaag>Bekijk de openingstijden</span></p>
+      {d.google && (
+        <a href={d.google.url || url('#reviews')} {...(d.google.url ? { target: '_blank', rel: 'noopener' } : {})} class="mt-4 flex items-center gap-3 border-t border-donker/10 pt-4 no-underline hover:underline">
+          <span class="text-3xl leading-none tabular-nums" style="font-family:var(--font-display);font-weight:var(--kop-gewicht)">{d.google.score}</span>
+          <span class="text-sm leading-snug"><Sterren score={d.google.score} /><br />{d.google.aantal} reviews op Google</span>
+        </a>
+      )}
+      <a href={telHref} class="mt-4 flex items-center justify-between border-t border-donker/10 pt-4 text-xl no-underline hover:underline" style="font-family:var(--font-display);font-weight:var(--kop-gewicht)"><span class="tabular-nums">{d.tel}</span><span class="rondje bg-accent text-accent-tekst"><Icoon naam="tel" class="size-4" /></span></a>
+    </div>
   </div>
 </section>
 {d.punten?.length ? (
-  <div class="lijn-b bg-wit">
-    <ul class="wrap grid grid-cols-2 gap-x-6 gap-y-3 py-5 text-sm font-semibold md:flex md:flex-wrap md:justify-between">
-      {d.punten.map((p) => <li class="flex items-start gap-2"><span aria-hidden="true" class="mt-[0.55em] size-1.5 shrink-0 rounded-pill bg-accent"></span>{p}</li>)}
+  <div class="border-b border-donker/10 bg-wit">
+    <ul class="wrap flex gap-x-8 gap-y-2 overflow-x-auto py-4 text-sm font-semibold [scrollbar-width:none] lg:justify-between">
+      {d.punten.map((p) => <li class="flex shrink-0 items-center gap-2"><Icoon naam="vink" class="size-4 text-accent-op-wit" />{p}</li>)}
     </ul>
   </div>
 ) : null}

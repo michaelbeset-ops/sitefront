@@ -1,0 +1,20 @@
+---
+// Eén review groot over een foto van de zaak. Dit is het moment waarop de eigenaar zijn eigen klant
+// terugleest: letterlijk van Google, met naam. Alleen als demo.json een uitgelicht-foto heeft.
+import Foto from './Foto.astro';
+import Sterren from './Sterren.astro';
+import { d } from '../data/demo';
+const u = d.uitgelicht;
+const r = u && d.reviews?.length ? d.reviews[u.review ?? 0] : null;
+---
+{u && r && (
+<section class="relative isolate overflow-hidden text-wit">
+  <div class="absolute inset-0 -z-10 bg-donker"><Foto src={u.foto} alt={u.alt} sizes="100vw" /></div>
+  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-donker/65"></div>
+  <figure class="wrap py-24 lg:py-36">
+    {r.sterren && <Sterren score={String(r.sterren)} class="h-5" />}
+    <blockquote class="mt-6 max-w-5xl text-2xl leading-snug lg:text-[clamp(2rem,2.6vw,2.75rem)]" style="font-family:var(--font-display);font-weight:var(--kop-gewicht);letter-spacing:var(--kop-spatie);text-transform:none;line-height:1.15">“{r.tekst}”</blockquote>
+    <figcaption class="mt-6 text-wit/85"><strong class="text-wit">{r.naam}</strong>, op Google{r.wanneer && <> · {r.wanneer}</>}</figcaption>
+  </figure>
+</section>
+)}
