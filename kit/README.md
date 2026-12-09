@@ -42,14 +42,12 @@ Geen formulier: een demo verstuurt niets.
 
 ## Zo lijken demo's niet op elkaar
 
-- `stijl` kiest het lettertypepaar:
-  - `stevig` (Archivo + DM Sans): techniek, bouw, metaal
-  - `eigentijds` (Bricolage + Figtree): jong, creatief, horeca met een twist
-  - `warm` (Fraunces + Instrument Sans): ambacht, meubels, bakker, lunchroom
-  - `robuust` (Big Shoulders + Public Sans, hoofdletters): garage, grondverzet, transport
-  - `krachtig` (Oswald + Source Sans, hoofdletters): installateur, sport, industrie
-  - `chic` (Playfair + Manrope): interieur, keukens, mode, beauty
-- `vorm`: `rond` (zachte hoeken, ronde knoppen) of `strak` (rechte hoeken). Strak past bij chic en industrieel.
+- `stijl` kiest het lettertypepaar (allemaal modern en schreefloos):
+  - `stevig` (Archivo breed + DM Sans): bouw, techniek, metaal, garages, de ZBN-lijn
+  - `modern` (Schibsted Grotesk + Hanken Grotesk): strak en zakelijk, installateurs, B2B
+  - `vriendelijk` (Funnel Display + Funnel Sans): zacht en toegankelijk, interieur, lunchroom, beauty
+  - `karakter` (Bricolage Grotesque + Figtree): eigenwijs, creatief, horeca, ambacht
+  - `breed` (Unbounded + Onest): opvallend en stoer, sport, auto's, events
 - `kleuren.accent`: de merkkleur, het liefst uit hun logo of pand. `kleuren.donker`: bijna-zwart voor tekst.
   `kleuren.licht` (optioneel) is de achtergrond van "Over ons"; standaard een neutraal lichtgrijs.
 - Eigen foto's van het bedrijf maken het grootste verschil.
@@ -64,7 +62,7 @@ Verplicht: `naam`, `branche`, `plaats`, `straat`, `tel`, `stijl`, `kleuren.accen
 foto en alt), `over` (titel, tekst, foto, alt) en `tijden` (7 regels, dag 0 = zondag, `"open": ""` = gesloten).
 
 Optioneel:
-- `vorm`, `postcode`, `whatsapp` (dan wordt WhatsApp de hoofdknop), `mail`, `kvk`, `logo`, `werkgebied`
+- `postcode`, `whatsapp` (dan wordt WhatsApp de hoofdknop), `mail`, `kvk`, `logo`, `werkgebied`
 - `google` (score, aantal, url), `punten` (2 tot 4 korte regels), `cta` (tekst hoofdknop, WhatsApp-bericht)
 - `hero.kicker` (standaard "<branche> aan de <straat>, <plaats>"), `hero.focus` (bv. `"50% 30%"`)
 - `diensten.intro`, `diensten.alles` (lijst voor de chips)

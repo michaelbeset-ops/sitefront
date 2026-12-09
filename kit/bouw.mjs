@@ -59,7 +59,6 @@ moet('over.titel', 'een korte, eigen uitspraak over de zaak, bv. "Geen webshop, 
 moet('diensten.titel', 'kop boven de diensten, specifiek voor deze zaak');
 moet('over.foto', 'eigen foto van de zaak of het werk');
 moet('tijden', 'openingstijden, 7 dagen');
-if (d.vorm && !['rond', 'strak'].includes(d.vorm)) fouten.push('vorm: kies "rond" of "strak"');
 if (d.stijl && !STIJLEN()[d.stijl]) fouten.push(`stijl "${d.stijl}" bestaat niet. Kies uit: ${Object.keys(STIJLEN()).join(', ')}`);
 if (d.diensten?.items && d.diensten.items.length < 3) fouten.push('diensten.items: minstens 3 diensten');
 if (d.tijden && d.tijden.length !== 7) fouten.push('tijden: precies 7 regels (dag 0 = zondag t/m 6 = zaterdag)');
@@ -142,9 +141,10 @@ fs.writeFileSync(path.join(gen, 'thema.css'), `/* Gemaakt door bouw.mjs voor ${s
   --kop-hoofdletters: ${s.hoofdletters ? 'uppercase' : 'none'};
   --kop-variatie: ${s.variatie || 'normal'};
   --kop-regel: ${s.regel || 0.98};
-  /* vorm: 'rond' (zachte hoeken, pil-knoppen) of 'strak' (rechte hoeken). Hoort bij de sfeer van de zaak. */
-  --r-kaart: ${d.vorm === 'strak' ? '2px' : '16px'};
-  --r-knop: ${d.vorm === 'strak' ? '2px' : '999px'};
+  --kop-schaal: ${s.schaal || 1};
+  /* Ronde, zachte vormen: rechte hoeken voelden te vierkant. */
+  --r-kaart: 24px;
+  --r-knop: 999px;
 }
 `);
 
@@ -160,15 +160,14 @@ console.log(`\nKlaar: ${path.relative(process.cwd(), uit) || '.'}  ->  https://v
 
 // ---------- Hulpjes ----------
 function STIJLEN() {
-  // Zes vaste lettertypeparen. Per demo kies je er een die bij de sfeer past; samen met eigen kleuren
-  // en eigen foto's zorgt dat dat demo's uit dezelfde kit niet als hetzelfde sjabloon ogen.
+  // Vijf moderne lettertypeparen, allemaal schreefloos en zonder hoofdletterkoppen (schreef- en smalle
+  // hoofdletterkoppen lazen als AI/gedateerd). Samen met eigen kleuren en foto's maakt dit elke demo anders.
   return {
-    stevig:    { display: { pkg: '@fontsource-variable/archivo', css: '/wdth.css', naam: 'Archivo Variable' }, body: { pkg: '@fontsource-variable/dm-sans', naam: 'DM Sans Variable' }, gewicht: 800, spatie: '-0.03em', variatie: '"wdth" 110' },
-    eigentijds:{ display: { pkg: '@fontsource-variable/bricolage-grotesque', naam: 'Bricolage Grotesque Variable' }, body: { pkg: '@fontsource-variable/figtree', naam: 'Figtree Variable' }, gewicht: 750, spatie: '-0.035em' },
-    warm:      { display: { pkg: '@fontsource-variable/fraunces', naam: 'Fraunces Variable' }, body: { pkg: '@fontsource-variable/instrument-sans', naam: 'Instrument Sans Variable' }, gewicht: 650, spatie: '-0.02em', regel: 1.02 },
-    robuust:   { display: { pkg: '@fontsource-variable/big-shoulders-display', naam: 'Big Shoulders Display Variable' }, body: { pkg: '@fontsource-variable/public-sans', naam: 'Public Sans Variable' }, gewicht: 800, spatie: '0.005em', hoofdletters: true, regel: 0.92 },
-    krachtig:  { display: { pkg: '@fontsource-variable/oswald', naam: 'Oswald Variable' }, body: { pkg: '@fontsource-variable/source-sans-3', naam: 'Source Sans 3 Variable' }, gewicht: 650, spatie: '0', hoofdletters: true, regel: 1.0 },
-    chic:      { display: { pkg: '@fontsource-variable/playfair-display', naam: 'Playfair Display Variable' }, body: { pkg: '@fontsource-variable/manrope', naam: 'Manrope Variable' }, gewicht: 700, spatie: '-0.015em', regel: 1.04 },
+    stevig:     { display: { pkg: '@fontsource-variable/archivo', css: '/wdth.css', naam: 'Archivo Variable' }, body: { pkg: '@fontsource-variable/dm-sans', naam: 'DM Sans Variable' }, gewicht: 800, spatie: '-0.035em', variatie: '"wdth" 118', regel: 0.96, schaal: 0.86 },
+    modern:     { display: { pkg: '@fontsource-variable/schibsted-grotesk', naam: 'Schibsted Grotesk Variable' }, body: { pkg: '@fontsource-variable/hanken-grotesk', naam: 'Hanken Grotesk Variable' }, gewicht: 800, spatie: '-0.04em', regel: 0.98 },
+    vriendelijk:{ display: { pkg: '@fontsource-variable/funnel-display', naam: 'Funnel Display Variable' }, body: { pkg: '@fontsource-variable/funnel-sans', naam: 'Funnel Sans Variable' }, gewicht: 750, spatie: '-0.035em', regel: 1.0 },
+    karakter:   { display: { pkg: '@fontsource-variable/bricolage-grotesque', naam: 'Bricolage Grotesque Variable' }, body: { pkg: '@fontsource-variable/figtree', naam: 'Figtree Variable' }, gewicht: 750, spatie: '-0.04em', regel: 0.98 },
+    breed:      { display: { pkg: '@fontsource-variable/unbounded', naam: 'Unbounded Variable' }, body: { pkg: '@fontsource-variable/onest', naam: 'Onest Variable' }, gewicht: 650, spatie: '-0.03em', regel: 1.05, schaal: 0.74 },
   };
 }
 function isHex(h) { return /^#[0-9a-f]{6}$/i.test(h); }

@@ -8,7 +8,7 @@ export interface Tijd { dag: number; open: string } // dag = getDay(): 0 zondag 
 export interface Demo {
   slug: string; naam: string; branche: string; plaats: string; straat: string; postcode?: string;
   tel: string; whatsapp?: string; mail?: string; kvk?: string; logo?: string;
-  stijl: string; vorm?: 'rond' | 'strak'; werkgebied?: string; kleuren: { accent: string; donker: string; licht?: string };
+  stijl: string; werkgebied?: string; kleuren: { accent: string; donker: string; licht?: string };
   google?: { score: string; aantal: number; url?: string };
   hero: { foto: string; alt: string; kicker?: string; titel: string; intro: string; focus?: string };
   punten?: string[];
