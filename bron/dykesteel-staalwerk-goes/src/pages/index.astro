@@ -12,33 +12,52 @@ const stappen = [
   ['Gelast in Goes', 'Het werk wordt op maat gemaakt in de eigen werkplaats.'],
   ['Klaar', 'U haalt het op, of we spreken samen af hoe het bij u komt.'],
 ];
-const soorten = ['Trap of trapboom', 'Frame of constructie', 'Rails of ophanging', 'Reparatie of laswerk', 'Iets anders'];
+const soorten = [['frame', 'Frame'], ['trap', 'Trap'], ['rails', 'Rails'], ['plaat', 'Laswerk'], ['anders', 'Iets anders']];
 const materialen = ['Staal', 'Rvs', 'Aluminium', 'Weet ik nog niet'];
+const band = ['Trappen', 'Frames', 'Rails', 'Laswerk op maat', 'Columbusweg 34', 'Goes'];
 ---
 <Base title="DykeSteel | Lasser in Goes, staalwerk op maat" description="Trappen, frames, rails en ander laswerk op maat uit een eigen werkplaats aan de Columbusweg in Goes. Stuur een foto of de maten via WhatsApp.">
+  <div id="naad" aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[2px]"><div class="naad-lijn h-full origin-left"></div></div>
   <Kop />
   <main id="inhoud">
-    <!-- Hero: volledig foto. Sfeerfoto van lassen tot er eigen werkplaatsfoto's in hoge kwaliteit zijn. -->
-    <section class="donker relative isolate overflow-hidden bg-ink text-wit">
-      <Image src={foto('us-vonken')} alt={alt['us-vonken']} widths={[800, 1280]} sizes="100vw" loading="eager" fetchpriority="high" class="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_50%]" />
-      <div class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#0d1013f2_0%,#0d1013b3_42%,#0d101333_78%),linear-gradient(0deg,#0d1013e6_0%,#0d101300_50%)]"></div>
-      <div class="gloed -left-40 top-10 -z-10"></div>
-      <div class="wrap flex min-h-[min(88svh,54rem)] flex-col justify-end pb-14 pt-24 md:pb-20">
-        <p class="kicker">Lasser · Columbusweg 34 · {site.plaats}</p>
-        <h1 class="mt-6 max-w-[11ch] text-[clamp(4rem,9vw+1rem,9.5rem)]">Staal op maat<span class="text-boog">.</span> Gelast in Goes<span class="text-boog">.</span></h1>
-        <p class="mt-7 max-w-[33rem] text-lg text-[#d9dee2] md:text-xl">Trappen, frames, rails en ander laswerk uit een eigen werkplaats. Iets nodig dat nergens te koop is? Stuur een foto of de maten.</p>
-        <div class="mt-9 flex flex-wrap gap-3">
-          <a href="#aanvragen" class="knop knop-boog">Werk aanvragen <Icoon naam="pijl" /></a>
-          <a href={waStandaard} data-demo target="_blank" rel="noopener" class="knop knop-glas"><Icoon naam="wa" /> App een foto</a>
+    <!-- Hero: foto, met een lasnaad die zich over de onderkant trekt en vonken die op de muis reageren. -->
+    <section id="hero" class="donker relative isolate overflow-hidden bg-ink text-wit">
+      <Image src={foto('us-vonken')} alt={alt['us-vonken']} widths={[800, 1280]} sizes="100vw" loading="eager" fetchpriority="high" class="hero-foto absolute inset-0 -z-20 h-full w-full object-cover object-[70%_50%]" />
+      <div class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#0d1013f5_0%,#0d1013b8_42%,#0d101340_78%),linear-gradient(0deg,#0d1013f0_0%,#0d101300_55%)]"></div>
+      <canvas id="vonken" aria-hidden="true" class="absolute inset-0 -z-10 h-full w-full"></canvas>
+      <div class="korrel absolute inset-0 -z-10"></div>
+      <div class="wrap relative flex min-h-[min(92svh,56rem)] flex-col justify-end pb-24 pt-24 md:pb-28">
+        <div class="absolute right-5 top-8 hidden text-right font-kop text-xs font-[600] uppercase leading-relaxed tracking-[.22em] text-grijs-licht/80 md:right-10 md:block">
+          <span class="block">51.50° N · 3.89° O</span><span class="block">Werkplaats · Columbusweg 34</span>
         </div>
-        <div class="mt-14 grid max-w-3xl gap-px overflow-hidden rounded border border-lijn-licht bg-lijn-licht sm:grid-cols-3">
-          <div class="bg-ink/70 px-5 py-4 backdrop-blur"><span class="flex items-center gap-2 font-kop text-2xl font-[800]"><span class="num">{site.google.score}</span><span class="flex text-boog">{[1,2,3,4,5].map(() => <Icoon naam="ster" class="h-3.5 w-3.5" />)}</span></span><span class="text-sm text-grijs-licht">op Google</span></div>
-          <div class="bg-ink/70 px-5 py-4 backdrop-blur"><span class="block font-kop text-2xl font-[800] uppercase">Eigen werkplaats</span><span class="text-sm text-grijs-licht">aan de Columbusweg</span></div>
-          <div class="bg-ink/70 px-5 py-4 backdrop-blur"><span class="block font-kop text-2xl font-[800] uppercase">Op afspraak</span><span class="text-sm text-grijs-licht">app of bel even</span></div>
+        <p class="kicker">Lasser · {site.plaats}</p>
+        <h1 class="mt-6 text-[clamp(4.2rem,11vw+.5rem,12rem)] leading-[.82]">
+          <span class="woord block"><span>Staal</span></span>
+          <span class="woord block"><span>op <em class="not-italic text-transparent [-webkit-text-stroke:2px_var(--color-boog)]">maat</em></span></span>
+          <span class="woord block"><span>gelast<span class="text-boog">.</span></span></span>
+        </h1>
+        <div class="mt-9 grid gap-8 md:grid-cols-12 md:items-end">
+          <p class="max-w-[31rem] text-lg text-[#d9dee2] md:col-span-6 md:text-xl">Trappen, frames, rails en ander laswerk uit een eigen werkplaats in Goes. Iets nodig dat nergens te koop is? Teken het hieronder, of stuur een foto.</p>
+          <div class="flex flex-wrap gap-3 md:col-span-6 md:justify-end">
+            <a href="#tekenen" class="knop knop-boog">Teken uw klus <Icoon naam="pijl" /></a>
+            <a href={waStandaard} data-demo target="_blank" rel="noopener" class="knop knop-glas"><Icoon naam="wa" /> App een foto</a>
+          </div>
         </div>
-        <p class="mt-6 text-xs text-grijs-licht/80">Sfeerfoto ter illustratie</p>
+        <ul class="mt-12 flex flex-wrap gap-x-8 gap-y-2 border-t border-lijn-licht pt-5 text-[.95rem] text-grijs-licht">
+          <li class="flex items-center gap-2"><span class="font-kop text-xl font-[800] text-wit num">{site.google.score}</span><span class="flex text-boog">{[1,2,3,4,5].map(() => <Icoon naam="ster" class="h-3.5 w-3.5" />)}</span> op Google</li>
+          <li class="flex items-center gap-2"><i class="h-1.5 w-1.5 rounded-full bg-boog"></i> Eigen werkplaats</li>
+          <li class="flex items-center gap-2"><i class="h-1.5 w-1.5 rounded-full bg-boog"></i> Langskomen op afspraak</li>
+          <li class="ml-auto hidden text-xs md:block">Sfeerfoto ter illustratie</li>
+        </ul>
       </div>
     </section>
+
+    <!-- Band: lopende tekst als een gestanste strip. -->
+    <div class="band overflow-hidden border-y border-lijn-licht bg-staal py-5 text-wit" aria-hidden="true">
+      <div class="band-loop flex w-max gap-10 whitespace-nowrap font-kop text-[clamp(2rem,3vw+1rem,3.6rem)] font-[850] uppercase leading-none">
+        {[0, 1].map(() => band.map((b, i) => <span class={`flex items-center gap-10 ${i % 2 ? 'text-transparent [-webkit-text-stroke:1.5px_#ffffff80]' : ''}`}>{b}<i class="block h-3 w-3 rotate-45 bg-boog"></i></span>))}
+      </div>
+    </div>
 
     <!-- Werk: vier soorten, elk met een eigen foto van het Google-profiel. -->
     <section id="werk" class="raster py-20 md:py-28" aria-labelledby="t-werk">
@@ -54,7 +73,7 @@ const materialen = ['Staal', 'Rvs', 'Aluminium', 'Weet ik nog niet'];
           {werk.map((w, i) => {
             const span = ['md:col-span-5 md:row-span-2', 'md:col-span-4', 'md:col-span-3', 'md:col-span-7'][i];
             return (
-              <a href="#aanvragen" class={`kaart rijs ${i === 0 ? 'aspect-[4/5]' : 'aspect-[16/11]'} md:aspect-auto ${span}`} style={`--d:${i * 0.06}s`} data-soort={w.naam}>
+              <a href="#tekenen" class={`kaart rijs ${i === 0 ? 'aspect-[4/5]' : 'aspect-[16/11]'} md:aspect-auto ${span}`} style={`--d:${i * 0.06}s`} data-soort={w.naam}>
                 <Image src={foto(w.foto)} alt={alt[w.foto]} widths={i === 0 ? [480, 800, 1100] : [480, 800]} sizes={i === 0 ? '(min-width: 768px) 40vw, 100vw' : '(min-width: 768px) 35vw, 100vw'} class={`absolute inset-0 ${w.foto === 'hero-frames' ? 'object-[50%_40%]' : ''}`} />
                 <span class="hoeken"></span>
                 <div class={`absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-4 ${i === 0 ? 'p-6 md:p-8' : 'p-5 md:p-6'}`}>
@@ -89,7 +108,7 @@ const materialen = ['Staal', 'Rvs', 'Aluminium', 'Weet ik nog niet'];
               <li class="flex items-center gap-3 bg-staal-2 px-4 py-3.5 text-[.97rem]"><i class="h-[2px] w-4 shrink-0 bg-boog"></i>{t}</li>
             ))}
           </ul>
-          <a href="#aanvragen" class="knop knop-boog mt-9">Ook zoiets nodig? <Icoon naam="pijl" /></a>
+          <a href="#tekenen" class="knop knop-boog mt-9">Ook zoiets nodig? <Icoon naam="pijl" /></a>
         </div>
       </div>
     </section>
@@ -137,52 +156,81 @@ const materialen = ['Staal', 'Rvs', 'Aluminium', 'Weet ik nog niet'];
       </div>
     </section>
 
-    <!-- Aanvragen: werkbon die zich invult terwijl u kiest, en via WhatsApp gaat. -->
-    <section id="aanvragen" class="donker relative isolate overflow-hidden bg-ink py-20 text-wit md:py-28" aria-labelledby="t-aanvragen">
-      <Image src={foto('us-snijden')} alt="" widths={[800, 1280]} sizes="100vw" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-[.18]" />
-      <div class="wrap grid gap-12 md:grid-cols-12">
-        <div class="md:col-span-6">
-          <p class="kicker">04 / Aanvragen</p>
-          <h2 id="t-aanvragen" class="mt-5 text-[clamp(3rem,5vw+1rem,6rem)]">Staalwerk aanvragen.</h2>
-          <p class="mt-5 max-w-lg text-lg text-[#c9d0d6]">Kies wat u zoekt, zet de maten erbij en stuur het via WhatsApp. Rechts ziet u de werkbon die DykeSteel van u krijgt.</p>
-          <form id="werkbon-form" class="mt-9 space-y-7" onsubmit="return false">
-            <fieldset>
-              <legend class="veld-label text-wit">1. Wat moet er gemaakt worden?</legend>
-              <div class="keus mt-2 text-ink">
-                {soorten.map((s, i) => <label><input type="radio" name="soort" value={s} checked={i === 0} /><span>{s}</span></label>)}
-              </div>
-            </fieldset>
-            <fieldset>
-              <legend class="veld-label text-wit">2. Materiaal, als u het al weet</legend>
-              <div class="keus mt-2 text-ink">
-                {materialen.map((s, i) => <label><input type="radio" name="materiaal" value={s} checked={i === 3} /><span>{s}</span></label>)}
-              </div>
-            </fieldset>
-            <div class="grid gap-5 sm:grid-cols-2">
-              <div><label for="f-maten" class="veld-label">3. Maten</label><input id="f-maten" name="maten" class="veld" placeholder="Bijv. 120 x 80 cm" /></div>
-              <div><label for="f-plaats" class="veld-label">4. Plaats</label><input id="f-plaats" name="plaats" class="veld" placeholder="Bijv. Goes" autocomplete="address-level2" /></div>
-            </div>
-            <label class="flex cursor-pointer items-center gap-3 text-[.97rem]"><input type="checkbox" name="foto" class="h-5 w-5 accent-[#5cc8ff]" /> Ik stuur een foto of schets mee</label>
-          </form>
+
+    <!-- Teken uw klus: kies wat, schuif de maten, en er verschijnt een werktekening met maatlijnen. Die gaat via WhatsApp. -->
+    <section id="tekenen" class="donker geborsteld relative isolate overflow-hidden py-20 text-wit md:py-28" aria-labelledby="t-tekenen">
+      <div class="wrap">
+        <div class="grid gap-6 md:grid-cols-12 md:items-end">
+          <div class="md:col-span-7">
+            <p class="kicker">04 / Aanvragen</p>
+            <h2 id="t-tekenen" class="mt-5 text-[clamp(3rem,5vw+1rem,6rem)]">Teken uw klus.</h2>
+          </div>
+          <p class="max-w-md text-lg text-[#c9d0d6] md:col-span-5">Kies wat er gemaakt moet worden en schuif de maten. Er verschijnt meteen een werktekening, en die stuurt u met één tik naar DykeSteel.</p>
         </div>
-        <div class="md:col-span-5 md:col-start-8">
-          <div class="sticky top-28 rotate-[.6deg] rounded bg-papier p-6 text-ink shadow-[0_40px_80px_-30px_#000] md:p-8" aria-live="polite">
-            <div class="flex items-start justify-between border-b-2 border-ink pb-4">
-              <div><span class="font-kop text-[2rem] font-[900] uppercase leading-none">Werkbon</span><span class="mt-1 block text-xs font-semibold uppercase tracking-[.2em] text-grijs">DykeSteel · Goes</span></div>
-              <span class="rounded-sm border-2 border-boog-tekst px-2 py-1 font-kop text-sm font-[800] uppercase tracking-[.1em] text-boog-tekst">Nieuw</span>
+        <div id="aanvragen" class="mt-12 grid gap-6 lg:grid-cols-12">
+          <form id="teken-form" class="rounded border border-lijn-licht bg-staal-2/70 p-6 backdrop-blur lg:col-span-4 md:p-7" onsubmit="return false">
+            <fieldset>
+              <legend class="veld-label">Wat moet er gemaakt worden?</legend>
+              <div class="keus mt-2 text-ink">
+                {soorten.map(([v, t], i) => <label><input type="radio" name="soort" value={v} checked={i === 0} /><span>{t}</span></label>)}
+              </div>
+            </fieldset>
+            <div class="mt-7 space-y-6">
+              <div>
+                <div class="flex items-baseline justify-between"><label for="f-b" class="veld-label">Breedte</label><output for="f-b" id="o-b" class="font-kop text-2xl font-[800] text-boog num">120 cm</output></div>
+                <input id="f-b" name="breedte" type="range" min="20" max="600" step="5" value="120" class="schuif w-full" />
+              </div>
+              <div>
+                <div class="flex items-baseline justify-between"><label for="f-h" class="veld-label">Hoogte</label><output for="f-h" id="o-h" class="font-kop text-2xl font-[800] text-boog num">80 cm</output></div>
+                <input id="f-h" name="hoogte" type="range" min="20" max="400" step="5" value="80" class="schuif w-full" />
+              </div>
             </div>
-            <dl class="mt-2 divide-y divide-dashed divide-[#0d101333] text-[.97rem]">
-              {[['Wat', 'soort', soorten[0]], ['Materiaal', 'materiaal', materialen[3]], ['Maten', 'maten', '-'], ['Plaats', 'plaats', '-'], ['Foto of schets', 'foto', 'Nee']].map(([k, id, v]) => (
-                <div class="flex justify-between gap-4 py-3"><dt class="text-grijs">{k}</dt><dd data-bon={id} class="text-right font-semibold">{v}</dd></div>
-              ))}
-            </dl>
-            <a id="werkbon-wa" href={waStandaard} data-demo target="_blank" rel="noopener" class="knop knop-ink mt-6 w-full"><Icoon naam="wa" /> Verstuur via WhatsApp</a>
-            <p class="mt-4 text-sm text-grijs">U ziet het bericht eerst zelf in WhatsApp. Liever praten? Bel <a href={site.telHref} class="link num text-ink">{site.tel}</a>.</p>
+            <fieldset class="mt-7">
+              <legend class="veld-label">Materiaal</legend>
+              <div class="keus mt-2 text-ink">
+                {materialen.map((s, i) => <label><input type="radio" name="materiaal" value={s} checked={i === 0} /><span>{s}</span></label>)}
+              </div>
+            </fieldset>
+            <div class="mt-7 grid grid-cols-2 gap-4">
+              <div><label for="f-aantal" class="veld-label">Aantal</label><input id="f-aantal" name="aantal" type="number" min="1" value="1" class="veld" /></div>
+              <div><label for="f-plaats" class="veld-label">Plaats</label><input id="f-plaats" name="plaats" class="veld" placeholder="Goes" autocomplete="address-level2" /></div>
+            </div>
+            <label class="mt-6 flex cursor-pointer items-center gap-3 text-[.97rem]"><input type="checkbox" name="foto" class="h-5 w-5 accent-[#5cc8ff]" /> Ik stuur ook een foto of schets</label>
+          </form>
+          <div class="lg:col-span-8">
+            <figure class="tekenvel relative overflow-hidden rounded text-ink shadow-[0_50px_90px_-40px_#000]">
+              <svg id="tekening" viewBox="0 0 720 470" class="block h-auto w-full" role="img" aria-labelledby="tek-titel">
+                <title id="tek-titel">Werktekening van uw klus met maten</title>
+                <defs>
+                  <pattern id="ruit" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#0d101312" stroke-width="1" /></pattern>
+                  <marker id="pijl" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.5 10 5 0 8.5z" fill="#0a6496" /></marker>
+                </defs>
+                <rect width="720" height="470" fill="#eceeef" />
+                <rect width="720" height="470" fill="url(#ruit)" />
+                <rect x="10" y="10" width="700" height="450" fill="none" stroke="#0d1013" stroke-width="1.5" />
+                <g id="tek-vorm"></g>
+                <!-- Titelblok -->
+                <g font-family="Instrument Var, sans-serif" font-size="11" fill="#0d1013">
+                  <rect x="440" y="392" width="270" height="68" fill="#eceeef" stroke="#0d1013" stroke-width="1.5" />
+                  <line x1="440" y1="414" x2="710" y2="414" stroke="#0d1013" />
+                  <line x1="575" y1="414" x2="575" y2="460" stroke="#0d1013" />
+                  <text x="450" y="408" font-family="Shoulders Var, sans-serif" font-weight="900" font-size="16" letter-spacing="1">DYKESTEEL · WERKTEKENING</text>
+                  <text x="450" y="430" fill="#55606a">Onderdeel</text><text id="tb-soort" x="450" y="448" font-weight="700">Frame</text>
+                  <text x="585" y="430" fill="#55606a">Materiaal · aantal</text><text id="tb-mat" x="585" y="448" font-weight="700">Staal · 1x</text>
+                </g>
+                <text id="tb-nr" x="22" y="452" font-family="Shoulders Var, sans-serif" font-weight="700" font-size="12" letter-spacing="2" fill="#55606a">TEK. DS-0001 · MATEN IN MM</text>
+              </svg>
+            </figure>
+            <div class="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <p class="max-w-md text-sm text-grijs-licht">U ziet het bericht eerst zelf in WhatsApp. Liever praten? Bel <a href={site.telHref} class="link num text-wit">{site.tel}</a>.</p>
+              <a id="teken-wa" href={waStandaard} data-demo target="_blank" rel="noopener" class="knop knop-boog shrink-0"><Icoon naam="wa" /> Stuur tekening via WhatsApp</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Contact. -->
     <!-- Contact. -->
     <section id="contact" class="raster py-20 md:py-28" aria-labelledby="t-contact">
       <div class="wrap grid gap-12 md:grid-cols-12 md:items-end">
@@ -202,24 +250,129 @@ const materialen = ['Staal', 'Rvs', 'Aluminium', 'Weet ik nog niet'];
   </main>
   <Voet />
   <script>
-    // Werkbon vult zich terwijl u kiest; de WhatsApp-link krijgt dezelfde tekst.
-    const form = document.getElementById('werkbon-form') as HTMLFormElement | null;
-    const wa = document.getElementById('werkbon-wa') as HTMLAnchorElement | null;
-    const zet = (id: string, v: string) => { const el = document.querySelector(`[data-bon="${id}"]`); if (el) el.textContent = v; };
-    const bij = () => {
-      if (!form) return;
+    const rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ---- Lasnaad bovenin: groeit mee met het scrollen. ----
+    const naad = document.querySelector<HTMLElement>('.naad-lijn');
+    const zetNaad = () => { if (!naad) return; const h = document.documentElement; const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight); naad.style.transform = `scaleX(${p})`; };
+    addEventListener('scroll', zetNaad, { passive: true }); zetNaad();
+
+    // ---- Vonken in de hero: een laspunt trekt een naad over de onderkant, de muis geeft extra vonken. ----
+    const doek = document.getElementById('vonken') as HTMLCanvasElement | null;
+    const hero = document.getElementById('hero');
+    if (doek && hero) {
+      const c = doek.getContext('2d')!;
+      let W = 0, H = 0, dpr = 1, x = 0, loopt = true, vorige = performance.now();
+      type V = { x: number; y: number; vx: number; vy: number; l: number; m: number };
+      const vonken: V[] = [];
+      const maat = () => { dpr = Math.min(2, devicePixelRatio || 1); W = hero.clientWidth; H = hero.clientHeight; doek.width = W * dpr; doek.height = H * dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); };
+      maat(); addEventListener('resize', maat);
+      const naadY = () => H - 36;
+      const spuit = (px: number, py: number, n: number, kracht = 1) => {
+        for (let i = 0; i < n && vonken.length < 260; i++) {
+          const a = -Math.PI / 2 + (Math.random() - .5) * 2.4, s = (1.5 + Math.random() * 5.5) * kracht;
+          vonken.push({ x: px, y: py, vx: Math.cos(a) * s + (Math.random() - .5), vy: Math.sin(a) * s, l: 0, m: 40 + Math.random() * 50 });
+        }
+      };
+      const kleur = (t: number) => t < .15 ? `rgba(225,245,255,${1 - t})` : t < .5 ? `rgba(255,${Math.round(200 - t * 160)},90,${1 - t})` : `rgba(255,110,40,${(1 - t) * .9})`;
+      const tekenNaad = () => {
+        const y = naadY();
+        const g = c.createLinearGradient(0, 0, Math.max(1, x), 0);
+        g.addColorStop(0, '#3a4148'); g.addColorStop(Math.max(0, 1 - 260 / Math.max(x, 1)), '#59606a'); g.addColorStop(Math.max(0, 1 - 90 / Math.max(x, 1)), '#ff7a2a'); g.addColorStop(1, '#e8f7ff');
+        c.strokeStyle = g; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, y); c.lineTo(x, y); c.stroke();
+        // rupsjes van de lasnaad
+        c.strokeStyle = '#ffffff14'; c.lineWidth = 1;
+        for (let i = 6; i < x; i += 7) { c.beginPath(); c.arc(i, y, 3, -.9, .9); c.stroke(); }
+        if (!rustig) { const gl = c.createRadialGradient(x, y, 0, x, y, 70); gl.addColorStop(0, '#c8eeffcc'); gl.addColorStop(.25, '#5cc8ff40'); gl.addColorStop(1, '#5cc8ff00'); c.fillStyle = gl; c.fillRect(x - 70, y - 70, 140, 140); }
+      };
+      const stap = (nu: number) => {
+        const dt = Math.min(50, nu - vorige) / 16.7; vorige = nu;
+        c.clearRect(0, 0, W, H);
+        x += 1.1 * dt; if (x > W + 40) x = 0;
+        if (Math.random() < .7) spuit(x, naadY(), 2 + Math.floor(Math.random() * 3));
+        c.globalCompositeOperation = 'lighter';
+        for (let i = vonken.length - 1; i >= 0; i--) {
+          const v = vonken[i]; v.l += dt; v.vy += .12 * dt; v.vx *= .995; v.x += v.vx * dt; v.y += v.vy * dt;
+          const t = v.l / v.m; if (t >= 1 || v.y > H) { vonken.splice(i, 1); continue; }
+          c.strokeStyle = kleur(t); c.lineWidth = 1.6 - t; c.beginPath(); c.moveTo(v.x, v.y); c.lineTo(v.x - v.vx * 2.2, v.y - v.vy * 2.2); c.stroke();
+        }
+        c.globalCompositeOperation = 'source-over';
+        tekenNaad();
+        if (loopt) requestAnimationFrame(stap);
+      };
+      if (rustig) { x = W * .62; tekenNaad(); }
+      else {
+        new IntersectionObserver(([e]) => { const was = loopt; loopt = e.isIntersecting; if (loopt && !was) { vorige = performance.now(); requestAnimationFrame(stap); } }).observe(hero);
+        requestAnimationFrame(stap);
+        hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect(); if (Math.random() < .5) spuit(e.clientX - r.left, e.clientY - r.top, 3, .7); });
+      }
+    }
+
+    // ---- Teken uw klus: werktekening met maatlijnen. ----
+    const form = document.getElementById('teken-form') as HTMLFormElement | null;
+    const vorm = document.getElementById('tek-vorm');
+    const wa = document.getElementById('teken-wa') as HTMLAnchorElement | null;
+    const namen: Record<string, string> = { frame: 'Frame of constructie', trap: 'Trap of trapboom', rails: 'Rails of ophanging', plaat: 'Laswerk op maat', anders: 'Iets anders op maat' };
+    const nr = 'DS-' + String(new Date().getDate()).padStart(2, '0') + String(new Date().getMonth() + 1).padStart(2, '0') + '-01';
+    let laatsteSoort = '';
+    const lijn = (d: string, w = 3, extra = '') => `<path d="${d}" fill="none" stroke="#0d1013" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" pathLength="1" class="tek" ${extra}/>`;
+    const las = (px: number, py: number, links = false) => {
+      if (!links && px + 96 > 700) links = true;
+      if (links && px - 96 < 22) links = false;
+      const ex = links ? px - 42 : px + 42, ey = Math.max(30, py - 38), rx = links ? ex - 46 : ex + 46;
+      return `<g stroke="#0a6496" stroke-width="1.3" fill="none"><path d="M${px} ${py}L${ex} ${ey}H${rx}" marker-start="url(#pijl)"/><path d="M${(ex + rx) / 2 - 7} ${ey}l7 -10l7 10" fill="#0a649630"/></g>`;
+    };
+    const maatH = (x1: number, x2: number, y: number, tekst: string) => `<g stroke="#0a6496" stroke-width="1.2"><path d="M${x1} ${y - 26}V${y + 6}M${x2} ${y - 26}V${y + 6}" stroke-dasharray="3 3"/><path d="M${x1} ${y}H${x2}" marker-start="url(#pijl)" marker-end="url(#pijl)"/></g><text x="${(x1 + x2) / 2}" y="${y - 7}" text-anchor="middle" font-family="Shoulders Var, sans-serif" font-weight="800" font-size="17" letter-spacing="1" fill="#0a6496">${tekst}</text>`;
+    const maatV = (y1: number, y2: number, x: number, tekst: string) => `<g stroke="#0a6496" stroke-width="1.2"><path d="M${x - 6} ${y1}H${x + 26}M${x - 6} ${y2}H${x + 26}" stroke-dasharray="3 3"/><path d="M${x} ${y1}V${y2}" marker-start="url(#pijl)" marker-end="url(#pijl)"/></g><text transform="translate(${x - 9} ${(y1 + y2) / 2}) rotate(-90)" text-anchor="middle" font-family="Shoulders Var, sans-serif" font-weight="800" font-size="17" letter-spacing="1" fill="#0a6496">${tekst}</text>`;
+    const teken = () => {
+      if (!form || !vorm) return;
       const d = new FormData(form);
-      const v = { soort: String(d.get('soort') || ''), materiaal: String(d.get('materiaal') || ''), maten: String(d.get('maten') || '').trim() || '-', plaats: String(d.get('plaats') || '').trim() || '-', foto: d.get('foto') ? 'Ja, stuur ik mee' : 'Nee' };
-      Object.entries(v).forEach(([k, x]) => zet(k, x));
-      const tekst = `Hallo DykeSteel, ik heb een vraag.\n\nWat: ${v.soort}\nMateriaal: ${v.materiaal}\nMaten: ${v.maten}\nPlaats: ${v.plaats}${d.get('foto') ? '\n\nIk stuur een foto mee.' : ''}`;
+      const soort = String(d.get('soort')), b = Number(d.get('breedte')), h = Number(d.get('hoogte'));
+      const mat = String(d.get('materiaal')), aantal = Math.max(1, Number(d.get('aantal')) || 1), plaats = String(d.get('plaats') || '').trim();
+      (document.getElementById('o-b') as HTMLOutputElement).value = `${b} cm`;
+      (document.getElementById('o-h') as HTMLOutputElement).value = `${h} cm`;
+      const s = Math.min(500 / b, 270 / h), w = b * s, hh = h * s;
+      const L = 110 + (500 - w) / 2, T = 48 + (270 - hh) / 2, R = L + w, B = T + hh;
+      let g = '';
+      if (soort === 'frame') {
+        const k = Math.min(9, w / 8, hh / 8);
+        g += lijn(`M${L} ${T}H${R}V${B}H${L}Z`) + lijn(`M${L + k} ${T + k}H${R - k}V${B - k}H${L + k}Z`, 1.3) + lijn(`M${L + k} ${B - k}L${R - k} ${T + k}`, 1.6) + lijn(`M${L + k * 2.2} ${B - k}L${R - k} ${T + k * 2.2}`, 1.1);
+        g += las(L + w * .5, T + k);
+      } else if (soort === 'trap') {
+        const n = Math.max(3, Math.min(16, Math.round(h / 18))), run = w / n, op = hh / n;
+        let p = `M${L} ${B}`; for (let i = 0; i < n; i++) p += `V${B - op * (i + 1)}H${L + run * (i + 1)}`;
+        g += lijn(p) + lijn(`M${L + run * .9} ${B}L${R} ${T + op * 1.1}`, 2.2) + lijn(`M${L} ${B}H${L + run * .9}`, 2.2) + lijn(`M${R} ${T}V${T + op * 1.1}`, 2.2);
+        g += las(R, T + op * 1.1);
+      } else if (soort === 'rails') {
+        const r = Math.min(w, hh) * .5, y = T + 10;
+        g += lijn(`M${L} ${y}H${R - r}A${r} ${r} 0 0 1 ${R} ${y + r}V${B}`) + lijn(`M${L} ${y + 7}H${R - r}A${r - 7} ${r - 7} 0 0 1 ${R - 7} ${y + r}V${B}`, 1.2);
+        for (let xi = L + 30; xi < R - r - 10; xi += Math.max(55, (R - r - L) / 5)) g += lijn(`M${xi} ${y + 7}V${y + 48}m0 0c0 14 16 14 16 2`, 1.6);
+        g += las(L + (R - r - L) * .55, y);
+      } else if (soort === 'plaat') {
+        const cx = L + w * .45, cy = T + hh * .55, rr = Math.max(6, Math.min(w, hh) * .14);
+        g += lijn(`M${L} ${T}H${R - w * .25}L${R} ${T + hh * .3}V${B}H${L}Z`) + `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="none" stroke="#0d1013" stroke-width="2.2" pathLength="1" class="tek"/><circle cx="${cx}" cy="${cy}" r="${rr * .5}" fill="none" stroke="#0d1013" stroke-width="1.2" pathLength="1" class="tek"/>`;
+        g += lijn(`M${cx - rr * 1.6} ${cy}H${cx + rr * 1.6}M${cx} ${cy - rr * 1.6}V${cy + rr * 1.6}`, .8, 'stroke-dasharray="6 3 1 3"');
+        g += las(cx + rr * .7, cy - rr * .7);
+      } else {
+        g += lijn(`M${L} ${T}H${R}V${B}H${L}Z`, 2, 'stroke-dasharray="10 7"') + `<text x="${(L + R) / 2}" y="${(T + B) / 2 + 6}" text-anchor="middle" font-family="Shoulders Var, sans-serif" font-weight="800" font-size="22" letter-spacing="2" fill="#55606a">STUUR EEN SCHETS MEE</text>`;
+      }
+      g += maatH(L, R, B + 36, `${(b * 10).toLocaleString('nl-NL')}`) + maatV(T, B, L - 34, `${(h * 10).toLocaleString('nl-NL')}`);
+      vorm.innerHTML = g;
+      if (soort !== laatsteSoort && !rustig) vorm.querySelectorAll('.tek').forEach((el, i) => { (el as SVGElement).style.animationDelay = `${i * .08}s`; el.classList.add('teken-in'); });
+      laatsteSoort = soort;
+      document.getElementById('tb-soort')!.textContent = namen[soort].split(' ')[0] === 'Iets' ? 'Op maat' : namen[soort].replace(' of ', ' / ');
+      document.getElementById('tb-mat')!.textContent = `${mat === 'Weet ik nog niet' ? 'Nog open' : mat} · ${aantal}x`;
+      document.getElementById('tb-nr')!.textContent = `TEK. ${nr} · MATEN IN MM`;
+      const tekst = `Hallo DykeSteel, ik heb een klus voor u.\n\nWat: ${namen[soort]}\nMaten: ${b} x ${h} cm (b x h)\nMateriaal: ${mat}\nAantal: ${aantal}${plaats ? `\nPlaats: ${plaats}` : ''}${d.get('foto') ? '\n\nIk stuur een foto of schets mee.' : ''}`;
       if (wa) wa.href = `https://wa.me/31657965989?text=${encodeURIComponent(tekst)}`;
     };
-    form?.addEventListener('input', bij); form?.addEventListener('change', bij);
-    // Klik op een werkkaart: de juiste soort staat alvast aangevinkt.
-    const naarSoort: Record<string, string> = { 'Trappen en trapbomen': 'Trap of trapboom', 'Frames en constructies': 'Frame of constructie', 'Rails en ophanging': 'Rails of ophanging', 'Laswerk op maat': 'Reparatie of laswerk' };
+    form?.addEventListener('input', teken); form?.addEventListener('change', teken); teken();
+
+    // Klik op een werkkaart: die soort staat alvast klaar in de tekening.
+    const naarSoort: Record<string, string> = { 'Trappen en trapbomen': 'trap', 'Frames en constructies': 'frame', 'Rails en ophanging': 'rails', 'Laswerk op maat': 'plaat' };
     document.querySelectorAll<HTMLElement>('[data-soort]').forEach((a) => a.addEventListener('click', () => {
-      const s = naarSoort[a.dataset.soort || '']; const r = form?.querySelector<HTMLInputElement>(`input[name="soort"][value="${s}"]`);
-      if (r) { r.checked = true; bij(); }
+      const r = form?.querySelector<HTMLInputElement>(`input[name="soort"][value="${naarSoort[a.dataset.soort || '']}"]`);
+      if (r) { r.checked = true; teken(); }
     }));
   </script>
 </Base>
