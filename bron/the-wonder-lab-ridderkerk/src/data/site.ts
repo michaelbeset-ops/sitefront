@@ -55,7 +55,7 @@ export const prijzen = [
   {
     id: 'pmu',
     groep: 'Permanente make-up',
-    intro: 'Powderbrows en Lip Blushing, ook als cover-up van oude PMU.',
+    intro: 'Powderbrows, ook als cover-up, en Lip Blushing.',
     items: [
       { naam: 'Powderbrows', extra: 'exclusief touch-up', prijs: '€ 300' },
       { naam: 'Touch-up', prijs: 'vanaf € 80' },
