@@ -1,0 +1,42 @@
+---
+// Hero is altijd een foto over de volle breedte (vaste Sitefront-regel). Kop linksonder, feiten rechtsonder.
+import Foto from './Foto.astro';
+import Sterren from './Sterren.astro';
+import Icoon from './Icoon.astro';
+import { d, url, wa, telHref } from '../data/demo';
+const h = d.hero;
+---
+<section class="relative isolate flex min-h-[min(40rem,82svh)] flex-col justify-end text-wit lg:min-h-[min(50rem,88svh)]">
+  <div class="absolute inset-0 -z-10 bg-donker">
+    <Foto src={h.foto} alt={h.alt} hero sizes="100vw" style={`object-position:${h.focus || '50% 50%'}`} />
+  </div>
+  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-gradient-to-t from-donker/90 via-donker/45 to-donker/5"></div>
+  <div class="wrap grid gap-8 pb-10 pt-28 lg:grid-cols-12 lg:items-end lg:gap-10 lg:pb-16">
+    <div class="lg:col-span-8">
+      <p class="kicker text-wit/85">{h.kicker || `${d.branche}, ${d.plaats}`}</p>
+      <h1 class="mt-4 max-w-[14ch] text-4xl">{h.titel}</h1>
+      <p class="mt-5 max-w-xl text-lg text-wit/90 lg:text-xl">{h.intro}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        {wa ? <a href={wa} class="btn btn-accent"><Icoon naam="wa" />{d.cta?.tekst || 'Stuur een WhatsApp'}</a>
+            : <a href={telHref} class="btn btn-accent"><Icoon naam="tel" />{d.cta?.tekst || 'Bel ons'}</a>}
+        <a href={url('#aanbod')} class="btn btn-rand text-wit">Bekijk het aanbod</a>
+      </div>
+    </div>
+    <ul class="flex flex-wrap gap-x-8 gap-y-3 text-sm text-wit/90 lg:col-span-4 lg:flex-col lg:items-end lg:gap-y-2.5 lg:text-right">
+      <li class="flex items-center gap-2 lg:justify-end"><Icoon naam="klok" class="size-4 opacity-80" /><span data-vandaag>Openingstijden onderaan</span></li>
+      {d.google && <li>
+        {d.google.url
+          ? <a href={d.google.url} target="_blank" rel="noopener" class="inline-flex items-center gap-2 no-underline hover:underline"><Sterren score={d.google.score} /> <strong class="tabular-nums">{d.google.score}</strong> uit {d.google.aantal} reviews<span class="sr-only"> op Google (opent in een nieuw tabblad)</span></a>
+          : <span class="inline-flex items-center gap-2"><Sterren score={d.google.score} /> <strong class="tabular-nums">{d.google.score}</strong> uit {d.google.aantal} reviews</span>}
+      </li>}
+      <li class="hidden md:block"><a href={telHref} class="font-display text-2xl tabular-nums no-underline hover:underline" style="font-weight:var(--kop-gewicht)">{d.tel}</a></li>
+    </ul>
+  </div>
+</section>
+{d.punten?.length ? (
+  <div class="lijn-b bg-wit">
+    <ul class="wrap grid grid-cols-2 gap-x-6 gap-y-3 py-5 text-sm font-semibold md:flex md:flex-wrap md:justify-between">
+      {d.punten.map((p) => <li class="flex items-start gap-2"><span aria-hidden="true" class="mt-[0.55em] size-1.5 shrink-0 rounded-pill bg-accent"></span>{p}</li>)}
+    </ul>
+  </div>
+) : null}

@@ -1,0 +1,22 @@
+---
+import { d, url, telHref } from '../data/demo';
+import Icoon from './Icoon.astro';
+import { Image } from 'astro:assets';
+import { foto } from '../data/demo';
+const logo = d.logo ? foto(d.logo) : null;
+const links = [['#aanbod', 'Aanbod'], ['#over', 'Over ons'], ...(d.reviews?.length ? [['#reviews', 'Reviews']] : []), ['#contact', 'Contact']];
+---
+<header class="sticky top-0 z-30 border-b border-donker/10 bg-wit/95 backdrop-blur supports-[backdrop-filter]:bg-wit/85">
+  <div class="wrap flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
+    <a href={url()} class="flex min-w-0 items-center gap-3 no-underline">
+      {logo ? <Image src={logo} alt={d.naam} height={44} class="h-9 w-auto lg:h-11" loading="eager" />
+            : <span class="truncate font-display text-xl" style="font-weight:var(--kop-gewicht);letter-spacing:var(--kop-spatie);text-transform:var(--kop-hoofdletters)">{d.naam}</span>}
+    </a>
+    <nav aria-label="Hoofdmenu" class="hidden md:block">
+      <ul class="flex items-center gap-7 text-sm font-medium">
+        {links.map(([h, t]) => <li><a href={url(h)} class="no-underline hover:underline">{t}</a></li>)}
+      </ul>
+    </nav>
+    <a href={telHref} class="btn btn-accent shrink-0 px-4 py-2.5 text-sm"><Icoon naam="tel" class="size-4" /><span class="hidden sm:inline tabular-nums">{d.tel}</span><span class="sm:hidden">Bellen</span></a>
+  </div>
+</header>

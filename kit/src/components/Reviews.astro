@@ -1,0 +1,31 @@
+---
+// Echte Google-reviews, letterlijk overgenomen (nooit verzinnen). Grote score links, citaten rechts.
+import Sterren from './Sterren.astro';
+import { d } from '../data/demo';
+const r = (d.reviews || []).slice(0, 6);
+---
+{r.length > 0 && (
+<section id="reviews" class="py-20 lg:py-28">
+  <div class="wrap grid gap-12 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <p class="kicker text-accent-op-wit">Reviews</p>
+      <h2 class="mt-3 text-3xl">{d.reviewsTitel || 'Wat klanten zeggen'}</h2>
+      {d.google && (
+        <div class="mt-8">
+          <p class="font-display text-cijfer leading-none tabular-nums" style="font-weight:var(--kop-gewicht)">{d.google.score}</p>
+          <p class="mt-3 flex items-center gap-3 text-donker-zacht"><Sterren score={d.google.score} class="h-5" /> {d.google.aantal} reviews op Google</p>
+          {d.google.url && <a href={d.google.url} target="_blank" rel="noopener" class="mt-6 inline-block font-semibold text-accent-op-wit">Alle reviews lezen<span class="sr-only"> (opent in een nieuw tabblad)</span></a>}
+        </div>
+      )}
+    </div>
+    <ul class="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
+      {r.map((x) => (
+        <li class="lijn-t py-7">
+          <blockquote class="text-lg">“{x.tekst}”</blockquote>
+          <p class="mt-4 text-sm text-donker-zacht"><span class="font-semibold text-donker">{x.naam}</span>{x.wanneer && <>, {x.wanneer}</>}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+)}
