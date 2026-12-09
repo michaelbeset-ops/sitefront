@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* Alleen het latin-subset, zelf gehost. Geen verzoek naar Google Fonts. */
+@font-face {
+  font-family: "Antonio Variable";
+  src: url("@fontsource-variable/antonio/files/antonio-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Asap Variable";
+  src: url("@fontsource-variable/asap/files/asap-latin-wght-normal.woff2") format("woff2-variations");
+  font-weight: 100 900; font-style: normal; font-display: swap;
+}
+
+@theme {
+  /* Standaardpalet en -schalen weg, zodat alleen de eigen tokens bestaan. */
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  /* Kalk en lood. Kalkmortel als papier, lood (het grijs van loodslabben) voor de donkere vlakken,
+     oker als enige accent, de kleur van voegzand. Baksteen alleen als groot vlak, één keer.
+     Contrast gemeten: lood op kalk 12,2:1, grijs op kalk 5,7:1, okerdonker op kalk 5,2:1,
+     oker op lood 6,5:1, mist op lood 8,8:1, kalk op steen 6,3:1. */
+  --color-kalk: #ebe7df;
+  --color-wit: #f7f5f0;
+  --color-lood: #22272d;
+  --color-diep: #16191d;
+  --color-steen: #8a3a24;
+  --color-oker: #d6a144;
+  --color-okerdonker: #7d5718;
+  --color-grijs: #54595f;
+  --color-mist: #c2c6cb;
+  --color-lijn: #22272d2b;
+
+  --font-kop: "Antonio Variable", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-tekst: "Asap Variable", "Segoe UI", system-ui, sans-serif;
+
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.4rem;
+  --text-2xl: 1.8rem;
+  --text-3xl: clamp(2.1rem, 1.6rem + 2.2vw, 3.3rem);
+  --text-4xl: clamp(2.5rem, 1.7rem + 3.4vw, 4.6rem);
+  --text-5xl: clamp(3rem, 1.6rem + 6vw, 7.2rem);
+
+  --radius-sm: 1px;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background-color: var(--color-kalk);
+    color: var(--color-lood);
+    font-family: var(--font-tekst);
+    font-size: var(--text-base);
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* Antonio is smal en hoog, zoals de letters op een steigerdoek of een bouwbord. Het zwaarste gewicht is 700,
+     door de smalle vorm leest dat al net zo zwaar als 800 of 900 bij een brede letter. Koppen in hoofdletters. */
+  h1, h2, h3 {
+    font-family: var(--font-kop);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 0.98;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  strong, b { font-weight: 600; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-okerdonker); outline-offset: 3px; }
+  .op-donker :focus-visible { outline-color: var(--color-oker); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 80rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 768px) { .wrap { padding-inline: 2.5rem; } }
+
+  .label {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .knop {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    min-height: 3.25rem; padding-inline: 1.4rem;
+    font-weight: 600; font-size: var(--text-base); line-height: 1.1;
+    border-radius: var(--radius-sm);
+    transition: background-color .2s, color .2s, border-color .2s;
+  }
+  .knop-oker { background: var(--color-oker); color: var(--color-diep); }
+  .knop-oker:hover { background: var(--color-kalk); }
+  .knop-lood { background: var(--color-lood); color: var(--color-wit); }
+  .knop-lood:hover { background: var(--color-steen); }
+  .knop-lijn { border: 1.5px solid currentColor; }
+  .knop-lijn:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+
+  /* Het teken van de site: halfsteensverband. Dunne voeglijnen in een rij stenen, als strook boven blokken.
+     Getekend als masker zodat de lijn de tekstkleur van het vlak overneemt. Nergens anders versiering. */
+  .verband {
+    height: 16px;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='16'%3E%3Cpath d='M0 .75h64M0 8h64M0 15.25h64M.75 0v8M32.75 8v8' stroke='%23000' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") repeat-x left top / 64px 16px;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='16'%3E%3Cpath d='M0 .75h64M0 8h64M0 15.25h64M.75 0v8M32.75 8v8' stroke='%23000' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") repeat-x left top / 64px 16px;
+  }
+
+  /* Eén beweging op de site: de reviews schuiven zacht in beeld. */
+  .js .opkomst { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+  .js .opkomst.in { opacity: 1; transform: none; }
+}
