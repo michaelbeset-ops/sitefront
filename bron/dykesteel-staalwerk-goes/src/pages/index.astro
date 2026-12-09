@@ -1,0 +1,225 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Kop from '../components/Kop.astro';
+import Voet from '../components/Voet.astro';
+import Icoon from '../components/Icoon.astro';
+import { site, url, werk, waStandaard } from '../data/site';
+import { foto, alt } from '../data/fotos';
+const stappen = [
+  ['Foto of maten', 'Stuur via WhatsApp een foto, een schets of de maten van wat u nodig heeft.'],
+  ['Even overleggen', 'We bellen kort, of u komt op afspraak langs in de werkplaats aan de Columbusweg.'],
+  ['Gelast in Goes', 'Het werk wordt op maat gemaakt in de eigen werkplaats.'],
+  ['Klaar', 'U haalt het op, of we spreken samen af hoe het bij u komt.'],
+];
+const soorten = ['Trap of trapboom', 'Frame of constructie', 'Rails of ophanging', 'Reparatie of laswerk', 'Iets anders'];
+const materialen = ['Staal', 'Rvs', 'Aluminium', 'Weet ik nog niet'];
+---
+<Base title="DykeSteel | Lasser in Goes, staalwerk op maat" description="Trappen, frames, rails en ander laswerk op maat uit een eigen werkplaats aan de Columbusweg in Goes. Stuur een foto of de maten via WhatsApp.">
+  <Kop />
+  <main id="inhoud">
+    <!-- Hero: volledig foto. Sfeerfoto van lassen tot er eigen werkplaatsfoto's in hoge kwaliteit zijn. -->
+    <section class="donker relative isolate overflow-hidden bg-ink text-wit">
+      <Image src={foto('us-vonken')} alt={alt['us-vonken']} widths={[800, 1280]} sizes="100vw" loading="eager" fetchpriority="high" class="absolute inset-0 -z-10 h-full w-full object-cover object-[70%_50%]" />
+      <div class="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#0d1013f2_0%,#0d1013b3_42%,#0d101333_78%),linear-gradient(0deg,#0d1013e6_0%,#0d101300_50%)]"></div>
+      <div class="gloed -left-40 top-10 -z-10"></div>
+      <div class="wrap flex min-h-[min(88svh,54rem)] flex-col justify-end pb-14 pt-24 md:pb-20">
+        <p class="kicker">Lasser · Columbusweg 34 · {site.plaats}</p>
+        <h1 class="mt-6 max-w-[11ch] text-[clamp(4rem,9vw+1rem,9.5rem)]">Staal op maat<span class="text-boog">.</span> Gelast in Goes<span class="text-boog">.</span></h1>
+        <p class="mt-7 max-w-[33rem] text-lg text-[#d9dee2] md:text-xl">Trappen, frames, rails en ander laswerk uit een eigen werkplaats. Iets nodig dat nergens te koop is? Stuur een foto of de maten.</p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="#aanvragen" class="knop knop-boog">Werk aanvragen <Icoon naam="pijl" /></a>
+          <a href={waStandaard} data-demo target="_blank" rel="noopener" class="knop knop-glas"><Icoon naam="wa" /> App een foto</a>
+        </div>
+        <div class="mt-14 grid max-w-3xl gap-px overflow-hidden rounded border border-lijn-licht bg-lijn-licht sm:grid-cols-3">
+          <div class="bg-ink/70 px-5 py-4 backdrop-blur"><span class="flex items-center gap-2 font-kop text-2xl font-[800]"><span class="num">{site.google.score}</span><span class="flex text-boog">{[1,2,3,4,5].map(() => <Icoon naam="ster" class="h-3.5 w-3.5" />)}</span></span><span class="text-sm text-grijs-licht">op Google</span></div>
+          <div class="bg-ink/70 px-5 py-4 backdrop-blur"><span class="block font-kop text-2xl font-[800] uppercase">Eigen werkplaats</span><span class="text-sm text-grijs-licht">aan de Columbusweg</span></div>
+          <div class="bg-ink/70 px-5 py-4 backdrop-blur"><span class="block font-kop text-2xl font-[800] uppercase">Op afspraak</span><span class="text-sm text-grijs-licht">app of bel even</span></div>
+        </div>
+        <p class="mt-6 text-xs text-grijs-licht/80">Sfeerfoto ter illustratie</p>
+      </div>
+    </section>
+
+    <!-- Werk: vier soorten, elk met een eigen foto van het Google-profiel. -->
+    <section id="werk" class="raster py-20 md:py-28" aria-labelledby="t-werk">
+      <div class="wrap">
+        <div class="grid gap-6 md:grid-cols-12 md:items-end">
+          <div class="md:col-span-7">
+            <p class="kicker">01 / Werk</p>
+            <h2 id="t-werk" class="mt-5 text-[clamp(3rem,5vw+1rem,6rem)]">Wat er uit de werkplaats komt.</h2>
+          </div>
+          <p class="max-w-md text-lg text-grijs md:col-span-5">Geen catalogus, wel vakwerk. Een greep uit de foto's van DykeSteel, van trapboom tot railsysteem.</p>
+        </div>
+        <div class="mt-12 grid gap-4 md:grid-cols-12 md:grid-rows-[18rem_18rem]">
+          {werk.map((w, i) => {
+            const span = ['md:col-span-5 md:row-span-2', 'md:col-span-4', 'md:col-span-3', 'md:col-span-7'][i];
+            return (
+              <a href="#aanvragen" class={`kaart rijs ${i === 0 ? 'aspect-[4/5]' : 'aspect-[16/11]'} md:aspect-auto ${span}`} style={`--d:${i * 0.06}s`} data-soort={w.naam}>
+                <Image src={foto(w.foto)} alt={alt[w.foto]} widths={i === 0 ? [480, 800, 1100] : [480, 800]} sizes={i === 0 ? '(min-width: 768px) 40vw, 100vw' : '(min-width: 768px) 35vw, 100vw'} class={`absolute inset-0 ${w.foto === 'hero-frames' ? 'object-[50%_40%]' : ''}`} />
+                <span class="hoeken"></span>
+                <div class={`absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-4 ${i === 0 ? 'p-6 md:p-8' : 'p-5 md:p-6'}`}>
+                  <div>
+                    <span class="font-kop text-sm font-[700] tracking-[.2em] text-boog num">0{i + 1}</span>
+                    <h3 class={`mt-1 ${i === 0 ? 'text-[2.6rem] md:text-[3.2rem]' : 'text-[1.9rem]'}`}>{w.naam}</h3>
+                    <p class="mt-1 text-sm text-[#d3d8dc]">{w.kort}</p>
+                  </div>
+                  <span class="pijl grid h-11 w-11 shrink-0 place-items-center rounded-full bg-wit text-ink"><Icoon naam="pijl" class="h-4 w-4" /></span>
+                </div>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+
+    <!-- Uitgelicht: het railsysteem in de spuitcabine, het grootste werk op de foto's. -->
+    <section class="donker geborsteld relative overflow-hidden py-20 text-wit md:py-28" aria-labelledby="t-project">
+      <div class="wrap grid items-center gap-12 md:grid-cols-12">
+        <div class="relative md:col-span-7">
+          <Image src={foto('spuitcabine-rails')} alt={alt['spuitcabine-rails']} widths={[700, 1100, 1280]} sizes="(min-width: 768px) 55vw, 100vw" class="rijs aspect-[16/10] w-full rounded object-cover" />
+          <Image src={foto('railbocht')} alt={alt.railbocht} widths={[300, 500]} sizes="240px" class="rijs absolute -bottom-10 -right-4 hidden aspect-square w-[34%] rounded object-cover ring-[6px] ring-staal md:block" style="--d:.15s" />
+          <div class="maat maat-streep mt-5 px-1"><span>Railsysteem · spuitcabine</span></div>
+        </div>
+        <div class="md:col-span-5">
+          <p class="kicker">Uitgelicht</p>
+          <h2 id="t-project" class="mt-5 text-[clamp(2.8rem,4vw+1rem,5rem)]">Rails aan het plafond van een spuitcabine.</h2>
+          <p class="mt-6 text-lg text-[#c9d0d6]">Een railsysteem met bochten en ophangbalken, zodat werkstukken aan haken door de cabine kunnen. Op de foto hangen er kozijnen aan.</p>
+          <ul class="mt-8 grid gap-px overflow-hidden rounded bg-lijn-licht">
+            {['Rails met bochten, op maat', 'Ophangbalken met haken', 'Gemonteerd aan het plafond'].map((t) => (
+              <li class="flex items-center gap-3 bg-staal-2 px-4 py-3.5 text-[.97rem]"><i class="h-[2px] w-4 shrink-0 bg-boog"></i>{t}</li>
+            ))}
+          </ul>
+          <a href="#aanvragen" class="knop knop-boog mt-9">Ook zoiets nodig? <Icoon naam="pijl" /></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Werkplaats: wie en waar, met de rolbok als bewijs van zelf maken. -->
+    <section id="werkplaats" class="bg-wit py-20 md:py-28" aria-labelledby="t-werkplaats">
+      <div class="wrap grid items-center gap-12 md:grid-cols-12">
+        <div class="grid grid-cols-2 gap-4 md:col-span-6">
+          <Image src={foto('werkplaats-rolbok')} alt={alt['werkplaats-rolbok']} widths={[400, 700]} sizes="(min-width: 768px) 24vw, 50vw" class="rijs aspect-[3/4] w-full rounded object-cover" />
+          <Image src={foto('hero-frames')} alt={alt['hero-frames']} widths={[400, 700]} sizes="(min-width: 768px) 24vw, 50vw" class="rijs mt-12 aspect-[3/4] w-full rounded object-cover" style="--d:.1s" />
+        </div>
+        <div class="md:col-span-5 md:col-start-8">
+          <p class="kicker">02 / Werkplaats</p>
+          <h2 id="t-werkplaats" class="mt-5 text-[clamp(2.8rem,4vw+1rem,5rem)]">Geen winkel. Wel een werkplaats.</h2>
+          <p class="mt-6 text-lg text-grijs">DykeSteel last staal op maat aan de Columbusweg in Goes. Met een lastafel, een kolomboor en gereedschap dat soms zelf gemaakt is, zoals deze rolbok van een oude gasfles.</p>
+          <p class="mt-5 border-l-4 border-boog pl-5 font-kop text-[1.7rem] font-[750] uppercase leading-tight">Heeft u iets nodig dat niet in een winkel ligt? Vraag wat er kan.</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href={site.telHref} class="knop knop-ink num"><Icoon naam="tel" /> {site.tel}</a>
+            <a href={waStandaard} data-demo target="_blank" rel="noopener" class="knop knop-rand"><Icoon naam="wa" /> WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Werkwijze: vier stappen. -->
+    <section id="werkwijze" class="raster border-t border-lijn py-20 md:py-28" aria-labelledby="t-werkwijze">
+      <div class="wrap">
+        <div class="grid gap-6 md:grid-cols-12 md:items-end">
+          <div class="md:col-span-7">
+            <p class="kicker">03 / Zo werkt het</p>
+            <h2 id="t-werkwijze" class="mt-5 text-[clamp(3rem,5vw+1rem,6rem)]">Van foto naar gelast werk.</h2>
+          </div>
+          <p class="max-w-md text-lg text-grijs md:col-span-5">Geen ingewikkelde offerteformulieren. Een foto of een paar maten is genoeg om te beginnen.</p>
+        </div>
+        <ol class="mt-14 grid gap-10 md:grid-cols-4 md:gap-6">
+          {stappen.map(([kop, tekst], i) => (
+            <li class="rijs relative border-t-2 border-ink pt-6" style={`--d:${i * 0.07}s`}>
+              <span class="absolute -top-[7px] left-0 h-3 w-3 rounded-full border-2 border-ink bg-boog"></span>
+              <span class="font-kop text-[4rem] font-[250] leading-none text-boog-tekst num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="mt-4 text-[1.8rem]">{kop}</h3>
+              <p class="mt-2 text-grijs">{tekst}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- Aanvragen: werkbon die zich invult terwijl u kiest, en via WhatsApp gaat. -->
+    <section id="aanvragen" class="donker relative isolate overflow-hidden bg-ink py-20 text-wit md:py-28" aria-labelledby="t-aanvragen">
+      <Image src={foto('us-snijden')} alt="" widths={[800, 1280]} sizes="100vw" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-[.18]" />
+      <div class="wrap grid gap-12 md:grid-cols-12">
+        <div class="md:col-span-6">
+          <p class="kicker">04 / Aanvragen</p>
+          <h2 id="t-aanvragen" class="mt-5 text-[clamp(3rem,5vw+1rem,6rem)]">Staalwerk aanvragen.</h2>
+          <p class="mt-5 max-w-lg text-lg text-[#c9d0d6]">Kies wat u zoekt, zet de maten erbij en stuur het via WhatsApp. Rechts ziet u de werkbon die DykeSteel van u krijgt.</p>
+          <form id="werkbon-form" class="mt-9 space-y-7" onsubmit="return false">
+            <fieldset>
+              <legend class="veld-label text-wit">1. Wat moet er gemaakt worden?</legend>
+              <div class="keus mt-2 text-ink">
+                {soorten.map((s, i) => <label><input type="radio" name="soort" value={s} checked={i === 0} /><span>{s}</span></label>)}
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend class="veld-label text-wit">2. Materiaal, als u het al weet</legend>
+              <div class="keus mt-2 text-ink">
+                {materialen.map((s, i) => <label><input type="radio" name="materiaal" value={s} checked={i === 3} /><span>{s}</span></label>)}
+              </div>
+            </fieldset>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div><label for="f-maten" class="veld-label">3. Maten</label><input id="f-maten" name="maten" class="veld" placeholder="Bijv. 120 x 80 cm" /></div>
+              <div><label for="f-plaats" class="veld-label">4. Plaats</label><input id="f-plaats" name="plaats" class="veld" placeholder="Bijv. Goes" autocomplete="address-level2" /></div>
+            </div>
+            <label class="flex cursor-pointer items-center gap-3 text-[.97rem]"><input type="checkbox" name="foto" class="h-5 w-5 accent-[#5cc8ff]" /> Ik stuur een foto of schets mee</label>
+          </form>
+        </div>
+        <div class="md:col-span-5 md:col-start-8">
+          <div class="sticky top-28 rotate-[.6deg] rounded bg-papier p-6 text-ink shadow-[0_40px_80px_-30px_#000] md:p-8" aria-live="polite">
+            <div class="flex items-start justify-between border-b-2 border-ink pb-4">
+              <div><span class="font-kop text-[2rem] font-[900] uppercase leading-none">Werkbon</span><span class="mt-1 block text-xs font-semibold uppercase tracking-[.2em] text-grijs">DykeSteel · Goes</span></div>
+              <span class="rounded-sm border-2 border-boog-tekst px-2 py-1 font-kop text-sm font-[800] uppercase tracking-[.1em] text-boog-tekst">Nieuw</span>
+            </div>
+            <dl class="mt-2 divide-y divide-dashed divide-[#0d101333] text-[.97rem]">
+              {[['Wat', 'soort', soorten[0]], ['Materiaal', 'materiaal', materialen[3]], ['Maten', 'maten', '-'], ['Plaats', 'plaats', '-'], ['Foto of schets', 'foto', 'Nee']].map(([k, id, v]) => (
+                <div class="flex justify-between gap-4 py-3"><dt class="text-grijs">{k}</dt><dd data-bon={id} class="text-right font-semibold">{v}</dd></div>
+              ))}
+            </dl>
+            <a id="werkbon-wa" href={waStandaard} data-demo target="_blank" rel="noopener" class="knop knop-ink mt-6 w-full"><Icoon naam="wa" /> Verstuur via WhatsApp</a>
+            <p class="mt-4 text-sm text-grijs">U ziet het bericht eerst zelf in WhatsApp. Liever praten? Bel <a href={site.telHref} class="link num text-ink">{site.tel}</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact. -->
+    <section id="contact" class="raster py-20 md:py-28" aria-labelledby="t-contact">
+      <div class="wrap grid gap-12 md:grid-cols-12 md:items-end">
+        <div class="md:col-span-6">
+          <p class="kicker">05 / Contact</p>
+          <h2 id="t-contact" class="mt-5 text-[clamp(3rem,5vw+1rem,6rem)]">Columbusweg 34, Goes.</h2>
+          <p class="mt-6 max-w-lg text-lg text-grijs">Er zijn geen vaste openingstijden. App of bel even, dan spreken we een tijd af om langs te komen.</p>
+        </div>
+        <div class="grid gap-px overflow-hidden rounded bg-lijn sm:grid-cols-2 md:col-span-6">
+          <div class="bg-wit p-6"><span class="kicker !text-grijs">Adres</span><p class="mt-3 text-lg font-semibold">{site.straat}<br />{site.postcode} {site.plaats}</p><a href={site.route} target="_blank" rel="noopener" class="link mt-3 inline-block text-[.95rem]">Route plannen</a></div>
+          <div class="bg-wit p-6"><span class="kicker !text-grijs">Bellen of appen</span><p class="mt-3 text-lg font-semibold num"><a href={site.telHref} class="no-underline">{site.tel}</a></p><a href={waStandaard} data-demo target="_blank" rel="noopener" class="link mt-3 inline-block text-[.95rem]">WhatsApp openen</a></div>
+          <div class="bg-wit p-6"><span class="kicker !text-grijs">Langskomen</span><p class="mt-3 text-lg font-semibold">Op afspraak</p></div>
+          <div class="bg-wit p-6"><span class="kicker !text-grijs">Google</span><p class="mt-3 flex items-center gap-2 text-lg font-semibold"><span class="num">{site.google.score}</span><span class="flex text-boog-tekst">{[1,2,3,4,5].map(() => <Icoon naam="ster" class="h-4 w-4" />)}</span></p><a href={site.google.url} target="_blank" rel="noopener" class="link mt-3 inline-block text-[.95rem]">Bekijk op Google</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Voet />
+  <script>
+    // Werkbon vult zich terwijl u kiest; de WhatsApp-link krijgt dezelfde tekst.
+    const form = document.getElementById('werkbon-form') as HTMLFormElement | null;
+    const wa = document.getElementById('werkbon-wa') as HTMLAnchorElement | null;
+    const zet = (id: string, v: string) => { const el = document.querySelector(`[data-bon="${id}"]`); if (el) el.textContent = v; };
+    const bij = () => {
+      if (!form) return;
+      const d = new FormData(form);
+      const v = { soort: String(d.get('soort') || ''), materiaal: String(d.get('materiaal') || ''), maten: String(d.get('maten') || '').trim() || '-', plaats: String(d.get('plaats') || '').trim() || '-', foto: d.get('foto') ? 'Ja, stuur ik mee' : 'Nee' };
+      Object.entries(v).forEach(([k, x]) => zet(k, x));
+      const tekst = `Hallo DykeSteel, ik heb een vraag.\n\nWat: ${v.soort}\nMateriaal: ${v.materiaal}\nMaten: ${v.maten}\nPlaats: ${v.plaats}${d.get('foto') ? '\n\nIk stuur een foto mee.' : ''}`;
+      if (wa) wa.href = `https://wa.me/31657965989?text=${encodeURIComponent(tekst)}`;
+    };
+    form?.addEventListener('input', bij); form?.addEventListener('change', bij);
+    // Klik op een werkkaart: de juiste soort staat alvast aangevinkt.
+    const naarSoort: Record<string, string> = { 'Trappen en trapbomen': 'Trap of trapboom', 'Frames en constructies': 'Frame of constructie', 'Rails en ophanging': 'Rails of ophanging', 'Laswerk op maat': 'Reparatie of laswerk' };
+    document.querySelectorAll<HTMLElement>('[data-soort]').forEach((a) => a.addEventListener('click', () => {
+      const s = naarSoort[a.dataset.soort || '']; const r = form?.querySelector<HTMLInputElement>(`input[name="soort"][value="${s}"]`);
+      if (r) { r.checked = true; bij(); }
+    }));
+  </script>
+</Base>

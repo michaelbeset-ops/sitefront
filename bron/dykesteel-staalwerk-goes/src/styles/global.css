@@ -1,0 +1,124 @@
+@import "tailwindcss";
+/* Big Shoulders Display voor koppen (smal en zwaar, als gestanste letters op een stalen plaat), Instrument Sans voor tekst. */
+@font-face { font-family: "Shoulders Var"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("../../node_modules/@fontsource-variable/big-shoulders-display/files/big-shoulders-display-latin-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Instrument Var"; font-style: normal; font-display: swap; font-weight: 400 700; font-stretch: 75% 100%; src: url("../../node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-standard-normal.woff2") format("woff2-variations"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  /* Staal en de werkplaats: koud grijs. Eén accent: het blauwe licht van de lasboog. */
+  --color-boog: #5cc8ff;
+  --color-boog-licht: #8fdaff;
+  --color-boog-tekst: #0a6496;
+  --color-ink: #0d1013;
+  --color-staal: #161b20;
+  --color-staal-2: #20272e;
+  --color-staal-3: #2c353e;
+  --color-papier: #eceeef;
+  --color-plaat: #dfe3e6;
+  --color-wit: #ffffff;
+  --color-grijs: #55606a;
+  --color-grijs-licht: #a3adb6;
+  --color-lijn: #0d10131f;
+  --color-lijn-licht: #ffffff1f;
+
+  --font-kop: "Shoulders Var", "Arial Narrow", Impact, sans-serif;
+  --font-sans: "Instrument Var", "Segoe UI", system-ui, sans-serif;
+
+  --text-xs: .8125rem;
+  --text-sm: .9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.375rem;
+
+  --radius-sm: 2px;
+  --radius: 4px;
+  --radius-full: 999px;
+  --ease-zacht: cubic-bezier(.22, .61, .36, 1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { background: var(--color-papier); color: var(--color-ink); font-family: var(--font-sans); font-size: var(--text-base); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-kop); font-weight: 850; line-height: .9; letter-spacing: -0.005em; text-transform: uppercase; text-wrap: balance; }
+  h3 { line-height: 1; font-weight: 800; letter-spacing: .005em; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-boog); color: var(--color-ink); }
+  :focus-visible { outline: 3px solid var(--color-boog); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; } }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 82rem; margin-inline: auto; padding-inline: 1.25rem; }
+  @media (min-width: 768px) { .wrap { padding-inline: 2.5rem; } }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Sectienummer als op een werktekening: "01 / Werk". */
+  .kicker { display: inline-flex; align-items: center; gap: .7rem; font-family: var(--font-kop); font-weight: 700; font-size: .95rem; letter-spacing: .16em; text-transform: uppercase; color: var(--color-boog-tekst); }
+  .kicker::before { content: ""; width: 1.6rem; height: 2px; background: currentColor; }
+  .donker .kicker { color: var(--color-boog); }
+
+  /* Maatlijn: lijn met eindstreepjes en een maat in het midden, zoals op een werktekening. */
+  .maat { position: relative; display: flex; align-items: center; gap: .75rem; font-family: var(--font-kop); font-weight: 600; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--color-grijs-licht); }
+  .maat::before, .maat::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .6; }
+  .maat > span { position: relative; }
+  .maat-streep { position: relative; }
+  .maat-streep::before, .maat-streep::after { content: ""; position: absolute; top: 50%; width: 1px; height: .9rem; background: currentColor; opacity: .6; transform: translateY(-50%); }
+  .maat-streep::before { left: 0; } .maat-streep::after { right: 0; }
+
+  .knop { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 3.25rem; padding: 0 1.45rem; border-radius: var(--radius); font-weight: 700; font-size: 1.0625rem; text-decoration: none; white-space: nowrap; cursor: pointer; border: 0; transition: background-color .25s var(--ease-zacht), color .25s var(--ease-zacht), box-shadow .25s var(--ease-zacht), transform .2s var(--ease-zacht); }
+  .knop:hover { transform: translateY(-1px); }
+  .knop:active { transform: translateY(1px); }
+  @media (max-width: 380px) { .knop { white-space: normal; text-align: center; padding: .6rem 1.1rem; } }
+  .knop svg { width: 1.2rem; height: 1.2rem; flex: none; }
+  .knop-boog { background: var(--color-boog); color: var(--color-ink); box-shadow: 0 0 0 0 #5cc8ff00; }
+  .knop-boog:hover { background: var(--color-boog-licht); box-shadow: 0 0 28px -4px #5cc8ffaa; }
+  .knop-ink { background: var(--color-ink); color: var(--color-wit); }
+  .knop-ink:hover { background: var(--color-staal-3); }
+  .knop-glas { background: #ffffff10; color: var(--color-wit); box-shadow: inset 0 0 0 1.5px #ffffff59; backdrop-filter: blur(6px); }
+  .knop-glas:hover { background: var(--color-wit); color: var(--color-ink); }
+  .knop-rand { box-shadow: inset 0 0 0 1.5px var(--color-ink); color: var(--color-ink); }
+  .knop-rand:hover { background: var(--color-ink); color: var(--color-wit); }
+  .knop-klein { min-height: 2.6rem; padding: 0 1rem; font-size: .9375rem; }
+
+  .link { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; text-decoration-color: var(--color-boog-tekst); transition: color .2s; }
+  .link:hover { color: var(--color-boog-tekst); }
+
+  /* Ruitjespapier van een werktekening, voor lichte vlakken. */
+  .raster { background-color: var(--color-papier); background-image: linear-gradient(#0d101309 1px, transparent 1px), linear-gradient(90deg, #0d101309 1px, transparent 1px); background-size: 28px 28px; }
+  /* Geborsteld staal, voor donkere vlakken. */
+  .geborsteld { background-color: var(--color-staal); background-image: repeating-linear-gradient(180deg, #ffffff05 0 1px, transparent 1px 3px), radial-gradient(120% 80% at 80% 0%, #2c353e 0%, #161b20 60%); }
+
+  /* Werkkaart: foto met donkere voet en hoekmarkeringen. */
+  .kaart { position: relative; display: block; overflow: hidden; border-radius: var(--radius); background: var(--color-ink); color: var(--color-wit); text-decoration: none; isolation: isolate; }
+  .kaart img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease-zacht), filter .6s; filter: saturate(.85); }
+  .kaart::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #0d101300 30%, #0d101399 60%, #0d1013f0 100%); z-index: 0; }
+  .kaart:hover img { transform: scale(1.04); filter: saturate(1); }
+  .hoeken { position: absolute; inset: .9rem; z-index: 1; pointer-events: none; background:
+    linear-gradient(var(--color-boog), var(--color-boog)) top left / 14px 2px no-repeat, linear-gradient(var(--color-boog), var(--color-boog)) top left / 2px 14px no-repeat,
+    linear-gradient(var(--color-boog), var(--color-boog)) top right / 14px 2px no-repeat, linear-gradient(var(--color-boog), var(--color-boog)) top right / 2px 14px no-repeat;
+    opacity: 0; transition: opacity .3s; }
+  .kaart:hover .hoeken { opacity: 1; }
+  .kaart .pijl { transition: transform .3s var(--ease-zacht), background-color .3s; }
+  .kaart:hover .pijl { transform: translateX(3px); background: var(--color-boog); color: var(--color-ink); }
+
+  .veld { display: block; width: 100%; min-height: 3.1rem; padding: .7rem .9rem; border-radius: var(--radius); border: 1.5px solid #0d101333; background: var(--color-wit); color: var(--color-ink); font: inherit; transition: border-color .2s; }
+  .veld:focus { border-color: var(--color-ink); outline: none; box-shadow: 0 0 0 3px #5cc8ff66; }
+  .veld-label { display: block; font-weight: 650; font-size: .9375rem; margin-bottom: .35rem; }
+  .keus { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .keus label { cursor: pointer; }
+  .keus input { position: absolute; opacity: 0; pointer-events: none; }
+  .keus span { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: var(--radius); background: var(--color-wit); box-shadow: inset 0 0 0 1.5px #0d101326; font-weight: 600; font-size: .95rem; transition: all .2s; }
+  .keus input:checked + span { background: var(--color-ink); color: var(--color-wit); box-shadow: inset 0 0 0 1.5px var(--color-ink), inset 0 -3px 0 var(--color-boog); }
+  .donker .keus input:checked + span { background: var(--color-boog); color: var(--color-ink); box-shadow: inset 0 0 0 1.5px var(--color-boog); }
+  .keus input:focus-visible + span { outline: 3px solid var(--color-boog); outline-offset: 2px; }
+
+  .js .rijs { opacity: 0; transform: translateY(16px); transition: opacity .8s var(--ease-zacht), transform .9s var(--ease-zacht); transition-delay: var(--d, 0s); }
+  .js .rijs.in { opacity: 1; transform: none; }
+
+  /* Vonk-gloed achter de hero-kop, heel subtiel. */
+  .gloed { position: absolute; width: 38rem; height: 38rem; border-radius: 50%; background: radial-gradient(circle, #5cc8ff26 0%, #5cc8ff00 65%); pointer-events: none; }
+}
