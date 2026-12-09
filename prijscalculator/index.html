@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prijscalculator | Sitefront</title>
+<style>
+  :root { --navy:#0b1d3a; --navy-2:#132b52; --blauw:#2f6fed; --blauw-licht:#e8f0ff; --tekst:#0f172a; --grijs:#5b6475; --lijn:#e3e7ee; --bg:#f4f6f9; --wit:#fff; --groen:#0f8a5f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, -apple-system, Calibri, sans-serif; background:var(--bg); color:var(--tekst); font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased; }
+  .kop { background:var(--navy); color:#fff; padding:18px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .merk { font-weight:800; font-size:20px; letter-spacing:.2px; } .merk span { color:#8fb3ff; font-weight:600; }
+  .kop .acties { display:flex; gap:8px; flex-wrap:wrap; }
+  button { font:inherit; cursor:pointer; }
+  .knop { border:0; border-radius:10px; padding:10px 16px; font-weight:650; background:#ffffff1a; color:#fff; }
+  .knop:hover { background:#ffffff2e; }
+  .knop.vol { background:var(--blauw); } .knop.vol:hover { background:#255fd6; }
+  .knop.licht { background:var(--wit); color:var(--tekst); border:1px solid var(--lijn); } .knop.licht:hover { border-color:#b9c2d0; }
+  main { max-width:1180px; margin:0 auto; padding:24px 20px 60px; display:grid; gap:24px; grid-template-columns: 1fr; }
+  @media (min-width: 960px) { main { grid-template-columns: minmax(0,1fr) 380px; align-items:start; } .samen { position:sticky; top:20px; } }
+  .kaart { background:var(--wit); border:1px solid var(--lijn); border-radius:16px; padding:22px; }
+  h1 { font-size:26px; margin:0 0 4px; } h2 { font-size:18px; margin:0 0 14px; }
+  .sub { color:var(--grijs); margin:0; }
+  .velden { display:grid; gap:12px; grid-template-columns: 1fr 1fr; margin-top:18px; }
+  @media (max-width:560px) { .velden { grid-template-columns:1fr; } }
+  label.l { display:block; font-size:13px; font-weight:650; color:var(--grijs); margin-bottom:4px; }
+  input[type=text], input[type=number], input[type=date] { width:100%; font:inherit; padding:10px 12px; border:1px solid var(--lijn); border-radius:10px; background:#fff; color:var(--tekst); }
+  input:focus { outline:3px solid #2f6fed40; border-color:var(--blauw); }
+  .groep { margin-top:22px; } .groep-titel { font-size:13px; font-weight:750; text-transform:uppercase; letter-spacing:.8px; color:var(--grijs); margin:0 0 10px; }
+  .optie { display:grid; grid-template-columns: 28px 1fr auto; gap:12px; align-items:center; padding:14px 14px; border:1px solid var(--lijn); border-radius:12px; margin-bottom:8px; background:#fff; transition: border-color .15s, background .15s; cursor:pointer; }
+  .optie:hover { border-color:#b9c2d0; }
+  .optie.aan { border-color:var(--blauw); background:var(--blauw-licht); }
+  .optie.vast { cursor:default; }
+  .vink { width:22px; height:22px; border-radius:6px; border:2px solid #b9c2d0; display:grid; place-items:center; background:#fff; }
+  .optie.aan .vink { background:var(--blauw); border-color:var(--blauw); }
+  .optie.aan .vink::after { content:""; width:6px; height:11px; border:solid #fff; border-width:0 2.5px 2.5px 0; transform:rotate(45deg) translate(-1px,-1px); }
+  .naam { font-weight:650; } .uitleg { color:var(--grijs); font-size:14px; }
+  .prijs { text-align:right; font-weight:700; white-space:nowrap; font-variant-numeric: tabular-nums; }
+  .prijs small { display:block; font-weight:500; color:var(--grijs); font-size:13px; }
+  .aantal { display:flex; align-items:center; gap:6px; margin-top:6px; }
+  .aantal button { width:30px; height:30px; border-radius:8px; border:1px solid var(--lijn); background:#fff; font-weight:700; }
+  .aantal span { min-width:22px; text-align:center; font-weight:700; }
+  .bewerk input { width:96px; padding:6px 8px; text-align:right; }
+  .bewerk .prijsvelden { display:flex; flex-direction:column; gap:4px; align-items:flex-end; }
+  .bewerk .prijsvelden label { font-size:12px; color:var(--grijs); display:flex; align-items:center; gap:6px; }
+  .eigen { display:grid; grid-template-columns: 1fr 110px 110px 36px; gap:8px; margin-bottom:8px; align-items:center; }
+  @media (max-width:560px) { .eigen { grid-template-columns: 1fr 1fr; } .eigen .weg { grid-column: span 2; width:100%; } }
+  .weg { border:1px solid var(--lijn); background:#fff; border-radius:10px; height:42px; color:#b42318; font-weight:700; }
+  .toevoegen { margin-top:4px; }
+  .samen { background:var(--navy); color:#fff; border:0; }
+  .samen h2 { color:#fff; }
+  .regel { display:flex; justify-content:space-between; gap:12px; padding:7px 0; border-bottom:1px solid #ffffff1f; font-size:15px; }
+  .regel span:last-child { font-variant-numeric: tabular-nums; white-space:nowrap; }
+  .regel.dim { color:#b8c4da; }
+  .totaal { margin-top:14px; padding:16px; border-radius:12px; background:var(--navy-2); }
+  .totaal .groot { font-size:34px; font-weight:800; letter-spacing:-.5px; font-variant-numeric: tabular-nums; line-height:1.1; }
+  .totaal .label { font-size:13px; color:#b8c4da; text-transform:uppercase; letter-spacing:.8px; font-weight:700; }
+  .totaal + .totaal { margin-top:10px; }
+  .klein { font-size:13px; color:#b8c4da; margin-top:4px; }
+  .samen .knop { width:100%; margin-top:10px; padding:12px; }
+  .melding { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--tekst); color:#fff; padding:12px 18px; border-radius:10px; opacity:0; transition:opacity .2s; pointer-events:none; }
+  .melding.zicht { opacity:1; }
+  .leeg { color:#b8c4da; font-size:14px; padding:6px 0; }
+  .bewerkbalk { display:none; background:#fff7e6; border:1px solid #f5d48a; border-radius:12px; padding:12px 14px; margin-top:16px; font-size:14px; }
+  body.bewerken .bewerkbalk { display:block; }
+  .alleen-print { display:none; }
+  @media print {
+    body { background:#fff; } .kop, .bewerkbalk, .toevoegen, .weg, .samen .knop, .groep.uit, .optie:not(.aan), .aantal button { display:none !important; }
+    main { display:block; padding:0; } .kaart { border:0; padding:0 0 12px; } .samen { background:#fff; color:var(--tekst); } .samen h2 { color:var(--tekst); }
+    .regel { border-color:var(--lijn); } .regel.dim, .klein, .totaal .label { color:var(--grijs); } .totaal { background:var(--bg); }
+    .alleen-print { display:block; margin-bottom:16px; }
+  }
+</style>
+</head>
+<body>
+<header class="kop">
+  <div class="merk">Sitefront <span>prijscalculator</span></div>
+  <div class="acties">
+    <button class="knop" id="b-bewerk" type="button">Prijzen aanpassen</button>
+    <button class="knop" id="b-nieuw" type="button">Nieuwe klant</button>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="kaart">
+      <div class="alleen-print"><strong>Sitefront</strong> · Michael Beset · 06 16220433 · info@sitefront.nl · KvK 42057398</div>
+      <h1 id="titel">Prijsopgave</h1>
+      <p class="sub">Vink aan wat de klant wil. Het totaal staat rechts (op mobiel onderaan).</p>
+      <div class="velden">
+        <div><label class="l" for="klant">Klant / bedrijf</label><input type="text" id="klant" placeholder="Bijv. DykeSteel"></div>
+        <div><label class="l" for="datum">Datum</label><input type="date" id="datum"></div>
+      </div>
+      <div class="bewerkbalk"><strong>Prijzen aanpassen staat aan.</strong> Pas bedragen aan (ex btw). Ze worden in deze browser bewaard. Klik nog een keer op "Prijzen aanpassen" om klaar te zijn.</div>
+
+      <div class="groep"><p class="groep-titel">Website</p><div id="g-website"></div></div>
+      <div class="groep"><p class="groep-titel">Uitbreidingen</p><div id="g-extra"></div></div>
+      <div class="groep"><p class="groep-titel">Abonnement</p><div id="g-abo"></div></div>
+
+      <div class="groep">
+        <p class="groep-titel">Eigen regels</p>
+        <div id="eigen"></div>
+        <button class="knop licht toevoegen" id="b-regel" type="button">+ Regel toevoegen</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="kaart samen" aria-live="polite">
+    <h2>Overzicht</h2>
+    <div id="regels"></div>
+    <div class="totaal">
+      <div class="label">Eenmalig</div>
+      <div class="groot" id="t-een">€ 0</div>
+      <div class="klein" id="t-een-sub">ex btw</div>
+    </div>
+    <div class="totaal">
+      <div class="label">Per maand</div>
+      <div class="groot" id="t-maand">€ 0</div>
+      <div class="klein" id="t-maand-sub">ex btw</div>
+    </div>
+    <div id="extra-info" class="klein" style="margin-top:12px"></div>
+    <button class="knop vol" id="b-kopieer" type="button">Kopieer als tekst (voor WhatsApp of mail)</button>
+    <button class="knop" id="b-print" type="button">Print of bewaar als PDF</button>
+  </aside>
+</main>
+<div class="melding" id="melding"></div>
+
+<script>
+// Standaardprijzen (ex btw), uit Michaels eigen prijzen van 2026. Aan te passen via "Prijzen aanpassen".
+const STANDAARD = [
+  { id:'website', groep:'website', naam:'Website op maat', uitleg:'Ontwerp, bouw, teksten en SEO, mobielvriendelijk', een:999, maand:0, vast:true, aan:true },
+  { id:'webshop', groep:'website', naam:'Webshop erbij', uitleg:'Klant beheert producten zelf (Shopify-abonnement betaalt de klant zelf)', een:1000, maand:0 },
+  { id:'reserveren', groep:'extra', naam:'Reserveringssysteem', uitleg:'Online reserveren, met bevestigingsmails', een:150, maand:10 },
+  { id:'chatbot', groep:'extra', naam:'AI-chatbot', uitleg:'Beantwoordt vragen op de site, ook buiten werktijd', een:250, maand:15 },
+  { id:'mailing', groep:'extra', naam:'E-mailmarketing', uitleg:'Nieuwsbrieven en adressen bewaren', een:0, maand:15 },
+  { id:'abo', groep:'abo', naam:'Hosting, onderhoud en SEO', uitleg:'Hosting, updates, beveiliging, back-ups, SEO en 30 min aanpassingen per maand. Looptijd 12 maanden.', een:0, maand:40, aan:true },
+  { id:'jaar', groep:'abo', naam:'Jaar vooruit betalen', uitleg:'12 maanden in één keer, 2 maanden gratis', een:0, maand:0, korting:true },
+];
+const BTW = 0.21;
+const opslag = { lees(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } }, zet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+
+let prijzen = opslag.lees('sf-prijzen', null);
+let opties = STANDAARD.map(o => ({ ...o, ...(prijzen && prijzen[o.id] ? prijzen[o.id] : {}), aan: !!o.aan, aantal: 1 }));
+let eigen = [];
+let bewerken = false;
+
+const eur = (n) => '€ ' + n.toLocaleString('nl-NL', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const $ = (s) => document.querySelector(s);
+
+function tekenOpties() {
+  for (const g of ['website','extra','abo']) {
+    const box = $('#g-' + g); box.innerHTML = '';
+    for (const o of opties.filter(x => x.groep === g)) {
+      const el = document.createElement('div');
+      el.className = 'optie' + (o.aan ? ' aan' : '') + (o.vast ? ' vast' : '') + (bewerken ? ' bewerk' : '');
+      let prijsHtml;
+      if (bewerken && !o.korting) {
+        prijsHtml = `<div class="prijsvelden"><label>eenmalig <input type="number" min="0" step="1" data-veld="een" value="${o.een}"></label><label>p/m <input type="number" min="0" step="1" data-veld="maand" value="${o.maand}"></label></div>`;
+      } else if (o.korting) {
+        prijsHtml = `<div class="prijs" style="color:var(--groen)">2 mnd gratis</div>`;
+      } else {
+        const delen = [];
+        if (o.een) delen.push(eur(o.een * o.aantal));
+        if (o.maand) delen.push((o.een ? '+ ' : '') + eur(o.maand * o.aantal) + ' p/m');
+        prijsHtml = `<div class="prijs">${delen[0] || eur(0)}${delen[1] ? `<small>${delen[1]}</small>` : ''}</div>`;
+      }
+      el.innerHTML = `<div class="vink" aria-hidden="true"></div><div><div class="naam">${o.naam}</div><div class="uitleg">${o.uitleg}</div></div>${prijsHtml}`;
+      el.setAttribute('role','checkbox'); el.setAttribute('aria-checked', o.aan); el.tabIndex = 0;
+      const wissel = (e) => {
+        if (e.target.closest('input')) return;
+        if (o.vast) return;
+        if (o.korting && !opties.find(x => x.id === 'abo').aan) { melding('Zet eerst het abonnement aan.'); return; }
+        o.aan = !o.aan; render();
+      };
+      el.addEventListener('click', wissel);
+      el.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); wissel(e); } });
+      el.querySelectorAll('input[data-veld]').forEach(inp => inp.addEventListener('input', () => {
+        o[inp.dataset.veld] = Math.max(0, Number(inp.value) || 0);
+        const p = opslag.lees('sf-prijzen', {}); p[o.id] = { een: o.een, maand: o.maand }; opslag.zet('sf-prijzen', p);
+        rekenen();
+      }));
+      box.appendChild(el);
+    }
+  }
+}
+
+function tekenEigen() {
+  const box = $('#eigen'); box.innerHTML = '';
+  eigen.forEach((r, i) => {
+    const el = document.createElement('div'); el.className = 'eigen';
+    el.innerHTML = `<input type="text" placeholder="Omschrijving, bijv. extra pagina's" value="${r.naam.replace(/"/g,'&quot;')}" data-k="naam" aria-label="Omschrijving">
+      <input type="number" min="0" step="1" placeholder="Eenmalig €" value="${r.een || ''}" data-k="een" aria-label="Eenmalig bedrag">
+      <input type="number" min="0" step="1" placeholder="Per maand €" value="${r.maand || ''}" data-k="maand" aria-label="Bedrag per maand">
+      <button class="weg" type="button" aria-label="Regel verwijderen">×</button>`;
+    el.querySelectorAll('input').forEach(inp => inp.addEventListener('input', () => { r[inp.dataset.k] = inp.dataset.k === 'naam' ? inp.value : Math.max(0, Number(inp.value) || 0); rekenen(); }));
+    el.querySelector('.weg').addEventListener('click', () => { eigen.splice(i, 1); render(); });
+    box.appendChild(el);
+  });
+}
+
+function bereken() {
+  const actief = opties.filter(o => o.aan && !o.korting);
+  const rijen = [...actief.map(o => ({ naam: o.naam, een: o.een * o.aantal, maand: o.maand * o.aantal })), ...eigen.filter(r => r.naam || r.een || r.maand).map(r => ({ naam: r.naam || 'Eigen regel', een: r.een || 0, maand: r.maand || 0 }))];
+  const een = rijen.reduce((s, r) => s + r.een, 0);
+  const maand = rijen.reduce((s, r) => s + r.maand, 0);
+  const jaar = opties.find(o => o.id === 'jaar').aan && opties.find(o => o.id === 'abo').aan;
+  return { rijen, een, maand, jaar, jaarBedrag: maand * 10 };
+}
+
+function rekenen() {
+  const b = bereken();
+  const box = $('#regels');
+  box.innerHTML = b.rijen.length ? b.rijen.map(r => `<div class="regel"><span>${r.naam}</span><span>${[r.een ? eur(r.een) : '', r.maand ? eur(r.maand) + ' p/m' : ''].filter(Boolean).join(' + ') || eur(0)}</span></div>`).join('') : '<div class="leeg">Nog niets gekozen.</div>';
+  $('#t-een').textContent = eur(b.een);
+  $('#t-een-sub').textContent = `ex btw · ${eur(Math.round(b.een * (1 + BTW) * 100) / 100)} inc btw · aanbetaling 50%: ${eur(Math.round(b.een / 2 * 100) / 100)}`;
+  $('#t-maand').textContent = eur(b.maand);
+  $('#t-maand-sub').textContent = `ex btw · ${eur(Math.round(b.maand * (1 + BTW) * 100) / 100)} inc btw`;
+  $('#extra-info').innerHTML = b.maand ? (b.jaar
+    ? `Jaar vooruit: <strong>${eur(b.jaarBedrag)}</strong> ex btw voor 12 maanden (2 maanden gratis, bespaart ${eur(b.maand * 2)}).`
+    : `Eerste jaar totaal: <strong>${eur(b.een + b.maand * 12)}</strong> ex btw.`) : '';
+  const k = $('#klant').value.trim();
+  $('#titel').textContent = k ? `Prijsopgave ${k}` : 'Prijsopgave';
+  document.title = (k ? `Prijsopgave ${k}` : 'Prijscalculator') + ' | Sitefront';
+}
+
+function render() { tekenOpties(); tekenEigen(); rekenen(); }
+
+function tekst() {
+  const b = bereken(); const k = $('#klant').value.trim();
+  const d = $('#datum').value ? new Date($('#datum').value).toLocaleDateString('nl-NL') : '';
+  const l = [];
+  l.push(`Prijsopgave${k ? ' ' + k : ''}${d ? ' (' + d + ')' : ''}`, '');
+  b.rijen.forEach(r => l.push(`- ${r.naam}: ${[r.een ? eur(r.een) : '', r.maand ? eur(r.maand) + ' per maand' : ''].filter(Boolean).join(' + ')}`));
+  l.push('', `Eenmalig ${eur(b.een)} ex btw (${eur(Math.round(b.een * 1.21 * 100) / 100)} inc btw)`);
+  if (b.maand) l.push(b.jaar ? `Abonnement ${eur(b.jaarBedrag)} ex btw per jaar vooruit (2 maanden gratis)` : `Per maand ${eur(b.maand)} ex btw (${eur(Math.round(b.maand * 1.21 * 100) / 100)} inc btw), looptijd 12 maanden`);
+  l.push('', 'Aanbetaling 50% bij akkoord, rest bij oplevering.', '', 'Michael Beset', 'Sitefront | sitefront.nl');
+  return l.join('\n');
+}
+
+function melding(t) { const m = $('#melding'); m.textContent = t; m.classList.add('zicht'); clearTimeout(melding.t); melding.t = setTimeout(() => m.classList.remove('zicht'), 2200); }
+
+$('#b-kopieer').addEventListener('click', async () => {
+  const t = tekst();
+  try { await navigator.clipboard.writeText(t); melding('Gekopieerd'); }
+  catch { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); melding('Gekopieerd'); } catch { melding('Kopiëren lukte niet'); } ta.remove(); }
+});
+$('#b-print').addEventListener('click', () => window.print());
+$('#b-regel').addEventListener('click', () => { eigen.push({ naam: '', een: 0, maand: 0 }); render(); $('#eigen').lastElementChild?.querySelector('input')?.focus(); });
+$('#b-bewerk').addEventListener('click', () => { bewerken = !bewerken; document.body.classList.toggle('bewerken', bewerken); $('#b-bewerk').textContent = bewerken ? 'Klaar met aanpassen' : 'Prijzen aanpassen'; render(); });
+$('#b-nieuw').addEventListener('click', () => { opties.forEach(o => { o.aan = !!STANDAARD.find(s => s.id === o.id).aan; o.aantal = 1; }); eigen = []; $('#klant').value = ''; $('#datum').valueAsDate = new Date(); render(); melding('Leeg gemaakt'); });
+$('#klant').addEventListener('input', rekenen);
+$('#datum').valueAsDate = new Date();
+render();
+</script>
+</body>
+</html>
