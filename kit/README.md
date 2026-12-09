@@ -51,6 +51,8 @@ Geen formulier: een demo verstuurt niets.
 - `kleuren.accent`: de merkkleur, het liefst uit hun logo of pand. `kleuren.donker`: bijna-zwart voor tekst.
   `kleuren.licht` (optioneel) is de achtergrond van "Over ons"; standaard een neutraal lichtgrijs.
 - Eigen foto's van het bedrijf maken het grootste verschil.
+- Geen of te weinig eigen foto's (ook voor de hero): gebruik passende stock van Unsplash of Pexels
+  (fotoregel 09-12 in sitefront-leads/docs/handboek/HANDBOEK.md). Nooit een bijschrift of alt alsof stock van hen is.
 
 bouw.mjs controleert het contrast en maakt zelf een donkerdere tekstvariant van de accentkleur als dat
 nodig is. Is de kleur onbruikbaar, dan stopt de build met uitleg.
