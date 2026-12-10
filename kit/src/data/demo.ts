@@ -21,6 +21,8 @@ export interface Demo {
   reviews?: Review[];
   reviewsTitel?: string;
   tijden: Tijd[]; tijdenNotitie?: string;
+  // Geen betrouwbare weektijden? Zet hier de zin die dan getoond wordt (bv. "Bel of app voor de openingstijden."); tijden mag dan leeg.
+  tijdenOnbekend?: string;
   contact?: { titel?: string; tekst?: string };
 }
 export const d = ruw as unknown as Demo;
@@ -47,8 +49,9 @@ export const route = `https://www.google.com/maps/dir/?api=1&destination=${encod
 export const KORT = ['Zo', 'Ma', 'Di', 'Wo', 'Do', 'Vr', 'Za'];
 const DAGEN = ['Zondag', 'Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag'];
 // Maandag bovenaan, zoals mensen een week lezen.
-export const tijden = [1, 2, 3, 4, 5, 6, 0].map((n) => {
-  const t = d.tijden.find((x) => x.dag === n);
+export const tijdenOnbekend = d.tijdenOnbekend || '';
+export const tijden = tijdenOnbekend ? [] : [1, 2, 3, 4, 5, 6, 0].map((n) => {
+  const t = (d.tijden || []).find((x) => x.dag === n);
   return { dag: n, naam: DAGEN[n], open: t?.open || '' };
 });
 

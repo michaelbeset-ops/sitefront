@@ -71,7 +71,7 @@ Optioneel:
 - `over.stappen` (titel, tekst), `over.stappenTitel`
 - `reviews` (tekst, naam, wanneer, `sterren` alleen als je ze op Google zag), `reviewsTitel`
 - `uitgelicht` (foto, alt, `review`: welke review, standaard de eerste). Gebruik een foto die nog niet elders staat.
-- `bezoek` (titel, tekst, foto van het pand, alt, label), `tijdenNotitie`
+- `bezoek` (titel, tekst, foto van het pand, alt, label), `tijdenNotitie`, `tijdenOnbekend` (zin zoals "Bel of app voor de openingstijden." als de weektijden niet bekend zijn; `tijden` mag dan leeg en er komt geen "vandaag open")
 - `afsluiter` (titel, tekst): de vraag van hun klant
 
 Koppen schrijf je zelf per zaak, concreet en in hun woorden. Geen "Welkom bij", "Onze diensten" of
