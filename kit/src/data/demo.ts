@@ -10,7 +10,7 @@ export interface Demo {
   tel: string; whatsapp?: string; mail?: string; kvk?: string; logo?: string;
   stijl: string; werkgebied?: string; kleuren: { accent: string; donker: string; licht?: string };
   google?: { score: string; aantal: number; url?: string };
-  hero: { foto: string; alt: string; kicker?: string; titel: string; intro: string; focus?: string };
+  hero: { foto: string; alt: string; kicker?: string; titel: string; intro: string; focus?: string; accent?: string };
   punten?: string[];
   cta?: { tekst?: string; whatsappBericht?: string };
   diensten: { titel: string; intro?: string; items: Dienst[]; alles?: string[] };

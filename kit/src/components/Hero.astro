@@ -1,45 +1,41 @@
 ---
-// Hero vult het hele scherm (vaste Sitefront-regel: altijd een foto). De zwevende navigatie ligt eroverheen.
-// Linksonder de belofte, rechtsonder een witte kaart met wat iemand meteen wil weten: open, reviews, nummer.
+// Hero zoals de eerdere Sitefront-demo's (Michael 10-12): de foto loopt van rand tot rand, de navigatie ligt er
+// doorzichtig overheen, links een kleine regel in hoofdletters, een grote kop met een accentstreep eronder,
+// de intro en twee knoppen. Onderin een dunne strook met adres, Google-score en openingstijd van vandaag.
+// Vaste regel blijft: altijd een foto, fullscreen.
 import Foto from './Foto.astro';
-import Sterren from './Sterren.astro';
 import Icoon from './Icoon.astro';
-import { d, url, wa, telHref, straatnaam } from '../data/demo';
+import { d, url, wa, telHref, adres, route } from '../data/demo';
 const h = d.hero;
-const regel = h.kicker || `${d.branche} aan de ${straatnaam}, ${d.plaats}`;
+const regel = h.kicker || [d.branche, d.straat, d.plaats].filter(Boolean).join(' · ');
+// Optioneel: hero.accent = een woord of stukje uit de titel dat in de accentkleur komt (zoals "MAAT" bij DykeSteel).
+const delen = h.accent && h.titel.includes(h.accent) ? h.titel.split(h.accent) : null;
 ---
-<section class="paneel relative isolate flex min-h-[calc(100svh-3.25rem-0.5rem)] flex-col justify-end text-wit md:min-h-[calc(100svh-2.25rem-0.75rem)]">
-  <div class="absolute inset-0 -z-10 bg-donker">
+<section class="relative isolate flex min-h-[calc(100svh-3.25rem)] flex-col bg-donker text-wit md:min-h-[calc(100svh-2.25rem)]">
+  <div class="absolute inset-0 -z-10">
     <Foto src={h.foto} alt={h.alt} hero sizes="100vw" style={`object-position:${h.focus || '50% 50%'}`} />
   </div>
-  <!-- Twee lagen: bovenin licht donker zodat de navigatie loskomt, onderin stevig voor de tekst. -->
-  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(to_top,color-mix(in_srgb,var(--color-donker)_88%,transparent)_0%,color-mix(in_srgb,var(--color-donker)_55%,transparent)_38%,transparent_70%),linear-gradient(to_bottom,color-mix(in_srgb,var(--color-donker)_35%,transparent),transparent_22%)]"></div>
-  <div class="wrap grid gap-8 pb-28 pt-32 md:pb-14 lg:grid-cols-12 lg:items-end lg:gap-12 lg:pb-16">
-    <div class="lg:col-span-8">
-      <p class="inline-flex items-center gap-2 rounded-pill bg-wit/15 px-3.5 py-1.5 text-sm font-medium text-wit ring-1 ring-wit/20 backdrop-blur-md"><span aria-hidden="true" class="size-2 rounded-pill bg-accent"></span>{regel}</p>
-      <h1 class="mt-5 max-w-[14ch]" style="font-size:calc(var(--text-4xl) * var(--kop-schaal))">{h.titel}</h1>
-      <p class="mt-5 max-w-xl text-lg text-wit/90 lg:text-xl">{h.intro}</p>
-      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-        {wa ? <a href={wa} class="btn btn-accent"><Icoon naam="wa" />{d.cta?.tekst || 'Stuur een WhatsApp'}</a>
-            : <a href={telHref} class="btn btn-accent"><Icoon naam="tel" />{d.cta?.tekst || `Bel ${d.tel}`}</a>}
-        <a href={url('#aanbod')} class="pijl-link text-wit">Bekijk wat we doen <Icoon naam="pijl" class="size-4" /></a>
-      </div>
-      <!-- Telefoon: de feiten als twee regels onder de knoppen (de kaart past daar niet mooi). -->
-      <ul class="mt-8 space-y-2 text-sm text-wit/90 lg:hidden">
-        <li class="flex items-center gap-2"><Icoon naam="klok" class="size-4 opacity-80" /><span data-vandaag>Bekijk de openingstijden</span></li>
-        {d.google && <li class="flex items-center gap-2"><Sterren score={d.google.score} /> <strong class="tabular-nums">{d.google.score}</strong> uit {d.google.aantal} reviews op Google</li>}
-      </ul>
+  <!-- Links donker voor de tekst, rechts de foto zichtbaar; bovenin iets donkerder voor de navigatie. -->
+  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(to_right,color-mix(in_srgb,var(--color-donker)_86%,transparent)_0%,color-mix(in_srgb,var(--color-donker)_62%,transparent)_45%,color-mix(in_srgb,var(--color-donker)_22%,transparent)_100%),linear-gradient(to_bottom,color-mix(in_srgb,var(--color-donker)_45%,transparent),transparent_25%,transparent_65%,color-mix(in_srgb,var(--color-donker)_70%,transparent))]"></div>
+  <div class="wrap flex flex-1 flex-col justify-end pb-10 pt-28 md:pb-12 lg:justify-center lg:pt-32">
+    <p class="text-[0.7rem] font-bold uppercase tracking-[0.22em] text-wit/85 sm:text-xs">{regel}</p>
+    <h1 class="mt-4 max-w-[13ch]" style="font-size:calc(var(--text-4xl) * var(--kop-schaal) * 1.12)">
+      {delen ? <>{delen[0]}<span class="text-accent">{h.accent}</span>{delen.slice(1).join(h.accent)}</> : h.titel}
+    </h1>
+    <span aria-hidden="true" class="mt-7 block h-1 w-20 rounded-full bg-accent sm:w-24"></span>
+    <p class="mt-6 max-w-xl text-lg text-wit/90 lg:text-xl">{h.intro}</p>
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      {wa ? <a href={wa} class="btn btn-accent"><Icoon naam="wa" />{d.cta?.tekst || 'Stuur een WhatsApp'}<Icoon naam="pijl" class="size-4" /></a>
+          : <a href={telHref} class="btn btn-accent"><Icoon naam="tel" />{d.cta?.tekst || 'Bel direct'}<Icoon naam="pijl" class="size-4" /></a>}
+      <a href={telHref} class="btn text-wit ring-1 ring-wit/55 hover:bg-wit/10"><Icoon naam="tel" class="size-4" /><span class="tabular-nums">{d.tel}</span></a>
     </div>
-    <div class="kaart hidden bg-wit p-6 text-donker shadow-zacht lg:col-span-4 lg:block lg:max-w-sm lg:justify-self-end">
-      <p class="flex items-center gap-2 text-sm"><Icoon naam="klok" class="size-4 text-accent-op-wit" /><span data-vandaag>Bekijk de openingstijden</span></p>
-      {d.google && (
-        <a href={d.google.url || url('#reviews')} {...(d.google.url ? { target: '_blank', rel: 'noopener' } : {})} class="mt-4 flex items-center gap-3 border-t border-donker/10 pt-4 no-underline hover:underline">
-          <span class="text-3xl leading-none" style="font-family:var(--font-display);font-weight:var(--kop-gewicht)">{d.google.score}</span>
-          <span class="text-sm leading-snug"><Sterren score={d.google.score} /><br />{d.google.aantal} reviews op Google</span>
-        </a>
-      )}
-      <a href={telHref} class="mt-4 flex items-center justify-between border-t border-donker/10 pt-4 text-xl no-underline hover:underline" style="font-family:var(--font-display);font-weight:var(--kop-gewicht)"><span class="tabular-nums">{d.tel}</span><span class="rondje bg-accent text-accent-tekst"><Icoon naam="tel" class="size-4" /></span></a>
-    </div>
+  </div>
+  <div class="wrap">
+    <ul class="flex flex-wrap items-center gap-x-8 gap-y-2.5 border-t border-wit/20 py-5 text-sm text-wit/85">
+      <li><a href={route} target="_blank" rel="noopener" class="flex items-center gap-2 no-underline hover:underline"><Icoon naam="pin" class="size-4" />{adres}</a></li>
+      {d.google && <li><a href={d.google.url || url('#reviews')} {...(d.google.url ? { target: '_blank', rel: 'noopener' } : {})} class="flex items-center gap-2 no-underline hover:underline"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 text-accent" fill="currentColor"><path d="m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9Z"/></svg><span class="tabular-nums">{String(d.google.score).replace('.', ',')}</span> op Google <span class="text-wit/60">({d.google.aantal} reviews)</span></a></li>}
+      <li class="flex items-center gap-2"><Icoon naam="klok" class="size-4" /><span data-vandaag>Bekijk de openingstijden</span></li>
+    </ul>
   </div>
 </section>
 {d.punten?.length ? (

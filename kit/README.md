@@ -78,3 +78,10 @@ Koppen schrijf je zelf per zaak, concreet en in hun woorden. Geen "Welkom bij", 
 "Wat klanten zeggen". Verzin geen feiten, cijfers of reviews.
 
 Zie `demos/voorbeeld/demo.json` voor een volledig ingevuld voorbeeld.
+
+## Hero (Michael 10-12)
+De hero is weer zoals de eerdere demo's: foto van rand tot rand, navigatie doorzichtig erover (donkere balk na
+scrollen), links een regel in hoofdletters (`hero.kicker`, standaard "branche · straat · plaats"), grote kop met
+een accentstreep, intro, twee knoppen (WhatsApp/bellen) en onderin een strook met adres, Google-score en vandaag open.
+Optioneel `hero.accent`: een woord uit de titel dat in de accentkleur komt (bijv. "maat" in "Staal, op maat gelast.").
+

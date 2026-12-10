@@ -11,23 +11,22 @@ const woordmerk = 'font-family:var(--font-display);font-weight:var(--kop-gewicht
 <div class="relative z-50 bg-zwart text-wit">
   <p class="wrap py-2 text-xs leading-snug">Ontwerpvoorstel van Sitefront voor {d.naam}. Dit is niet de officiële website. <a href="https://www.sitefront.nl" class="font-semibold underline">sitefront.nl</a></p>
 </div>
-<header class="sticky top-0 z-40 -mb-[5.25rem] h-[5.25rem] pt-3 lg:-mb-24 lg:h-24 lg:pt-4">
-  <div class="wrap">
-    <div class="kaart flex h-[3.75rem] items-center gap-3 bg-wit pl-4 pr-2 shadow-zacht lg:h-16 lg:pl-6">
-      <a href={url()} class="mr-auto flex min-w-0 items-center no-underline">
-        {logo ? <Image src={logo} alt={d.naam} height={88} class="h-9 w-auto lg:h-11" loading="eager" />
-              : <span class="line-clamp-2 text-[0.8125rem] leading-[1.05] min-[360px]:text-base sm:text-lg lg:text-xl" style={woordmerk}>{d.naam}</span>}
-      </a>
-      <nav aria-label="Hoofdmenu" class="hidden lg:block">
-        <ul class="flex items-center gap-7 text-sm font-medium">
-          {links.map(([h, t]) => <li><a href={url(h)} class="no-underline hover:underline">{t}</a></li>)}
-        </ul>
-      </nav>
-      <a href={telHref} class="btn hidden px-4 py-2.5 text-sm ring-1 ring-donker/15 hover:bg-licht md:inline-flex lg:ml-4"><Icoon naam="tel" class="size-4" /><span class="tabular-nums">{d.tel}</span></a>
-      <a href={wa || telHref} class="btn btn-accent hidden px-4 py-2.5 text-sm lg:inline-flex">{wa ? 'WhatsApp ons' : 'Bel direct'}</a>
-      <a href={telHref} class="rondje ring-1 ring-donker/15 md:hidden" aria-label={`Bel ${d.tel}`}><Icoon naam="tel" class="size-[1.15rem]" /></a>
-      <button type="button" data-menu-open class="btn btn-donker gap-2 px-4 py-2.5 text-sm lg:hidden" aria-expanded="false" aria-controls="menu"><Icoon naam="menu" class="size-4" />Menu</button>
-    </div>
+<!-- Michael 10-12: navigatie zoals de eerdere demo's, doorzichtig over de hero; na wat scrollen een donkere balk. -->
+<header data-kop class="sticky top-0 z-40 -mb-20 h-20 text-wit transition-[background-color,box-shadow] duration-200 lg:-mb-24 lg:h-24 [&.vast]:bg-donker/95 [&.vast]:shadow-zacht [&.vast]:backdrop-blur">
+  <div class="wrap flex h-full items-center gap-3">
+    <a href={url()} class="mr-auto flex min-w-0 items-center no-underline">
+      {logo ? <span class="rounded-lg bg-wit px-2.5 py-1.5"><Image src={logo} alt={d.naam} height={88} class="h-8 w-auto lg:h-10" loading="eager" /></span>
+            : <span class="line-clamp-2 text-[0.95rem] leading-[1.05] min-[360px]:text-lg lg:text-2xl" style={woordmerk}>{d.naam}</span>}
+    </a>
+    <nav aria-label="Hoofdmenu" class="hidden lg:block">
+      <ul class="flex items-center gap-8 text-sm font-semibold">
+        {links.map(([h, t]) => <li><a href={url(h)} class="no-underline opacity-90 hover:opacity-100 hover:underline">{t}</a></li>)}
+      </ul>
+    </nav>
+    <a href={telHref} class="hidden font-semibold tabular-nums no-underline hover:underline md:inline lg:ml-8">{d.tel}</a>
+    <a href={wa || telHref} class="btn btn-accent hidden px-4 py-2.5 text-sm lg:ml-2 lg:inline-flex"><Icoon naam={wa ? 'wa' : 'tel'} class="size-4" />{wa ? 'WhatsApp' : 'Bel direct'}</a>
+    <a href={telHref} class="rondje ring-1 ring-wit/40 md:hidden" aria-label={`Bel ${d.tel}`}><Icoon naam="tel" class="size-[1.15rem]" /></a>
+    <button type="button" data-menu-open class="btn gap-2 px-4 py-2.5 text-sm ring-1 ring-wit/40 lg:hidden" aria-expanded="false" aria-controls="menu"><Icoon naam="menu" class="size-4" />Menu</button>
   </div>
 </header>
 <div id="menu" hidden class="fixed inset-0 z-50 bg-donker/40 lg:hidden" data-menu>
@@ -52,4 +51,7 @@ const woordmerk = 'font-family:var(--font-display);font-weight:var(--kop-gewicht
   knop.addEventListener('click', () => zet(true));
   menu.addEventListener('click', (e) => { const t = e.target as HTMLElement; if (t === menu || t.closest('[data-menu-dicht]') || t.closest('[data-menu-link]')) zet(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) zet(false); });
+  const kop = document.querySelector<HTMLElement>('[data-kop]')!;
+  const vast = () => kop.classList.toggle('vast', window.scrollY > 40);
+  vast(); window.addEventListener('scroll', vast, { passive: true });
 </script>
