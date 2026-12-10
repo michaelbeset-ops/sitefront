@@ -155,6 +155,15 @@ const r = spawnSync('npx', ['astro', 'build'], {
   env: { ...process.env, KIT_SLUG: slug, KIT_UIT: uit, PUBLIC_VOORSTEL: '1' },
 });
 if (r.status !== 0) process.exit(r.status || 1);
+
+// ---------- Voorvertoning in WhatsApp en mail (og:image) ----------
+// WhatsApp toont de hero-foto alleen als er een og.jpg is: 1200x630, klein genoeg (WhatsApp slaat grote beelden over).
+const sharp = (await import('sharp')).default;
+const og = path.join(uit, 'og.jpg');
+await sharp(path.join(fotoMap, d.hero.foto)).rotate()
+  .resize(1200, 630, { fit: 'cover', position: sharp.strategy.attention })
+  .jpeg({ quality: 78, mozjpeg: true }).toFile(og);
+console.log(`og.jpg: ${Math.round(fs.statSync(og).size / 1024)} kB (voorvertoning in WhatsApp)`);
 // GitHub Pages slaat mappen met een _ over zonder .nojekyll in de root; die staat al in de repo.
 console.log(`\nKlaar: ${path.relative(process.cwd(), uit) || '.'}  ->  https://voorstel.sitefront.nl/${slug}/`);
 
