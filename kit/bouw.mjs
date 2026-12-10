@@ -157,12 +157,18 @@ const r = spawnSync('npx', ['astro', 'build'], {
 if (r.status !== 0) process.exit(r.status || 1);
 
 // ---------- Voorvertoning in WhatsApp en mail (og:image) ----------
-// WhatsApp toont de hero-foto alleen als er een og.jpg is: 1200x630, klein genoeg (WhatsApp slaat grote beelden over).
-const sharp = (await import('sharp')).default;
+// og.jpg = screenshot van de hero zoals de klant hem ziet (naam, kop, foto), zonder voorstelbalk. Michael 10-12:
+// in WhatsApp moet je de hero zien, niet alleen een foto. Lukt de screenshot niet, dan de hero-foto als noodoplossing.
 const og = path.join(uit, 'og.jpg');
-await sharp(path.join(fotoMap, d.hero.foto)).rotate()
-  .resize(1200, 630, { fit: 'cover', position: sharp.strategy.attention })
-  .jpeg({ quality: 78, mozjpeg: true }).toFile(og);
+const py = process.platform === 'win32' ? 'python' : 'python3';
+const shot = spawnSync(py, [path.join(KIT, 'tools', 'og.py'), path.dirname(uit), path.basename(uit), og], { stdio: 'inherit' });
+if (shot.status !== 0 || !fs.existsSync(og)) {
+  console.warn('  let op: hero-screenshot mislukt, og.jpg is nu alleen de hero-foto. Draai tools/og.py opnieuw.');
+  const sharp = (await import('sharp')).default;
+  await sharp(path.join(fotoMap, d.hero.foto)).rotate()
+    .resize(1200, 630, { fit: 'cover', position: sharp.strategy.attention })
+    .jpeg({ quality: 78, mozjpeg: true }).toFile(og);
+}
 console.log(`og.jpg: ${Math.round(fs.statSync(og).size / 1024)} kB (voorvertoning in WhatsApp)`);
 // GitHub Pages slaat mappen met een _ over zonder .nojekyll in de root; die staat al in de repo.
 console.log(`\nKlaar: ${path.relative(process.cwd(), uit) || '.'}  ->  https://voorstel.sitefront.nl/${slug}/`);
