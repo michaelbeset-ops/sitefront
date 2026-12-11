@@ -3,7 +3,7 @@ import ruw from '../gen/demo.json';
 import type { ImageMetadata } from 'astro';
 
 export interface Dienst { titel: string; tekst: string; foto: string; alt: string }
-export interface Review { tekst: string; naam: string; wanneer?: string; sterren?: number } // sterren alleen invullen als je ze op Google zag
+export interface Review { tekst: string; naam: string; wanneer?: string; sterren?: number; bron?: string } // sterren alleen invullen als je ze op Google zag; bron alleen als de review NIET van Google komt (bv. "Klantreactie op eigen website")
 export interface Tijd { dag: number; open: string } // dag = getDay(): 0 zondag t/m 6 zaterdag; open '' = gesloten
 export interface Demo {
   slug: string; naam: string; branche: string; plaats: string; straat: string; postcode?: string;
