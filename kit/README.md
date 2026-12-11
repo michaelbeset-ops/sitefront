@@ -85,3 +85,8 @@ scrollen), links een regel in hoofdletters (`hero.kicker`, standaard "branche ·
 een accentstreep, intro, twee knoppen (WhatsApp/bellen) en onderin een strook met adres, Google-score en vandaag open.
 Optioneel `hero.accent`: een woord uit de titel dat in de accentkleur komt (bijv. "maat" in "Staal, op maat gelast.").
 
+## Foto's en bron staan in sitefront-leads (11-12-2026)
+Zet bronfoto's in `sitefront-leads/kit-fotos/<slug>/` en bronmateriaal in `sitefront-leads/bron-demos/<slug>/`.
+In deze repo alleen `kit/demos/<slug>/demo.json` en de gebouwde `<slug>/`. Reden: GitHub Pages publiceert deze
+hele repo en stopt boven 1 GB; dan gaat er geen enkele nieuwe demo meer live.
+

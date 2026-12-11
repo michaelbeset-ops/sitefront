@@ -69,7 +69,18 @@ if (!d.afsluiter) waarschuwingen.push('geen afsluiter: de slotvraag onderaan val
 if (d.google && !d.google.url) waarschuwingen.push('google.url ontbreekt: score is dan niet klikbaar');
 
 // Foto's: elke genoemde foto moet bestaan, en geen enkele dienst zonder foto (vaste regel: geen lege fotovlakken).
-const fotoMap = path.join(map, 'fotos');
+// Sinds 11-12-2026 staan de bronfoto's in sitefront-leads/kit-fotos/<slug>/ (naast deze repo), niet meer in
+// kit/demos/<slug>/fotos: alles in sitefront komt op GitHub Pages en die mag niet boven 1 GB.
+// Staan ze toch in kit/demos/<slug>/fotos, dan verplaatsen we ze daarheen (als sitefront-leads ernaast staat).
+const leadsFotos = path.resolve(KIT, '..', '..', 'sitefront-leads', 'kit-fotos', slug);
+const oudFotos = path.join(map, 'fotos');
+if (fs.existsSync(oudFotos) && fs.existsSync(path.dirname(leadsFotos))) {
+  fs.mkdirSync(leadsFotos, { recursive: true });
+  for (const f of fs.readdirSync(oudFotos)) fs.renameSync(path.join(oudFotos, f), path.join(leadsFotos, f));
+  fs.rmSync(oudFotos, { recursive: true, force: true });
+  console.log(`  foto's verplaatst naar sitefront-leads/kit-fotos/${slug}/ (commit ze daar, niet in sitefront)`);
+}
+const fotoMap = fs.existsSync(leadsFotos) ? leadsFotos : oudFotos;
 const fotoBestaat = (f) => f && fs.existsSync(path.join(fotoMap, f));
 const genoemd = [d.hero?.foto, d.over?.foto, d.logo, d.uitgelicht?.foto, d.bezoek?.foto, ...(d.diensten?.items || []).map((i) => i.foto)].filter(Boolean);
 for (const f of genoemd) if (!fotoBestaat(f)) fouten.push(`foto niet gevonden: demos/${slug}/fotos/${f}`);

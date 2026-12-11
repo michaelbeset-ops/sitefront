@@ -494,3 +494,66 @@ Op 9 november 2026 zijn nog eens 85 demo's (toegevoegd tussen 7 en 19 oktober 20
 ## 8 december 2026: teruggezet en afbeeldingen kleiner
 
 Na de opruiming van vandaag zijn de demo's van leads met een reactie, een afspraak, kliks sinds 24-11 of een plek op tel 1.1/1.2 teruggezet (onder andere erpe-zonwering-soesterberg, jatibee-zonwering-lisse, granietshop-ophemert, le-bazar-wonen-goes, jachtservice-gooimeer-naarden, afvalmeldpunt). Daarna zijn alle webp- en jpg-afbeeldingen in de demo's opnieuw gecomprimeerd (max 1280 px breed, kwaliteit 46), zodat de repo onder de 1 GB-limiet van GitHub Pages blijft (2,1 GB naar 0,93 GB). Bestandsnamen zijn gelijk gebleven, links werken dus nog.
+
+## 11 december 2026
+GitHub Pages zat boven 1 GB (deploys mislukten sinds 10-12 19:26). Offline gehaald volgens de vaste regel van 09-12
+(weg op tel-lijst of gemaild, gebouwd en verstuurd > 7 dagen, nooit geopend):
+- aa-tuinmachines-langbroek
+- alukozijnen-brabant-sint-willebrord
+- anker-boten-nieuwerkerk
+- ave-jachtbeslag-waspik
+- berg-zonwering-noordwijkerhout
+- berger-oomen-montage-breda
+- bn-jachtservice-heijningen
+- boomschijf-amstelveen
+- c-en-t-meubelen-beinsdorp
+- castelles-wonen-oss
+- dekkers-brakel
+- dijkgraaf-parketvision-delfgauw
+- dutch-marine-service-woudrichem
+- dutch-steel-design-ede
+- fleuren-wijchen
+- for-less-de-meern
+- frans-zaal-vinkeveen
+- gns-woonproducten-berkel
+- goois-tegelhuis-hilversum
+- groenendijk-vloeren-goes
+- gv-solutions-goes
+- het-handelshome-oosterhout
+- het-zilveren-schaap-waardenburg
+- heumo-hedel
+- hout-staalmeesters-oosterhout
+- houthandel-ouddorp
+- icar-keukens-andelst
+- interec-stoffering-waalwijk
+- jachtwerf-woudenberg-beneden-leeuwen
+- koloniaal-teakhuis-soesterberg
+- kooij-garagedeuren-pijnacker
+- kunstaal-den-bosch
+- kw-metaal-amersfoort
+- le-chateau-vloeren-rijnsburg
+- marine-markt-katwijk
+- marmer-wm-tilburg
+- my-interieur-culemborg
+- nh-tuinmachines-veenendaal
+- npt-perzische-tapijten-rotterdam
+- parketmaat-soesterberg
+- plascon-almkerk
+- precisie-laser-dodewaard
+- schuurman-blokhutten-mijdrecht
+- stature-beneden-leeuwen
+- storage-box-bezorgd-boskoop
+- straaltechniek-helmond
+- tg-metaal-interieur-maarssen
+- tvloerenhuys-soest
+- van-leeuwen-recycling-vianen
+- van-woensel-metaal-kaatsheuvel
+- van-zonsbeek-metaal-dreumel
+- vandenberg-garagedeuren-zoetermeer
+- verlaan-natuursteen-ter-aar
+- wereldkozijn-nieuw-vennep
+- witgoedhandel-zwanenburg
+- wwi-services-sint-annaland
+
+Verhuisd (niet offline, alleen uit deze repo): kit/demos/*/fotos -> sitefront-leads/kit-fotos/, bron/ -> sitefront-leads/bron-demos/.
+Grote demo-afbeeldingen opnieuw gecomprimeerd (zelfde formaat, iets lagere kwaliteit).
