@@ -557,3 +557,15 @@ GitHub Pages zat boven 1 GB (deploys mislukten sinds 10-12 19:26). Offline gehaa
 
 Verhuisd (niet offline, alleen uit deze repo): kit/demos/*/fotos -> sitefront-leads/kit-fotos/, bron/ -> sitefront-leads/bron-demos/.
 Grote demo-afbeeldingen opnieuw gecomprimeerd (zelfde formaat, iets lagere kwaliteit).
+
+## 12 december 2026
+Vaste opruimregel (weg op tel-lijst of gemaild, gebouwd/verstuurd > 7 dagen, nooit geopend):
+- global-nautique-drimmelen
+- jachtwerf-de-poort-den-bosch
+- just-pvc-vloeren-utrecht
+- meubelstoffeerderij-hollemans-hendrik-ido-ambacht
+- prima-verhuur-nieuwegein
+- rl-decor-breda
+- schipper-parket-goes
+- uniformverhuur-beek-en-donk
+- van-rooijen-kleur-interieur-loosdrecht
