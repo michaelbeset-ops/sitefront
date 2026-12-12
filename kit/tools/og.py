@@ -32,7 +32,7 @@ try:
         }""")
         pg.wait_for_function('[...document.images].filter(i => i.getBoundingClientRect().top < 756).every(i => i.complete && i.naturalWidth > 0)', timeout=15000)
         pg.wait_for_timeout(400)
-        pg.screenshot(path=uit, type='jpeg', quality=84)
+        pg.screenshot(path=uit, type='jpeg', quality=76)
         b.close()
     print('og.jpg: screenshot van de hero')
 finally:
