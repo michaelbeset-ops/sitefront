@@ -569,3 +569,24 @@ Vaste opruimregel (weg op tel-lijst of gemaild, gebouwd/verstuurd > 7 dagen, noo
 - schipper-parket-goes
 - uniformverhuur-beek-en-donk
 - van-rooijen-kleur-interieur-loosdrecht
+
+## 13 december 2026
+Vaste opruimregel (weg op tel-lijst of gemaild, gebouwd/verstuurd > 7 dagen, nooit geopend):
+- attent-allround-delft
+- bennie-bens-houtenvloeren-cuijk
+- box-xl-naaldwijk
+- de-baat-trading
+- garageboxen-wageningen
+- grondverzet-voorne-putten-vierpolders
+- gtmore-zeist
+- hqsteigerbouw-dordrecht
+- imaatverhuur-oud-beijerland
+- jarco-van-dijk-naaldwijk
+- lichtpunt-de-duif-utrecht
+- opslagruimte-berkel
+- pallethandel-bschool-spakenburg
+- secondlifechairs-leimuiden
+- thoolse-opslag-sint-maartensdijk
+- wd-pallets-breda
+- wijpal-boskoop
+- wsp-metaalbewerking-waalwijk
