@@ -590,3 +590,42 @@ Vaste opruimregel (weg op tel-lijst of gemaild, gebouwd/verstuurd > 7 dagen, noo
 - wd-pallets-breda
 - wijpal-boskoop
 - wsp-metaalbewerking-waalwijk
+
+## 20 december 2026
+Vaste opruimregel (weg op tel-lijst of gemaild, gebouwd/verstuurd > 7 dagen, nooit geopend):
+- albouwmat-brasschaat
+- benko-sint-jansteen
+- bergeijk-heftrucks-barendrecht
+- bikemen-utrecht
+- de-eekhoorn-sint-oedenrode
+- gelderland-herstoffering-culemborg
+- herman-bloed-alblasserdam
+- holland-link-hifi-rotterdam
+- houthandel-van-hoorn-nuenen
+- hurby-kozijnen-raamsdonk
+- jachthaven-t-oude-maasje-waspik
+- jk-services-nieuw-lekkerland
+- jongmans-metaal-roosendaal
+- jr-verspaning-zuidland
+- jvs-witgoedservice-oss
+- kwekerij-plantlust-gapinge
+- lazokia-tegels-haarlem
+- luxsol-willebroek
+- maatwerk-in-drums-leerdam
+- natare-luxury-pools-oudenbosch
+- onderdelenhuis-ma-middelburg
+- partyfun-tilburg
+- pluk-de-dag-de-hoef
+- rc-licht-zaltbommel
+- rens-scooters-rotterdam
+- rmw-scooters-etten-leur
+- rs-glas-experts-ridderkerk
+- satellite-world-bemmel
+- scooterhandel-ovezande
+- speeltoestellen-brabant-diessen
+- steenvoorden-tweewielers-noordwijk
+- t-ailand-verhuur-hulst
+- tuingenot-utrecht
+- vandersteen-vormwerk-ridderkerk
+- verhagen-duofietsen-sprang-capelle
+- vm-materieel-hardinxveld
