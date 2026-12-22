@@ -629,3 +629,9 @@ Vaste opruimregel (weg op tel-lijst of gemaild, gebouwd/verstuurd > 7 dagen, noo
 - vandersteen-vormwerk-ridderkerk
 - verhagen-duofietsen-sprang-capelle
 - vm-materieel-hardinxveld
+
+## 22 december 2026
+
+Op verzoek van Michael offline gehaald. Terugzetten kan uit de git-geschiedenis (laatste versie: 66e64c83e).
+
+- ll-tapijten-antwerpen
