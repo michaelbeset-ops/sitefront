@@ -1,0 +1,1 @@
+var e=()=>document.documentElement.hasAttribute(`data-preview`)&&new URLSearchParams(location.search).has(`zondag`)||new Intl.DateTimeFormat(`en-US`,{timeZone:`Europe/Amsterdam`,weekday:`short`}).format(new Date)===`Sun`;export{e as t};
