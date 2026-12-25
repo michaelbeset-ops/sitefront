@@ -65,6 +65,7 @@ foto en alt), `over` (titel, tekst, foto, alt) en `tijden` (7 regels, dag 0 = zo
 
 Optioneel:
 - `postcode`, `whatsapp` (dan wordt WhatsApp de hoofdknop), `mail`, `kvk`, `logo`, `werkgebied`
+- `kort: true` + `tijdenKort` (alleen hero, aanbod en voet; mockups bij de brieven per post; `tel` mag dan leeg, de knoppen worden route), `hero.maxVw` (lang woord in de kop op de telefoon)
 - `google` (score, aantal, url), `punten` (2 tot 4 korte regels), `cta` (tekst hoofdknop, WhatsApp-bericht)
 - `hero.kicker` (standaard "<branche> aan de <straat>, <plaats>"), `hero.focus` (bv. `"50% 30%"`)
 - `diensten.intro`, `diensten.alles` (lijst voor de chips)

@@ -3,9 +3,9 @@
 // Op de telefoon: logo, ronde belknop en een menuknop die een paneel opent.
 import { Image } from 'astro:assets';
 import Icoon from './Icoon.astro';
-import { d, url, telHref, wa, foto } from '../data/demo';
+import { d, url, telHref, wa, foto, menu, direct } from '../data/demo';
 const logo = d.logo ? foto(d.logo) : null;
-const links: [string, string][] = [['#aanbod', 'Aanbod'], ['#over', 'Over ons'], ...(d.reviews?.length ? [['#reviews', 'Reviews'] as [string, string]] : []), ['#bezoek', 'Contact']];
+const links = menu;
 const woordmerk = 'font-family:var(--font-display);font-weight:var(--kop-gewicht);letter-spacing:var(--kop-spatie);text-transform:var(--kop-hoofdletters);font-variation-settings:var(--kop-variatie)';
 ---
 <div class="relative z-50 bg-zwart text-wit">
@@ -15,7 +15,7 @@ const woordmerk = 'font-family:var(--font-display);font-weight:var(--kop-gewicht
 <header data-kop class="sticky top-0 z-40 -mb-20 h-20 text-wit transition-[background-color,box-shadow] duration-200 lg:-mb-24 lg:h-24 [&.vast]:bg-donker/95 [&.vast]:shadow-zacht [&.vast]:backdrop-blur">
   <div class="wrap flex h-full items-center gap-3">
     <a href={url()} class="mr-auto flex min-w-0 items-center no-underline">
-      {logo ? <span class={d.logoLos ? "" : "rounded-lg bg-wit px-2.5 py-1.5"}><Image src={logo} alt={d.naam} height={d.logoLos ? 168 : 88} class={d.logoLos ? "h-11 w-auto rounded-none lg:h-14" : "h-8 w-auto lg:h-10"} loading="eager" /></span>
+      {logo ? <span class={d.logoLos ? "" : "rounded-lg bg-wit px-2.5 py-1.5"}><Image src={logo} alt={d.naam} height={d.logoLos ? 168 : 88} class={d.logoLos ? "h-11 w-auto object-contain object-left rounded-none lg:h-14" : "h-8 w-auto lg:h-10"} loading="eager" /></span>
             : <span class="line-clamp-2 text-[0.95rem] leading-[1.05] min-[360px]:text-lg lg:text-2xl" style={woordmerk}>{d.naam}</span>}
     </a>
     <nav aria-label="Hoofdmenu" class="hidden lg:block">
@@ -23,9 +23,9 @@ const woordmerk = 'font-family:var(--font-display);font-weight:var(--kop-gewicht
         {links.map(([h, t]) => <li><a href={url(h)} class="no-underline opacity-90 hover:opacity-100 hover:underline">{t}</a></li>)}
       </ul>
     </nav>
-    <a href={telHref} class="hidden font-semibold tabular-nums no-underline hover:underline md:inline lg:ml-8">{d.tel}</a>
-    <a href={wa || telHref} class="btn btn-accent hidden px-4 py-2.5 text-sm lg:ml-2 lg:inline-flex"><Icoon naam={wa ? 'wa' : 'tel'} class="size-4" />{wa ? 'WhatsApp' : 'Bel direct'}</a>
-    <a href={telHref} class="rondje ring-1 ring-wit/40 md:hidden" aria-label={`Bel ${d.tel}`}><Icoon naam="tel" class="size-[1.15rem]" /></a>
+    {d.tel && <a href={telHref} class="hidden font-semibold tabular-nums no-underline hover:underline md:inline lg:ml-8">{d.tel}</a>}
+    <a href={wa || telHref} class="btn btn-accent hidden px-4 py-2.5 text-sm lg:ml-2 lg:inline-flex"><Icoon naam={wa ? 'wa' : direct.icoon} class="size-4" />{wa ? 'WhatsApp' : direct.lang}</a>
+    <a href={telHref} class="rondje ring-1 ring-wit/40 md:hidden" aria-label={d.tel ? `Bel ${d.tel}` : direct.lang}><Icoon naam={direct.icoon} class="size-[1.15rem]" /></a>
     <button type="button" data-menu-open class="btn gap-2 px-4 py-2.5 text-sm ring-1 ring-wit/40 lg:hidden" aria-expanded="false" aria-controls="menu"><Icoon naam="menu" class="size-4" /><span class="max-[359px]:sr-only">Menu</span></button>
   </div>
 </header>
@@ -39,7 +39,7 @@ const woordmerk = 'font-family:var(--font-display);font-weight:var(--kop-gewicht
       {links.map(([h, t]) => <li class="border-t border-donker/10"><a href={url(h)} data-menu-link class="flex items-center justify-between py-3.5 text-xl no-underline" style={woordmerk}>{t}<Icoon naam="pijl" class="size-5 opacity-50" /></a></li>)}
     </ul>
     <div class="mt-4 grid gap-2">
-      <a href={telHref} class="btn btn-accent"><Icoon naam="tel" />Bel {d.tel}</a>
+      <a href={telHref} class="btn btn-accent"><Icoon naam={direct.icoon} />{d.tel ? `Bel ${d.tel}` : direct.lang}</a>
       {wa && <a href={wa} class="btn ring-1 ring-donker/15"><Icoon naam="wa" />WhatsApp</a>}
     </div>
   </div>

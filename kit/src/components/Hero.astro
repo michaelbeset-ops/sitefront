@@ -5,7 +5,7 @@
 // Vaste regel blijft: altijd een foto, fullscreen.
 import Foto from './Foto.astro';
 import Icoon from './Icoon.astro';
-import { d, url, wa, telHref, adres, route } from '../data/demo';
+import { d, url, wa, telHref, direct, adres, route } from '../data/demo';
 const h = d.hero;
 const regel = h.kicker || [d.branche, d.straat, d.plaats].filter(Boolean).join(' · ');
 // Optioneel: hero.accent = een woord of stukje uit de titel dat in de accentkleur komt (zoals "MAAT" bij DykeSteel).
@@ -22,23 +22,23 @@ const delen = h.accent && h.titel.includes(h.accent) ? h.titel.split(h.accent) :
   <div aria-hidden="true" class:list={["absolute inset-0 -z-10", h.fotoMobiel && "max-md:hidden", h.helder && "md:hidden", "bg-[linear-gradient(to_right,color-mix(in_srgb,var(--color-donker)_86%,transparent)_0%,color-mix(in_srgb,var(--color-donker)_62%,transparent)_45%,color-mix(in_srgb,var(--color-donker)_22%,transparent)_100%),linear-gradient(to_bottom,color-mix(in_srgb,var(--color-donker)_45%,transparent),transparent_25%,transparent_65%,color-mix(in_srgb,var(--color-donker)_70%,transparent))]"]}></div>
   <div class={`wrap flex flex-1 flex-col pb-10 md:justify-end md:pb-12 md:pt-28 lg:justify-center lg:pt-32 ${h.fotoMobiel ? "justify-start pt-24" : "justify-end pt-28"}`}>
     <p class="text-[0.7rem] font-bold uppercase tracking-[0.22em] text-wit/85 sm:text-xs">{regel}</p>
-    <h1 class="mt-4 max-w-[13ch]" style="font-size:calc(var(--text-4xl) * var(--kop-schaal) * 1.12)">
+    <h1 class="mt-4 max-w-[13ch]" style={`font-size:min(calc(var(--text-4xl) * var(--kop-schaal) * 1.12), ${h.maxVw || 100}vw)`}>
       {delen ? <>{delen[0]}<span class="text-accent">{h.accent}</span>{delen.slice(1).join(h.accent)}</> : h.titel}
     </h1>
     <span aria-hidden="true" class="mt-7 block h-1 w-20 rounded-full bg-accent sm:w-24"></span>
     <p class="mt-6 max-w-xl text-lg text-wit/90 lg:text-xl">{h.intro}</p>
     <div class="mt-8 flex flex-wrap items-center gap-3">
       {wa ? <a href={wa} class="btn btn-accent"><Icoon naam="wa" />{d.cta?.tekst || 'Stuur een WhatsApp'}<Icoon naam="pijl" class="size-4" /></a>
-          : <a href={telHref} class="btn btn-accent"><Icoon naam="tel" />{d.cta?.tekst || 'Bel direct'}<Icoon naam="pijl" class="size-4" /></a>}
+          : <a href={telHref} class="btn btn-accent"><Icoon naam={direct.icoon} />{d.cta?.tekst || direct.lang}<Icoon naam="pijl" class="size-4" /></a>}
       {d.cta?.aanbod ? <a href={url('#aanbod')} class="btn text-wit ring-1 ring-wit/55 hover:bg-wit/10 max-md:hidden">{d.cta.aanbod}</a>
-        : <a href={telHref} class="btn text-wit ring-1 ring-wit/55 hover:bg-wit/10"><Icoon naam="tel" class="size-4" /><span class="tabular-nums">{d.tel}</span></a>}
+        : <a href={telHref} class="btn text-wit ring-1 ring-wit/55 hover:bg-wit/10"><Icoon naam={direct.icoon} class="size-4" /><span class="tabular-nums">{direct.nummer}</span></a>}
     </div>
   </div>
   <div class="wrap">
     <ul class="flex flex-wrap items-center gap-x-8 gap-y-2.5 border-t border-wit/20 py-5 text-sm text-wit/85">
       <li><a href={route} target="_blank" rel="noopener" class="flex items-center gap-2 no-underline hover:underline"><Icoon naam="pin" class="size-4" />{adres}</a></li>
       {d.google && <li><a href={d.google.url || url('#reviews')} {...(d.google.url ? { target: '_blank', rel: 'noopener' } : {})} class="flex items-center gap-2 no-underline hover:underline"><svg aria-hidden="true" viewBox="0 0 24 24" class="size-4 text-accent" fill="currentColor"><path d="m12 2.8 2.8 5.8 6.4.9-4.6 4.5 1.1 6.3L12 17.3l-5.7 3 1.1-6.3-4.6-4.5 6.4-.9Z"/></svg><span class="tabular-nums">{String(d.google.score).replace('.', ',')}</span> op Google <span class="text-wit/60">({d.google.aantal} reviews)</span></a></li>}
-      <li class="flex items-center gap-2"><Icoon naam="klok" class="size-4" /><span data-vandaag>Bekijk de openingstijden</span></li>
+      <li class="flex items-center gap-2"><Icoon naam="klok" class="size-4" />{d.kort ? <span>{d.tijdenKort}</span> : <span data-vandaag>Bekijk de openingstijden</span>}</li>
     </ul>
   </div>
 </section>

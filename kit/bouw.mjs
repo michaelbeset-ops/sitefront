@@ -46,7 +46,8 @@ moet('naam', 'bedrijfsnaam');
 moet('branche', 'bijv. "Garage" of "Meubelmaker"');
 moet('plaats', 'plaatsnaam');
 moet('straat', 'straat + huisnummer');
-moet('tel', 'telefoonnummer zoals op hun site');
+if (!d.kort) moet('tel', 'telefoonnummer zoals op hun site');
+if (d.kort) moet('tijdenKort', 'korte regel met openingstijden voor onderin de hero');
 moet('stijl', `een van: ${Object.keys(STIJLEN()).join(', ')}`);
 moet('kleuren.accent', 'merkkleur, bv. uit het logo');
 moet('kleuren.donker', 'bijna-zwart voor tekst');
@@ -54,18 +55,18 @@ moet('hero.foto', 'bestandsnaam in fotos/ (hero is altijd een foto)');
 moet('hero.titel', 'de h1');
 moet('hero.intro', 'een of twee zinnen');
 moet('diensten.items', 'minstens 3 diensten');
-moet('over.tekst', 'alinea\'s over het bedrijf');
-moet('over.titel', 'een korte, eigen uitspraak over de zaak, bv. "Geen webshop, maar een vakbedrijf."');
+if (!d.kort) moet('over.tekst', 'alinea\'s over het bedrijf');
+if (!d.kort) moet('over.titel', 'een korte, eigen uitspraak over de zaak, bv. "Geen webshop, maar een vakbedrijf."');
 moet('diensten.titel', 'kop boven de diensten, specifiek voor deze zaak');
-moet('over.foto', 'eigen foto van de zaak of het werk');
+if (!d.kort) moet('over.foto', 'eigen foto van de zaak of het werk');
 if (!d.tijdenOnbekend) moet('tijden', 'openingstijden, 7 dagen (of tijdenOnbekend met een zin als "Bel of app voor de openingstijden.")');
 if (d.stijl && !STIJLEN()[d.stijl]) fouten.push(`stijl "${d.stijl}" bestaat niet. Kies uit: ${Object.keys(STIJLEN()).join(', ')}`);
 if (d.diensten?.items && d.diensten.items.length < 3) fouten.push('diensten.items: minstens 3 diensten');
 if (!d.tijdenOnbekend && d.tijden && d.tijden.length !== 7) fouten.push('tijden: precies 7 regels (dag 0 = zondag t/m 6 = zaterdag)');
 if (!d.whatsapp && !d.mail) waarschuwingen.push('geen whatsapp en geen mail: alleen bellen als contact');
-if (!d.reviews?.length) waarschuwingen.push('geen reviews: reviewsectie valt weg');
+if (!d.kort && !d.reviews?.length) waarschuwingen.push('geen reviews: reviewsectie valt weg');
 if (d.uitgelicht && !d.reviews?.length) fouten.push('uitgelicht heeft een review nodig (reviews is leeg)');
-if (!d.afsluiter) waarschuwingen.push('geen afsluiter: de slotvraag onderaan valt weg');
+if (!d.kort && !d.afsluiter) waarschuwingen.push('geen afsluiter: de slotvraag onderaan valt weg');
 if (d.google && !d.google.url) waarschuwingen.push('google.url ontbreekt: score is dan niet klikbaar');
 
 // Foto's: elke genoemde foto moet bestaan, en geen enkele dienst zonder foto (vaste regel: geen lege fotovlakken).
@@ -82,7 +83,7 @@ if (fs.existsSync(oudFotos) && fs.existsSync(path.dirname(leadsFotos))) {
 }
 const fotoMap = fs.existsSync(leadsFotos) ? leadsFotos : oudFotos;
 const fotoBestaat = (f) => f && fs.existsSync(path.join(fotoMap, f));
-const genoemd = [d.hero?.foto, d.over?.foto, d.logo, d.uitgelicht?.foto, d.bezoek?.foto, ...(d.diensten?.items || []).map((i) => i.foto)].filter(Boolean);
+const genoemd = [d.hero?.foto, d.hero?.fotoMobiel, d.over?.foto, d.logo, d.uitgelicht?.foto, d.bezoek?.foto, ...(d.diensten?.items || []).map((i) => i.foto)].filter(Boolean);
 for (const f of genoemd) if (!fotoBestaat(f)) fouten.push(`foto niet gevonden: demos/${slug}/fotos/${f}`);
 (d.diensten?.items || []).forEach((i, n) => { if (!i.foto) fouten.push(`diensten.items[${n}] "${i.titel}" heeft geen foto`); });
 for (const [k, v] of [['hero', d.hero], ['over', d.over], ['uitgelicht', d.uitgelicht], ['bezoek', d.bezoek], ...(d.diensten?.items || []).map((i) => ['dienst ' + i.titel, i])]) {

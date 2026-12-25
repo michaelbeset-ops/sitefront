@@ -7,18 +7,22 @@ export interface Review { tekst: string; naam: string; wanneer?: string; sterren
 export interface Tijd { dag: number; open: string } // dag = getDay(): 0 zondag t/m 6 zaterdag; open '' = gesloten
 export interface Demo {
   slug: string; naam: string; branche: string; plaats: string; straat: string; postcode?: string;
-  tel: string; whatsapp?: string; mail?: string; kvk?: string; logo?: string;
+  // kort: alleen hero, aanbod en voet (Michael 25-12-2026, mockups bij de brieven per post). tijdenKort = regel onderin de hero.
+  kort?: boolean; tijdenKort?: string;
+  tel?: string; // leeg laten als het bedrijf nergens een nummer noemt: de knoppen worden dan een route
+  whatsapp?: string; mail?: string; kvk?: string; logo?: string;
   logoLos?: boolean; // logo zonder wit vlak eromheen: alleen bij een doorzichtige png die op een donkere foto leesbaar is
   stijl: string; werkgebied?: string; kleuren: { accent: string; donker: string; licht?: string };
   google?: { score: string; aantal: number; url?: string };
   hero: { foto: string; alt: string; kicker?: string; titel: string; intro: string; focus?: string; accent?: string;
     fotoMobiel?: string; // staande uitsnede voor de telefoon: tekst bovenin, onderwerp van de foto onderin
+    maxVw?: number; // kopgrootte begrenzen op de telefoon, bij een lang woord in de titel (bv. 9.2)
     helder?: boolean }; // lichtere waas op desktop, als het onderwerp rechts op de foto staat
   punten?: string[];
   cta?: { tekst?: string; aanbod?: string; // aanbod = tweede heroknop naar het aanbod in plaats van nog eens het nummer
     whatsappBericht?: string };
   diensten: { titel: string; intro?: string; items: Dienst[]; alles?: string[] };
-  over: { titel: string; tekst: string[]; foto: string; alt: string; stappen?: { titel: string; tekst: string }[]; stappenTitel?: string };
+  over?: { titel: string; tekst: string[]; foto: string; alt: string; stappen?: { titel: string; tekst: string }[]; stappenTitel?: string };
   uitgelicht?: { foto: string; alt: string; review?: number };
   bezoek?: { titel?: string; tekst?: string; foto?: string; alt?: string; label?: string };
   afsluiter?: { titel: string; tekst?: string };
@@ -41,7 +45,6 @@ const internationaal = (s: string) => {
   if (c.startsWith('00')) return '+' + c.slice(2);
   return '+31' + c.replace(/^0/, '');
 };
-export const telHref = 'tel:' + internationaal(d.tel);
 export const wa = d.whatsapp
   ? `https://wa.me/${internationaal(d.whatsapp).replace('+', '')}?text=${encodeURIComponent(d.cta?.whatsappBericht || `Goedendag, ik heb een vraag voor ${d.naam}.`)}`
   : null;
@@ -49,6 +52,12 @@ export const wa = d.whatsapp
 export const straatnaam = d.straat.replace(/\s+\d.*$/, '');
 export const adres = [d.straat, [d.postcode, d.plaats].filter(Boolean).join(' ')].join(', ');
 export const route = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${d.naam} ${adres}`)}`;
+
+export const telHref = d.tel ? 'tel:' + internationaal(d.tel) : route;
+// Standaardknop: bellen, of de route als er geen nummer is.
+export const direct = d.tel ? { icoon: 'tel', kort: 'Bellen', lang: 'Bel direct', nummer: d.tel } : { icoon: 'pin', kort: 'Route', lang: 'Plan je route', nummer: 'Route' };
+export const menu: [string, string][] = d.kort ? [['#aanbod', 'Aanbod'], ['#contact', 'Contact']]
+  : [['#aanbod', 'Aanbod'], ['#over', 'Over ons'], ...(d.reviews?.length ? [['#reviews', 'Reviews'] as [string, string]] : []), ['#bezoek', 'Contact']];
 
 export const KORT = ['Zo', 'Ma', 'Di', 'Wo', 'Do', 'Vr', 'Za'];
 const DAGEN = ['Zondag', 'Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag'];
