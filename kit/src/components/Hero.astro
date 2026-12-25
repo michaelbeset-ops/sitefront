@@ -13,11 +13,14 @@ const delen = h.accent && h.titel.includes(h.accent) ? h.titel.split(h.accent) :
 ---
 <section class="relative isolate flex min-h-[calc(100svh-3.25rem)] flex-col bg-donker text-wit md:min-h-[calc(100svh-2.25rem)]">
   <div class="absolute inset-0 -z-10">
-    <Foto src={h.foto} alt={h.alt} hero sizes="100vw" style={`object-position:${h.focus || '50% 50%'}`} />
+    {h.fotoMobiel && <div class="h-full md:hidden"><Foto src={h.fotoMobiel} alt={h.alt} hero sizes="100vw" style="object-position:50% 100%" /></div>}
+    <div class={`h-full ${h.fotoMobiel ? 'hidden md:block' : ''}`}><Foto src={h.foto} alt={h.alt} hero sizes="100vw" style={`object-position:${h.focus || '50% 50%'}`} /></div>
   </div>
   <!-- Links donker voor de tekst, rechts de foto zichtbaar; bovenin iets donkerder voor de navigatie. -->
-  <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(to_right,color-mix(in_srgb,var(--color-donker)_86%,transparent)_0%,color-mix(in_srgb,var(--color-donker)_62%,transparent)_45%,color-mix(in_srgb,var(--color-donker)_22%,transparent)_100%),linear-gradient(to_bottom,color-mix(in_srgb,var(--color-donker)_45%,transparent),transparent_25%,transparent_65%,color-mix(in_srgb,var(--color-donker)_70%,transparent))]"></div>
-  <div class="wrap flex flex-1 flex-col justify-end pb-10 pt-28 md:pb-12 lg:justify-center lg:pt-32">
+  {h.fotoMobiel && <div aria-hidden="true" class="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--color-donker)_78%,transparent)_0%,color-mix(in_srgb,var(--color-donker)_70%,transparent)_42%,transparent_66%,color-mix(in_srgb,var(--color-donker)_35%,transparent)_84%,color-mix(in_srgb,var(--color-donker)_88%,transparent)_100%)] md:hidden"></div>}
+  {h.helder && <div aria-hidden="true" class="absolute inset-0 -z-10 hidden bg-[linear-gradient(to_right,color-mix(in_srgb,var(--color-donker)_88%,transparent)_0%,color-mix(in_srgb,var(--color-donker)_66%,transparent)_38%,color-mix(in_srgb,var(--color-donker)_12%,transparent)_72%,transparent_100%),linear-gradient(to_bottom,color-mix(in_srgb,var(--color-donker)_60%,transparent),transparent_22%,transparent_72%,color-mix(in_srgb,var(--color-donker)_80%,transparent))] md:block"></div>}
+  <div aria-hidden="true" class:list={["absolute inset-0 -z-10", h.fotoMobiel && "max-md:hidden", h.helder && "md:hidden", "bg-[linear-gradient(to_right,color-mix(in_srgb,var(--color-donker)_86%,transparent)_0%,color-mix(in_srgb,var(--color-donker)_62%,transparent)_45%,color-mix(in_srgb,var(--color-donker)_22%,transparent)_100%),linear-gradient(to_bottom,color-mix(in_srgb,var(--color-donker)_45%,transparent),transparent_25%,transparent_65%,color-mix(in_srgb,var(--color-donker)_70%,transparent))]"]}></div>
+  <div class={`wrap flex flex-1 flex-col pb-10 md:justify-end md:pb-12 md:pt-28 lg:justify-center lg:pt-32 ${h.fotoMobiel ? "justify-start pt-24" : "justify-end pt-28"}`}>
     <p class="text-[0.7rem] font-bold uppercase tracking-[0.22em] text-wit/85 sm:text-xs">{regel}</p>
     <h1 class="mt-4 max-w-[13ch]" style="font-size:calc(var(--text-4xl) * var(--kop-schaal) * 1.12)">
       {delen ? <>{delen[0]}<span class="text-accent">{h.accent}</span>{delen.slice(1).join(h.accent)}</> : h.titel}
@@ -27,7 +30,8 @@ const delen = h.accent && h.titel.includes(h.accent) ? h.titel.split(h.accent) :
     <div class="mt-8 flex flex-wrap items-center gap-3">
       {wa ? <a href={wa} class="btn btn-accent"><Icoon naam="wa" />{d.cta?.tekst || 'Stuur een WhatsApp'}<Icoon naam="pijl" class="size-4" /></a>
           : <a href={telHref} class="btn btn-accent"><Icoon naam="tel" />{d.cta?.tekst || 'Bel direct'}<Icoon naam="pijl" class="size-4" /></a>}
-      <a href={telHref} class="btn text-wit ring-1 ring-wit/55 hover:bg-wit/10"><Icoon naam="tel" class="size-4" /><span class="tabular-nums">{d.tel}</span></a>
+      {d.cta?.aanbod ? <a href={url('#aanbod')} class="btn text-wit ring-1 ring-wit/55 hover:bg-wit/10 max-md:hidden">{d.cta.aanbod}</a>
+        : <a href={telHref} class="btn text-wit ring-1 ring-wit/55 hover:bg-wit/10"><Icoon naam="tel" class="size-4" /><span class="tabular-nums">{d.tel}</span></a>}
     </div>
   </div>
   <div class="wrap">

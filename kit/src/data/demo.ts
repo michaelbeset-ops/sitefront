@@ -8,11 +8,15 @@ export interface Tijd { dag: number; open: string } // dag = getDay(): 0 zondag 
 export interface Demo {
   slug: string; naam: string; branche: string; plaats: string; straat: string; postcode?: string;
   tel: string; whatsapp?: string; mail?: string; kvk?: string; logo?: string;
+  logoLos?: boolean; // logo zonder wit vlak eromheen: alleen bij een doorzichtige png die op een donkere foto leesbaar is
   stijl: string; werkgebied?: string; kleuren: { accent: string; donker: string; licht?: string };
   google?: { score: string; aantal: number; url?: string };
-  hero: { foto: string; alt: string; kicker?: string; titel: string; intro: string; focus?: string; accent?: string };
+  hero: { foto: string; alt: string; kicker?: string; titel: string; intro: string; focus?: string; accent?: string;
+    fotoMobiel?: string; // staande uitsnede voor de telefoon: tekst bovenin, onderwerp van de foto onderin
+    helder?: boolean }; // lichtere waas op desktop, als het onderwerp rechts op de foto staat
   punten?: string[];
-  cta?: { tekst?: string; whatsappBericht?: string };
+  cta?: { tekst?: string; aanbod?: string; // aanbod = tweede heroknop naar het aanbod in plaats van nog eens het nummer
+    whatsappBericht?: string };
   diensten: { titel: string; intro?: string; items: Dienst[]; alles?: string[] };
   over: { titel: string; tekst: string[]; foto: string; alt: string; stappen?: { titel: string; tekst: string }[]; stappenTitel?: string };
   uitgelicht?: { foto: string; alt: string; review?: number };
