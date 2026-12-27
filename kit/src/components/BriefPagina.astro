@@ -1,0 +1,33 @@
+---
+// Alleen bij demo's van de brieven per post. De pijl op een aanbodkaart belde het bedrijf zelf; een eigenaar die erop
+// tikt verwacht een pagina. Dit venster legt uit dat die pagina er komt als hij verdergaat (27-12-2026).
+import Icoon from './Icoon.astro';
+import { d } from '../data/demo';
+const app = (t: string) => `https://wa.me/31616220433?text=${encodeURIComponent(t)}`;
+---
+<dialog class="uitleg" data-uitleg aria-labelledby="uitleg-titel">
+  <button type="button" class="rondje sluit" data-uitleg-dicht aria-label="Venster sluiten"><Icoon naam="x" /></button>
+  <h2 id="uitleg-titel" class="text-2xl" data-uitleg-titel></h2>
+  <p>Dit is nog een schets. In de echte site krijgt dit onderdeel een eigen pagina, met jullie foto's en uitleg.</p>
+  <div class="mt-6 grid gap-2">
+    <a class="btn btn-donker" href={app(`Hoi Michael, ik kreeg je brief over de website van ${d.naam}.`)} target="_blank" rel="noopener"><Icoon naam="wa" />App Michael</a>
+    <button type="button" class="btn ring-1 ring-donker/20" data-uitleg-dicht>Verder kijken</button>
+  </div>
+</dialog>
+<style>
+  .uitleg{position:fixed;inset:auto .75rem calc(.75rem + env(safe-area-inset-bottom));width:auto;max-width:none;margin:0;padding:1.5rem;border:0;border-radius:var(--r-kaart);background:var(--color-wit);color:var(--color-donker)}
+  .uitleg::backdrop{background:rgb(0 0 0/.55)}
+  .uitleg h2{padding-right:3.25rem;min-height:2.75rem;display:flex;align-items:center}
+  .uitleg p{margin-top:.75rem}
+  .uitleg button{cursor:pointer}
+  .sluit{position:absolute;top:1.25rem;right:1.25rem;background:var(--color-licht)}
+  @media (min-width:48rem){.uitleg{inset:0;margin:auto;width:28rem;height:fit-content;padding:2rem}}
+</style>
+<script>
+  const v = document.querySelector<HTMLDialogElement>('[data-uitleg]');
+  if (v) {
+    const titel = v.querySelector<HTMLElement>('[data-uitleg-titel]')!;
+    document.querySelectorAll<HTMLElement>('[data-pagina]').forEach((k) => k.addEventListener('click', () => { titel.textContent = k.dataset.pagina!; v.showModal(); }));
+    v.addEventListener('click', (e) => { const t = e.target as HTMLElement; if (t === v || t.closest('[data-uitleg-dicht]')) v.close(); });
+  }
+</script>
