@@ -630,8 +630,8 @@ Vaste opruimregel (weg op tel-lijst of gemaild, gebouwd/verstuurd > 7 dagen, noo
 - verhagen-duofietsen-sprang-capelle
 - vm-materieel-hardinxveld
 
-## 22 december 2026
+## 27 december 2026
 
-Op verzoek van Michael offline gehaald. Terugzetten kan uit de git-geschiedenis (laatste versie: 66e64c83e).
+1 demo offline gehaald (vaste regel van 09-12, alleen wat op een tel-lijst als verstuurd/weg staat of gemaild is, ouder dan 7 dagen en nooit geopend). Staat nog in de git-geschiedenis en kan worden teruggezet.
 
-- ll-tapijten-antwerpen
+- rr-trappen-dreumel (2026-12-10)
